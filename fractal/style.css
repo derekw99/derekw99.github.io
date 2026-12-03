@@ -75,6 +75,15 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; 
 .gallery-top .field select, .gallery-top .field input, .gallery-top .btn-random {
   background: #f4fbfa; border-color: #8eb8b2;
 }
+.gallery-top .btn-slide.is-playing {
+  background: #0f5c56; color: #f4fbfa; border-color: #0c4a45;
+}
+.gallery-top .btn-slide.is-playing:hover, .gallery-top .btn-slide.is-playing:focus-visible {
+  background: #14756d;
+}
+.slide-secs select {
+  min-width: 0 !important; width: auto; padding: 8px 8px;
+}
 .gallery-top .field select { min-width: 150px; }
 .gallery-top .counter { color: #d5e7e3; margin-left: 0; padding: 8px 0; white-space: nowrap; }
 .gallery-top .counter-wrap { margin-left: auto; }

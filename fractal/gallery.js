@@ -149,6 +149,56 @@
   function setControlsEnabled(on) {
     $("prev").disabled = $("next").disabled = $("rand").disabled = !on;
     go.disabled = !on;
+    $("slide").disabled = !on || filtered().length < 2;
+  }
+
+  var playing = false, timer = null, slideGen = 0;
+
+  function slideMs() {
+    var v = parseInt($("slide-secs").value, 10);
+    return (v > 0 ? v : 10) * 1000;
+  }
+  function clearTimer() {
+    if (timer) { clearTimeout(timer); timer = null; }
+  }
+  function scheduleAdvance() {
+    clearTimer();
+    if (!playing || document.hidden) return;
+    if (filtered().length < 2) return;
+    timer = setTimeout(advanceSlide, slideMs());
+  }
+  function bumpTimer() {
+    slideGen += 1;
+    scheduleAdvance();
+  }
+  function advanceSlide() {
+    timer = null;
+    if (!playing || document.hidden) return;
+    var list = filtered();
+    if (list.length < 2) return;
+    var next = list[(cur.i + 1) % list.length];
+    var gen = ++slideGen;
+    var im = new Image();
+    var goNext = function () {
+      if (gen !== slideGen || !playing || document.hidden) return;
+      show(cur.i + 1);
+    };
+    im.onload = goNext;
+    im.onerror = goNext;
+    im.src = next.img;
+  }
+  function setPlaying(on) {
+    playing = !!on;
+    var btn = $("slide");
+    btn.setAttribute("aria-pressed", playing ? "true" : "false");
+    btn.classList.toggle("is-playing", playing);
+    btn.textContent = playing ? "❚❚ Pause" : "▶ Slideshow";
+    clearTimer();
+    if (playing) scheduleAdvance();
+  }
+  function toggleSlide() {
+    if (!playing && filtered().length < 2) return;
+    setPlaying(!playing);
   }
 
   function renderEmpty() {
@@ -162,6 +212,7 @@
     desc.innerHTML = '<p class="err">No maps for this combination' +
       " (map type " + esc(T.name) + ", function " + esc(f.label) + ").</p>";
     setControlsEnabled(false);
+    clearTimer();
     setHash();
   }
 
@@ -206,6 +257,7 @@
     if (cur.type === "mandelbrot") tex($("m-map"), mapTex(e.mapping));
     $("det").addEventListener("toggle", function (ev) { openDetails = ev.target.open; });
     preload(list);
+    bumpTimer();
   }
 
   function show(i) {
@@ -278,6 +330,8 @@
   $("prev").addEventListener("click", function () { show(cur.i - 1); });
   $("next").addEventListener("click", function () { show(cur.i + 1); });
   $("rand").addEventListener("click", randomMap);
+  $("slide").addEventListener("click", toggleSlide);
+  $("slide-secs").addEventListener("change", function () { if (playing) scheduleAdvance(); });
   go.addEventListener("change", function () {
     var v = parseInt(go.value, 10); if (!isNaN(v)) show(v - 1);
   });
@@ -287,6 +341,15 @@
     if (ev.key === "ArrowLeft") { ev.preventDefault(); show(cur.i - 1); }
     else if (ev.key === "ArrowRight") { ev.preventDefault(); show(cur.i + 1); }
     else if (ev.key === "r" || ev.key === "R") { ev.preventDefault(); randomMap(); }
+    else if (ev.key === " " || ev.key === "Spacebar") {
+      if (tg === "BUTTON") return;
+      ev.preventDefault();
+      toggleSlide();
+    }
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) clearTimer();
+    else if (playing) scheduleAdvance();
   });
   var tx = null;
   $("stage").addEventListener("touchstart", function (ev) { tx = ev.touches[0].clientX; }, { passive: true });

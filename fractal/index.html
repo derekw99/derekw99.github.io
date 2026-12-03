@@ -39,6 +39,17 @@
           <span class="goto-row">
             <input id="goto" type="number" min="1" value="1" inputmode="numeric">
             <button type="button" class="btn-random" id="rand" title="Random map (R)">Random</button>
+            <button type="button" class="btn-random btn-slide" id="slide" title="Slideshow (Space)" aria-pressed="false">▶ Slideshow</button>
+            <label class="slide-secs" title="Seconds between maps">
+              <select id="slide-secs" aria-label="Seconds between maps">
+                <option value="3">3s</option>
+                <option value="5">5s</option>
+                <option value="10" selected>10s</option>
+                <option value="20">20s</option>
+                <option value="30">30s</option>
+                <option value="60">60s</option>
+              </select>
+            </label>
           </span>
         </label>
                 <div class="field counter-wrap">
@@ -57,7 +68,7 @@
       <button class="arrow next" id="next" aria-label="Next map" title="Next (right arrow)">&#8250;</button>
     </div>
     <section class="desc" id="desc" aria-live="polite"></section>
-    <p class="hint">Left/right arrow keys (or swipe) move between maps. Press R for a random map. <a id="full" href="#" target="_blank" rel="noopener">Open this image full size</a></p>
+    <p class="hint">Left/right arrow keys (or swipe) move between maps. Press R for a random map, or Space for a slideshow. <a id="full" href="#" target="_blank" rel="noopener">Open this image full size</a></p>
     <noscript><p class="err">This gallery needs JavaScript.</p></noscript>
   </main>
 </body>
