@@ -7,10 +7,10 @@
   <meta name="description" content="Gallery of Newton, Mandelbrot and Julia Fractal Maps generated from one family of complex functions.">
   <link rel="icon" href="data:,">
   <!-- Bump ?v= here and ASSET_VER in gallery.js whenever these assets change. -->
-  <link rel="stylesheet" href="style.css?v=20261203c">
+  <link rel="stylesheet" href="style.css?v=20261203d">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="gallery.js?v=20261203c"></script>
+  <script defer src="gallery.js?v=20261203d"></script>
 </head>
 <body>
   <header class="top gallery-top">
@@ -62,14 +62,22 @@
     </div>
   </header>
   <main>
-    <div class="viewer" id="viewer">
-      <button class="arrow prev" id="prev" aria-label="Previous map" title="Previous (left arrow)">&#8249;</button>
+    <div class="exhibit" id="viewer">
+      <button class="arrow prev" id="prev" aria-label="Previous map" title="Previous (left arrow)">
+        <svg viewBox="0 0 24 48" width="56" height="64" aria-hidden="true">
+          <polyline points="17 6 7 24 17 42" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
       <div class="stage" id="stage">
         <img id="img" alt="Fractal map" decoding="async">
       </div>
-      <button class="arrow next" id="next" aria-label="Next map" title="Next (right arrow)">&#8250;</button>
+      <button class="arrow next" id="next" aria-label="Next map" title="Next (right arrow)">
+        <svg viewBox="0 0 24 48" width="56" height="64" aria-hidden="true">
+          <polyline points="7 6 17 24 7 42" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <section class="desc" id="desc" aria-live="polite"></section>
     </div>
-    <section class="desc" id="desc" aria-live="polite"></section>
     <p class="hint">Left/right arrow keys (or swipe) move between maps. Press R for a random map, or Space for a slideshow. <a id="full" href="#" target="_blank" rel="noopener">Open this image full size</a></p>
     <noscript><p class="err">This gallery needs JavaScript.</p></noscript>
   </main>
