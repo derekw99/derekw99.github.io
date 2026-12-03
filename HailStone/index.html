@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Generalized Hailstone Survey — Huangxin Wang</title>
-  <meta name="description" content="Survey tables for the generalized hailstone (Collatz) problem, by Huangxin Wang: coverage, peaks, cycles, and recorded divergent rules.">
+  <title>Generalized Hailstone Survey — Huangxin (Derek) Wang</title>
+  <meta name="description" content="Survey tables for the generalized hailstone (Collatz) problem, by Huangxin (Derek) Wang: coverage, peaks, cycles, and recorded divergent rules.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../fractal/style.css?v=20261203d">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
@@ -55,7 +55,7 @@
       <div>
         <p class="eyebrow">HailStone</p>
         <h1>Generalized hailstone survey</h1>
-        <p class="byline">Huangxin Wang</p>
+        <p class="byline">Huangxin (Derek) Wang</p>
       </div>
       <p class="lede">Live tables of a computational survey of generalized hailstone (Collatz) maps, one rule at a time.</p>
     </div>
@@ -77,13 +77,14 @@
       <code>3N_2</code>.</p>
       <p>The tables below are generated from the survey databases. They cover
       <strong>34</strong> configured rules, of which <strong>34</strong> have a database,
-      <strong>4</strong> are still included in the batch survey, and
-      <strong>30</strong> are skipped. No numerical value is typed in by hand.</p>
+      <strong>22</strong> are still included in the batch survey, and
+      <strong>12</strong> are skipped. No numerical value is typed in by hand.</p>
       <p>A recorded divergent orbit is a practical skip, not a proof that later $K$ also
-      diverge; that claim is an unproved conjecture. The same holds for the critical
-      multiplier $Q_c$ (Table 6 of the author’s note): a rule with $q &gt; Q_c$ is
-      skipped by default. A recorded flag is a heuristic (bit length greater than
-      100,000, or a historical step-count test), not a proof of divergence.</p>
+      diverge; that claim is an unproved conjecture. A recorded flag is a heuristic
+      (bit length greater than 100,000, or a historical step-count test), not a proof
+      of divergence. The critical multiplier $Q_c$ (Table 6 of the author’s note) is
+      shown as a label only; a rule with $q &gt; Q_c$ is still included in the survey
+      until a divergent orbit is recorded.</p>
     </div>
 
     <h2 id="coverage">Coverage and peaks</h2>
@@ -149,31 +150,31 @@
 <tr class="skip"><td class="rule">9N_2_7</td><td class="num">5,962,738 <span class="at">K=283, init=1</span></td><td class="num">1</td><td class="num">+0.433</td><td>skip: recorded divergence (database)</td></tr>
 <tr class="skip"><td class="rule">11N_2_3</td><td class="num">3,065,867 <span class="at">K=1, init=95</span></td><td class="num">1</td><td class="num">+0.188</td><td>skip: recorded divergence (database)</td></tr>
 <tr class="skip"><td class="rule">11N_2_5</td><td class="num">33,675,089 <span class="at">K=23, init=1</span></td><td class="num">1</td><td class="num">+0.509</td><td>skip: recorded divergence (database)</td></tr>
-<tr class="skip"><td class="rule">11N_2_13</td><td class="num">946,690,977 <span class="at">K=17, init=1</span></td><td class="num">0</td><td class="num">+0.780</td><td>skip: q &gt; Q_c = 7 (Table 6)</td></tr>
+<tr class="included"><td class="rule">11N_2_13</td><td class="num">946,690,977 <span class="at">K=17, init=1</span></td><td class="num">0</td><td class="num">+0.780</td><td>included</td></tr>
 <tr class="skip"><td class="rule">13N_2_3</td><td class="num">7,568,436 <span class="at">K=263, init=7</span></td><td class="num">1</td><td class="num">+0.355</td><td>skip: recorded divergence (database)</td></tr>
-<tr class="skip"><td class="rule">13N_2_5</td><td class="num">307,425,993 <span class="at">K=7, init=3</span></td><td class="num">0</td><td class="num">+0.676</td><td>skip: q &gt; Q_c = 11 (Table 6)</td></tr>
-<tr class="skip"><td class="rule">13N_2_11</td><td class="num">607,080,601 <span class="at">K=1, init=1</span></td><td class="num">0</td><td class="num">+0.915</td><td>skip: q &gt; Q_c = 7 (Table 6)</td></tr>
+<tr class="included"><td class="rule">13N_2_5</td><td class="num">307,425,993 <span class="at">K=7, init=3</span></td><td class="num">0</td><td class="num">+0.676</td><td>included</td></tr>
+<tr class="included"><td class="rule">13N_2_11</td><td class="num">607,080,601 <span class="at">K=1, init=1</span></td><td class="num">0</td><td class="num">+0.915</td><td>included</td></tr>
 <tr class="skip"><td class="rule">13N_2_17</td><td class="num">906,182,085 <span class="at">K=7, init=11</span></td><td class="num">1</td><td class="num">+0.991</td><td>skip: recorded divergence (database)</td></tr>
 <tr class="skip"><td class="rule">13N_2_5_11</td><td class="num">4,283,411 <span class="at">K=93, init=9,217</span></td><td class="num">1</td><td class="num">+0.412</td><td>skip: recorded divergence (database)</td></tr>
-<tr class="skip"><td class="rule">17N_2_3</td><td class="num">64,466,404 <span class="at">K=5, init=7</span></td><td class="num">0</td><td class="num">+0.623</td><td>skip: q &gt; Q_c = 13 (Table 6)</td></tr>
-<tr class="skip"><td class="rule">17N_2_5</td><td class="num">723,767,263 <span class="at">K=1, init=17</span></td><td class="num">0</td><td class="num">+0.944</td><td>skip: q &gt; Q_c = 11 (Table 6)</td></tr>
+<tr class="included"><td class="rule">17N_2_3</td><td class="num">64,466,404 <span class="at">K=5, init=7</span></td><td class="num">0</td><td class="num">+0.623</td><td>included</td></tr>
+<tr class="included"><td class="rule">17N_2_5</td><td class="num">723,767,263 <span class="at">K=1, init=17</span></td><td class="num">0</td><td class="num">+0.944</td><td>included</td></tr>
 <tr class="skip"><td class="rule">17N_2_5_7</td><td class="num">5,079,783 <span class="at">K=237, init=1</span></td><td class="num">1</td><td class="num">+0.566</td><td>skip: recorded divergence (database)</td></tr>
-<tr class="skip"><td class="rule">17N_2_5_11</td><td class="num">15,036,767 <span class="at">K=283, init=1</span></td><td class="num">0</td><td class="num">+0.680</td><td>skip: q &gt; Q_c = 13 (Table 6)</td></tr>
-<tr class="skip"><td class="rule">17N_2_7_11</td><td class="num">152,108,337 <span class="at">K=29, init=1</span></td><td class="num">0</td><td class="num">+0.805</td><td>skip: q &gt; Q_c = 15 (Table 6)</td></tr>
-<tr class="skip"><td class="rule">19N_2_3</td><td class="num">144,846,643 <span class="at">K=1, init=25</span></td><td class="num">0</td><td class="num">+0.734</td><td>skip: q &gt; Q_c = 13 (Table 6)</td></tr>
-<tr class="skip"><td class="rule">19N_2_5</td><td class="num">389,089,178 <span class="at">K=3, init=7</span></td><td class="num">0</td><td class="num">+1.055</td><td>skip: q &gt; Q_c = 11 (Table 6)</td></tr>
-<tr class="skip"><td class="rule">19N_2_5_7</td><td class="num">19,683,003 <span class="at">K=173, init=9</span></td><td class="num">0</td><td class="num">+0.677</td><td>skip: q &gt; Q_c = 17 (Table 6)</td></tr>
-<tr class="skip"><td class="rule">21N_2_5</td><td class="num">293,992,735 <span class="at">K=1, init=1</span></td><td class="num">0</td><td class="num">+1.155</td><td>skip: q &gt; Q_c = 11 (Table 6)</td></tr>
-<tr class="skip"><td class="rule">23N_2_3</td><td class="num">149,274,275 <span class="at">K=1, init=91</span></td><td class="num">0</td><td class="num">+0.925</td><td>skip: q &gt; Q_c = 13 (Table 6)</td></tr>
-<tr class="skip"><td class="rule">23N_2_5</td><td class="num">987,813,900 <span class="at">K=9, init=3</span></td><td class="num">0</td><td class="num">+1.246</td><td>skip: q &gt; Q_c = 11 (Table 6)</td></tr>
+<tr class="included"><td class="rule">17N_2_5_11</td><td class="num">15,036,767 <span class="at">K=283, init=1</span></td><td class="num">0</td><td class="num">+0.680</td><td>included</td></tr>
+<tr class="included"><td class="rule">17N_2_7_11</td><td class="num">152,108,337 <span class="at">K=29, init=1</span></td><td class="num">0</td><td class="num">+0.805</td><td>included</td></tr>
+<tr class="included"><td class="rule">19N_2_3</td><td class="num">144,846,643 <span class="at">K=1, init=25</span></td><td class="num">0</td><td class="num">+0.734</td><td>included</td></tr>
+<tr class="included"><td class="rule">19N_2_5</td><td class="num">389,089,178 <span class="at">K=3, init=7</span></td><td class="num">0</td><td class="num">+1.055</td><td>included</td></tr>
+<tr class="included"><td class="rule">19N_2_5_7</td><td class="num">19,683,003 <span class="at">K=173, init=9</span></td><td class="num">0</td><td class="num">+0.677</td><td>included</td></tr>
+<tr class="included"><td class="rule">21N_2_5</td><td class="num">293,992,735 <span class="at">K=1, init=1</span></td><td class="num">0</td><td class="num">+1.155</td><td>included</td></tr>
+<tr class="included"><td class="rule">23N_2_3</td><td class="num">149,274,275 <span class="at">K=1, init=91</span></td><td class="num">0</td><td class="num">+0.925</td><td>included</td></tr>
+<tr class="included"><td class="rule">23N_2_5</td><td class="num">987,813,900 <span class="at">K=9, init=3</span></td><td class="num">0</td><td class="num">+1.246</td><td>included</td></tr>
 <tr class="skip"><td class="rule">23N_2_3_7</td><td class="num">2,907,933 <span class="at">K=1,447, init=1</span></td><td class="num">1</td><td class="num">+0.547</td><td>skip: recorded divergence (database)</td></tr>
 <tr class="skip"><td class="rule">23N_2_3_11</td><td class="num">7,228,437 <span class="at">K=59, init=1</span></td><td class="num">1</td><td class="num">+0.661</td><td>skip: recorded divergence (database)</td></tr>
-<tr class="skip"><td class="rule">25N_2_3_7</td><td class="num">51,612,083 <span class="at">K=491, init=13</span></td><td class="num">0</td><td class="num">+0.630</td><td>skip: q &gt; Q_c = 23 (Table 6)</td></tr>
-<tr class="skip"><td class="rule">25N_2_3_11</td><td class="num">36,750,240 <span class="at">K=23, init=23</span></td><td class="num">0</td><td class="num">+0.745</td><td>skip: q &gt; Q_c = 23 (Table 6)</td></tr>
-<tr class="skip"><td class="rule">27N_2_5</td><td class="num">783,836,767 <span class="at">K=1, init=2,899</span></td><td class="num">0</td><td class="num">+1.407</td><td>skip: q &gt; Q_c = 11 (Table 6)</td></tr>
-<tr class="skip"><td class="rule">29N_2_5</td><td class="num">914,774,515 <span class="at">K=7, init=1</span></td><td class="num">0</td><td class="num">+1.478</td><td>skip: q &gt; Q_c = 11 (Table 6)</td></tr>
+<tr class="included"><td class="rule">25N_2_3_7</td><td class="num">51,612,083 <span class="at">K=491, init=13</span></td><td class="num">0</td><td class="num">+0.630</td><td>included</td></tr>
+<tr class="included"><td class="rule">25N_2_3_11</td><td class="num">36,750,240 <span class="at">K=23, init=23</span></td><td class="num">0</td><td class="num">+0.745</td><td>included</td></tr>
+<tr class="included"><td class="rule">27N_2_5</td><td class="num">783,836,767 <span class="at">K=1, init=2,899</span></td><td class="num">0</td><td class="num">+1.407</td><td>included</td></tr>
+<tr class="included"><td class="rule">29N_2_5</td><td class="num">914,774,515 <span class="at">K=7, init=1</span></td><td class="num">0</td><td class="num">+1.478</td><td>included</td></tr>
 <tr class="skip"><td class="rule">31N_2_3_5</td><td class="num">52,401,178 <span class="at">K=41, init=7</span></td><td class="num">1</td><td class="num">+0.721</td><td>skip: recorded divergence (database)</td></tr>
-<tr class="skip"><td class="rule">37N_2_3_5</td><td class="num">66,292,364 <span class="at">K=73, init=7</span></td><td class="num">0</td><td class="num">+0.898</td><td>skip: q &gt; Q_c = 31 (Table 6)</td></tr>
+<tr class="included"><td class="rule">37N_2_3_5</td><td class="num">66,292,364 <span class="at">K=73, init=7</span></td><td class="num">0</td><td class="num">+0.898</td><td>included</td></tr>
 </tbody>
 </table>
 </div>
@@ -225,12 +226,12 @@
         (<code>period = −1</code> in HailStone, or <code>div_count &gt; 0</code> in SurveySummary);</li>
       <li>a <code>.txt</code> log contains a <code>!!! … No period found</code> line whose
         <i>K</i> is admissible for that rule;</li>
-      <li>$Q_c$ is listed in Table 6 and $q &gt; Q_c$;</li>
       <li>the rule is listed in <code>FORCE_EXCLUDE</code>.</li>
     </ul>
+    <p>$Q_c$ is shown in the table when Table 6 lists it, but it is not used to skip a rule.</p>
     <div class="table-wrap">
 <table class="results">
-<caption>Rules the batch runner currently skips, unless listed in FORCE_INCLUDE. Recorded divergent is the database count, or “none in db” when the skip is from <i>q</i> &gt; <i>Q</i><sub>c</sub> or a log line only.</caption>
+<caption>Rules the batch runner currently skips, unless listed in FORCE_INCLUDE. Recorded divergent is the database count, or “none in db” when the skip is from a log line only.</caption>
 <thead><tr><th>Rule</th><th><i>q</i></th><th><i>Q</i><sub>c</sub></th><th>Max <i>K</i></th><th><i>D</i></th><th>Reason</th><th>Recorded divergent</th></tr></thead>
 <tbody>
 <tr class="skip"><td class="rule">5N_2</td><td class="num">5</td><td class="num">7</td><td class="num">351</td><td class="num">+0.223</td><td>recorded divergence (database)</td><td>1</td></tr>
@@ -238,47 +239,28 @@
 <tr class="skip"><td class="rule">9N_2_7</td><td class="num">9</td><td class="num">9</td><td class="num">449</td><td class="num">+0.433</td><td>recorded divergence (database)</td><td>1</td></tr>
 <tr class="skip"><td class="rule">11N_2_3</td><td class="num">11</td><td class="num">13</td><td class="num">1</td><td class="num">+0.188</td><td>recorded divergence (database)</td><td>1</td></tr>
 <tr class="skip"><td class="rule">11N_2_5</td><td class="num">11</td><td class="num">11</td><td class="num">51</td><td class="num">+0.509</td><td>recorded divergence (database)</td><td>1</td></tr>
-<tr class="skip"><td class="rule">11N_2_13</td><td class="num">11</td><td class="num">7</td><td class="num">31</td><td class="num">+0.780</td><td>q &gt; Q_c = 7 (Table 6)</td><td>none in db</td></tr>
 <tr class="skip"><td class="rule">13N_2_3</td><td class="num">13</td><td class="num">13</td><td class="num">305</td><td class="num">+0.355</td><td>recorded divergence (database)</td><td>1</td></tr>
-<tr class="skip"><td class="rule">13N_2_5</td><td class="num">13</td><td class="num">11</td><td class="num">47</td><td class="num">+0.676</td><td>q &gt; Q_c = 11 (Table 6)</td><td>none in db</td></tr>
-<tr class="skip"><td class="rule">13N_2_11</td><td class="num">13</td><td class="num">7</td><td class="num">27</td><td class="num">+0.915</td><td>q &gt; Q_c = 7 (Table 6)</td><td>none in db</td></tr>
 <tr class="skip"><td class="rule">13N_2_17</td><td class="num">13</td><td class="num">—</td><td class="num">23</td><td class="num">+0.991</td><td>recorded divergence (database)</td><td>1</td></tr>
 <tr class="skip"><td class="rule">13N_2_5_11</td><td class="num">13</td><td class="num">13</td><td class="num">447</td><td class="num">+0.412</td><td>recorded divergence (database)</td><td>1</td></tr>
-<tr class="skip"><td class="rule">17N_2_3</td><td class="num">17</td><td class="num">13</td><td class="num">61</td><td class="num">+0.623</td><td>q &gt; Q_c = 13 (Table 6)</td><td>none in db</td></tr>
-<tr class="skip"><td class="rule">17N_2_5</td><td class="num">17</td><td class="num">11</td><td class="num">3</td><td class="num">+0.944</td><td>q &gt; Q_c = 11 (Table 6)</td><td>none in db</td></tr>
 <tr class="skip"><td class="rule">17N_2_5_7</td><td class="num">17</td><td class="num">17</td><td class="num">353</td><td class="num">+0.566</td><td>recorded divergence (database)</td><td>1</td></tr>
-<tr class="skip"><td class="rule">17N_2_5_11</td><td class="num">17</td><td class="num">13</td><td class="num">301</td><td class="num">+0.680</td><td>q &gt; Q_c = 13 (Table 6)</td><td>none in db</td></tr>
-<tr class="skip"><td class="rule">17N_2_7_11</td><td class="num">17</td><td class="num">15</td><td class="num">29</td><td class="num">+0.805</td><td>q &gt; Q_c = 15 (Table 6)</td><td>none in db</td></tr>
-<tr class="skip"><td class="rule">19N_2_3</td><td class="num">19</td><td class="num">13</td><td class="num">13</td><td class="num">+0.734</td><td>q &gt; Q_c = 13 (Table 6)</td><td>none in db</td></tr>
-<tr class="skip"><td class="rule">19N_2_5</td><td class="num">19</td><td class="num">11</td><td class="num">3</td><td class="num">+1.055</td><td>q &gt; Q_c = 11 (Table 6)</td><td>none in db</td></tr>
-<tr class="skip"><td class="rule">19N_2_5_7</td><td class="num">19</td><td class="num">17</td><td class="num">281</td><td class="num">+0.677</td><td>q &gt; Q_c = 17 (Table 6)</td><td>none in db</td></tr>
-<tr class="skip"><td class="rule">21N_2_5</td><td class="num">21</td><td class="num">11</td><td class="num">1</td><td class="num">+1.155</td><td>q &gt; Q_c = 11 (Table 6)</td><td>none in db</td></tr>
-<tr class="skip"><td class="rule">23N_2_3</td><td class="num">23</td><td class="num">13</td><td class="num">11</td><td class="num">+0.925</td><td>q &gt; Q_c = 13 (Table 6)</td><td>none in db</td></tr>
-<tr class="skip"><td class="rule">23N_2_5</td><td class="num">23</td><td class="num">11</td><td class="num">9</td><td class="num">+1.246</td><td>q &gt; Q_c = 11 (Table 6)</td><td>none in db</td></tr>
 <tr class="skip"><td class="rule">23N_2_3_7</td><td class="num">23</td><td class="num">23</td><td class="num">2,111</td><td class="num">+0.547</td><td>recorded divergence (database)</td><td>1</td></tr>
 <tr class="skip"><td class="rule">23N_2_3_11</td><td class="num">23</td><td class="num">23</td><td class="num">353</td><td class="num">+0.661</td><td>recorded divergence (database)</td><td>1</td></tr>
-<tr class="skip"><td class="rule">25N_2_3_7</td><td class="num">25</td><td class="num">23</td><td class="num">601</td><td class="num">+0.630</td><td>q &gt; Q_c = 23 (Table 6)</td><td>none in db</td></tr>
-<tr class="skip"><td class="rule">25N_2_3_11</td><td class="num">25</td><td class="num">23</td><td class="num">203</td><td class="num">+0.745</td><td>q &gt; Q_c = 23 (Table 6)</td><td>none in db</td></tr>
-<tr class="skip"><td class="rule">27N_2_5</td><td class="num">27</td><td class="num">11</td><td class="num">1</td><td class="num">+1.407</td><td>q &gt; Q_c = 11 (Table 6)</td><td>none in db</td></tr>
-<tr class="skip"><td class="rule">29N_2_5</td><td class="num">29</td><td class="num">11</td><td class="num">9</td><td class="num">+1.478</td><td>q &gt; Q_c = 11 (Table 6)</td><td>none in db</td></tr>
 <tr class="skip"><td class="rule">31N_2_3_5</td><td class="num">31</td><td class="num">31</td><td class="num">229</td><td class="num">+0.721</td><td>recorded divergence (database)</td><td>1</td></tr>
-<tr class="skip"><td class="rule">37N_2_3_5</td><td class="num">37</td><td class="num">31</td><td class="num">143</td><td class="num">+0.898</td><td>q &gt; Q_c = 31 (Table 6)</td><td>none in db</td></tr>
 </tbody>
 </table>
 </div>
 
     
     <h2 id="peaks">Peak values by rule</h2>
-    <p>For each rule still included in the batch survey (no recorded divergence,
-    and not skipped by $Q_c$), the bar is $\log_{10}$ of the largest orbit peak
+    <p>For each converged rule (no recorded divergence) whose surveyed maximum $K$ is at least $200$, the bar is $\log_{10}$ of the largest orbit peak
     found over all $K$ and starting values in the database. The bars are in
     ascending order of that value.</p>
     <figure class="chart">
-      <img src="peak_log10.svg" alt="Bar chart of log base 10 of the largest orbit peak for each included rule, sorted in ascending order.">
-      <figcaption>Values computed from the survey databases, in ascending order. 5N_2_3: log<sub>10</sub> = 7.8165 (peak 6.55×10<sup>7</sup> at <i>K</i>=14,683, init=8,111); 3N_2: log<sub>10</sub> = 10.7072 (peak 5.10×10<sup>10</sup> at <i>K</i>=3,741, init=6,547); 7N_2_3: log<sub>10</sub> = 76.0417 (peak 1.10×10<sup>76</sup> at <i>K</i>=6,149, init=2,543); 7N_2_5: log<sub>10</sub> = 111.3213 (peak 2.10×10<sup>111</sup> at <i>K</i>=3,181, init=4,583).</figcaption>
+      <img src="peak_log10.svg" alt="Bar chart of log base 10 of the largest orbit peak for each converged rule with max K at least 200, sorted in ascending order.">
+      <figcaption>Values computed from the survey databases, in ascending order. 5N_2_3: log<sub>10</sub> = 7.8165 (peak 6.55×10<sup>7</sup> at <i>K</i>=14,683, init=8,111, max <i>K</i>=16,207); 3N_2: log<sub>10</sub> = 10.7072 (peak 5.10×10<sup>10</sup> at <i>K</i>=3,741, init=6,547, max <i>K</i>=7,153); 17N_2_5_11: log<sub>10</sub> = 17.1850 (peak 1.53×10<sup>17</sup> at <i>K</i>=87, init=711, max <i>K</i>=301); 19N_2_5_7: log<sub>10</sub> = 17.2333 (peak 1.71×10<sup>17</sup> at <i>K</i>=39, init=6,093, max <i>K</i>=281); 25N_2_3_11: log<sub>10</sub> = 17.3525 (peak 2.25×10<sup>17</sup> at <i>K</i>=5, init=7,759, max <i>K</i>=203); 25N_2_3_7: log<sub>10</sub> = 17.3525 (peak 2.25×10<sup>17</sup> at <i>K</i>=19, init=6,707, max <i>K</i>=601); 7N_2_3: log<sub>10</sub> = 76.0417 (peak 1.10×10<sup>76</sup> at <i>K</i>=6,149, init=2,543, max <i>K</i>=7,699); 7N_2_5: log<sub>10</sub> = 111.3213 (peak 2.10×10<sup>111</sup> at <i>K</i>=3,181, init=4,583, max <i>K</i>=3,223). Converged rules with max <i>K</i> below 200 are omitted from the chart but remain in the batch survey: 37N_2_3_5 (max <i>K</i>=143), 17N_2_3 (max <i>K</i>=61), 13N_2_5 (max <i>K</i>=47), 11N_2_13 (max <i>K</i>=31), 17N_2_7_11 (max <i>K</i>=29), 13N_2_11 (max <i>K</i>=27), 19N_2_3 (max <i>K</i>=13), 23N_2_3 (max <i>K</i>=11), 23N_2_5 (max <i>K</i>=9), 29N_2_5 (max <i>K</i>=9), 17N_2_5 (max <i>K</i>=3), 19N_2_5 (max <i>K</i>=3), 21N_2_5 (max <i>K</i>=1), 27N_2_5 (max <i>K</i>=1).</figcaption>
     </figure>
 
-    <p class="gen">Generated 2026-12-03 00:35 (America/New_York) by <code>make_web.py</code>
+    <p class="gen">Generated 2026-12-03 00:53 (America/New_York) by <code>make_web.py</code>
     from the <code>.db</code> files and logs in the survey repository.</p>
   </main>
 </body>
