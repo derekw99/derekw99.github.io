@@ -118,7 +118,7 @@
     row("View width \u00d7 height", num(e.width) + " \u00d7 " + num(e.height) + " (complex plane)");
     row("Image", e.size[0] + " \u00d7 " + e.size[1] + " px");
     row("Max iterations / tolerance", e.max_iter + " / " + e.tolerance);
-    row(t === "mandelbrot" ? "Occupied colour wedges" : "Attractors listed", e.n_attractors);
+    row(t === "mandelbrot" ? "Occupied colour wedges" : "Attractors listed", e.n_attractors === 0 && t === "newton" ? "0 (every orbit runs off to infinity)" : e.n_attractors);
     return '<table class="params">' + rows.join("") + "</table>";
   }
 

@@ -65,6 +65,10 @@
     <p>An orbit <em>lands</em> when a step becomes smaller than the tolerance, $|\mathrm{Re}\,s| + |\mathrm{Im}\,s| < 10^{-6}$ for the step $s = F/F'$.
     It is <em>bounded</em> if it neither lands nor overflows within 200 steps. For polynomials ($P$ type) all zeros are
     found directly. For the other function types, the first distinct landing values found (up to 30) are used.</p>
+    <p>Functions with an exponential factor can have no zero in view at all. For $E/P$ and $P/E$ forms the exponential never
+    vanishes, so Newton's method simply runs off toward infinity, where $F \to 0$ and $F'\to 0$ together. Such an orbit is
+    <em>not</em> a landing: when $F$ and $F'$ are both tiny but the step $|F/F'|$ is still $0.1$ or more, it is counted as
+    diverging. A map of this kind can therefore be entirely white and grey and list no attractors.</p>
 
     <h2 id="julia">Julia maps</h2>
     <p>The Julia map iterates $z \mapsto z + F(z)$ from each pixel, with $F$ fixed:</p>
@@ -95,9 +99,11 @@
         value's direction. The tint is darker the more steps the orbit needed, relative to the fastest pixel for that attractor:
         brightness is $1 - 0.045\,(n - n_{\min})$, never below 0.30.</li>
       <li><strong>Bounded</strong> pixels (no landing, no escape in 200 steps) are black.</li>
-      <li><strong>Diverging</strong> pixels fade from white to grey, and are greyer the longer the orbit took to escape.</li>
+      <li><strong>Diverging</strong> pixels fade from white to grey, and are greyer the longer the orbit took to escape. When almost
+        every orbit escapes after about the same number of steps, the grey scale is stretched over the range actually used, so the
+        structure stays visible.</li>
     </ul>
-    <p>Newton maps have no escape radius, so an orbit only counts as diverging if it overflows or hits an undefined value.</p>
+    <p>Newton maps have no escape radius, so an orbit only counts as diverging if it overflows, hits an undefined value, or runs away as described above.</p>
     <p>Each map is generated with a random function type, degree and coefficients, and many are zoomed to a
     position on a boundary, so the pictures can look very different from the classic examples.</p>
 
