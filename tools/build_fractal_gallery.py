@@ -144,6 +144,8 @@ def main():
     added = []
     for folder in FOLDERS:
         for jf in sorted((a.repo / folder).glob("*.json")):
+            if a.new_only and jf.stem in known and jf.stem not in refresh:
+                continue  # already listed (and, in a partial checkout, its PNG may be absent)
             png = jf.with_suffix(".png")
             if not png.exists():
                 print("no png for", jf, file=sys.stderr)
