@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fractal maps</title>
+  <meta name="description" content="Gallery of Newton, Mandelbrot and Julia fractal maps generated from one family of complex functions.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div>
+        <p class="eyebrow">Gallery</p>
+        <h1>Fractal maps</h1>
+      </div>
+      <p class="lede">Newton, Mandelbrot and Julia maps of one family of complex functions. Pick a type, then use the arrows or your keyboard. <a href="maps.html">What are these maps?</a></p>
+    </div>
+  </header>
+  <div class="nav"><a href="../">&larr; derekw99.github.io</a></div>
+  <main>
+    <div class="controls">
+      <label class="field"><span>Map type</span>
+        <select id="type">
+          <option value="newton">Newton</option>
+          <option value="mandelbrot">Mandelbrot</option>
+          <option value="julia">Julia</option>
+        </select>
+      </label>
+      <label class="field"><span>Go to #</span><input id="goto" type="number" min="1" value="1" inputmode="numeric"></label>
+      <div class="counter" id="counter" aria-live="polite">&nbsp;</div>
+    </div>
+    <div class="stage" id="stage">
+      <img id="img" alt="Fractal map" decoding="async">
+      <button class="arrow prev" id="prev" aria-label="Previous map" title="Previous (left arrow)">&#8249;</button>
+      <button class="arrow next" id="next" aria-label="Next map" title="Next (right arrow)">&#8250;</button>
+    </div>
+    <section class="desc" id="desc" aria-live="polite"></section>
+    <p class="hint">Left/right arrow keys (or swipe) move between maps. <a id="full" href="#" target="_blank" rel="noopener">Open this image full size</a></p>
+    <noscript><p class="err">This gallery needs JavaScript.</p></noscript>
+  </main>
+</body>
+</html>

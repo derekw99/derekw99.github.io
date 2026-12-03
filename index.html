@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Huangxin Wang</title>
+  <meta name="description" content="Projects by Huangxin Wang: SML Molecules and Fractal maps.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="fractal/style.css">
+  <style>
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 20px; }
+    .card { display: block; background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+      padding: 20px 22px; box-shadow: var(--shadow); text-decoration: none; color: var(--ink); transition: border-color .15s; }
+    .card:hover, .card:focus-visible { border-color: var(--accent); outline: none; }
+    .card h2 { margin: 0 0 6px; font-size: 22px; color: var(--accent); }
+    .card p { margin: 0; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div>
+        <p class="eyebrow">Home</p>
+        <h1>Huangxin Wang</h1>
+      </div>
+      <p class="lede">Projects and interactive pages.</p>
+    </div>
+  </header>
+  <main>
+    <div class="cards">
+      <a class="card" href="sml-molecules/">
+        <h2>SML Molecules</h2>
+        <p>Browse 3D structures of molecules built with SML, in categories from small CHOPNS molecules to proteins, RNA and DNA.</p>
+      </a>
+      <a class="card" href="fractal/">
+        <h2>Fractal</h2>
+        <p>A gallery of Newton, Mandelbrot and Julia maps of one family of complex functions, with an explanation of each map type.</p>
+      </a>
+    </div>
+  </main>
+</body>
+</html>
