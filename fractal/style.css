@@ -81,7 +81,7 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; 
 .gallery-top .btn-slide.is-playing:hover, .gallery-top .btn-slide.is-playing:focus-visible {
   background: #14756d;
 }
-.slide-secs select {
+#slide-secs {
   min-width: 0 !important; width: auto; padding: 8px 8px;
 }
 .gallery-top .field select { min-width: 150px; }

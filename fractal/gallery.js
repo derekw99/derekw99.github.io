@@ -1,5 +1,7 @@
 (function () {
   "use strict";
+  // Bump ASSET_VER (and the ?v= query on script/css in index.html) on every asset edit.
+  var ASSET_VER = "20261203c";
   var TYPES = {
     newton:     { name: "Newton",     anchor: "newton" },
     mandelbrot: { name: "Mandelbrot", anchor: "mandelbrot" },
@@ -179,13 +181,17 @@
     var next = list[(cur.i + 1) % list.length];
     var gen = ++slideGen;
     var im = new Image();
+    var done = false;
     var goNext = function () {
-      if (gen !== slideGen || !playing || document.hidden) return;
+      if (done || gen !== slideGen || !playing || document.hidden) return;
+      done = true;
       show(cur.i + 1);
     };
     im.onload = goNext;
     im.onerror = goNext;
     im.src = next.img;
+    if (im.complete) goNext();
+    setTimeout(goNext, 8000);
   }
   function setPlaying(on) {
     playing = !!on;
@@ -197,7 +203,7 @@
     if (playing) scheduleAdvance();
   }
   function toggleSlide() {
-    if (!playing && filtered().length < 2) return;
+    if (!playing && filtered().length < 2 && cache[cur.type]) return;
     setPlaying(!playing);
   }
 
@@ -290,7 +296,7 @@
     };
     if (cache[type]) return apply();
     counter.textContent = "Loading\u2026";
-    fetch("data/" + type + ".json").then(function (r) {
+    fetch("data/" + type + ".json?v=" + ASSET_VER).then(function (r) {
       if (!r.ok) throw new Error(r.status);
       return r.json();
     }).then(function (d) { cache[type] = d; apply(); })
@@ -329,8 +335,12 @@
   });
   $("prev").addEventListener("click", function () { show(cur.i - 1); });
   $("next").addEventListener("click", function () { show(cur.i + 1); });
-  $("rand").addEventListener("click", randomMap);
-  $("slide").addEventListener("click", toggleSlide);
+  $("rand").addEventListener("click", function (ev) { ev.stopPropagation(); randomMap(); });
+  $("slide").addEventListener("click", function (ev) {
+    ev.preventDefault();
+    ev.stopPropagation();
+    toggleSlide();
+  });
   $("slide-secs").addEventListener("change", function () { if (playing) scheduleAdvance(); });
   go.addEventListener("change", function () {
     var v = parseInt(go.value, 10); if (!isNaN(v)) show(v - 1);
@@ -363,7 +373,12 @@
     if (h.type !== cur.type || h.func !== cur.func || h.i !== cur.i) load(h.type, h.func, h.i);
   });
 
-  function start() { var h = fromHash(); load(h.type, h.func, h.i); }
-  if (window.katex || document.readyState === "complete") start();
-  else window.addEventListener("load", start);
+  function start() {
+    if (start.done) return;
+    start.done = true;
+    var h = fromHash();
+    load(h.type, h.func, h.i);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+  else start();
 })();

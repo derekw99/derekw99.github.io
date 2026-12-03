@@ -6,10 +6,11 @@
   <title>Fractal Maps</title>
   <meta name="description" content="Gallery of Newton, Mandelbrot and Julia Fractal Maps generated from one family of complex functions.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css">
+  <!-- Bump ?v= here and ASSET_VER in gallery.js whenever these assets change. -->
+  <link rel="stylesheet" href="style.css?v=20261203c">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="gallery.js"></script>
+  <script defer src="gallery.js?v=20261203c"></script>
 </head>
 <body>
   <header class="top gallery-top">
@@ -36,22 +37,23 @@
           <select id="func"></select>
         </label>
         <label class="field"><span>Go to #</span>
+          <input id="goto" type="number" min="1" value="1" inputmode="numeric">
+        </label>
+        <div class="field">
+          <span>&nbsp;</span>
           <span class="goto-row">
-            <input id="goto" type="number" min="1" value="1" inputmode="numeric">
             <button type="button" class="btn-random" id="rand" title="Random map (R)">Random</button>
             <button type="button" class="btn-random btn-slide" id="slide" title="Slideshow (Space)" aria-pressed="false">▶ Slideshow</button>
-            <label class="slide-secs" title="Seconds between maps">
-              <select id="slide-secs" aria-label="Seconds between maps">
-                <option value="3">3s</option>
-                <option value="5">5s</option>
-                <option value="10" selected>10s</option>
-                <option value="20">20s</option>
-                <option value="30">30s</option>
-                <option value="60">60s</option>
-              </select>
-            </label>
+            <select id="slide-secs" aria-label="Seconds between maps" title="Seconds between maps">
+              <option value="3">3s</option>
+              <option value="5">5s</option>
+              <option value="10" selected>10s</option>
+              <option value="20">20s</option>
+              <option value="30">30s</option>
+              <option value="60">60s</option>
+            </select>
           </span>
-        </label>
+        </div>
                 <div class="field counter-wrap">
           <span>&nbsp;</span>
           <div class="counter" id="counter" aria-live="polite">&nbsp;</div>
