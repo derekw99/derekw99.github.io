@@ -46,6 +46,16 @@
       border-radius: 12px; box-shadow: var(--shadow); padding: 12px 16px 16px; }
     figure.chart img { width: 100%; height: auto; display: block; }
     figure.chart figcaption { color: var(--muted); font-size: 13px; line-height: 1.45; margin-top: 10px; }
+    figure.chart figcaption p { margin: 0 0 6px; }
+    ul.chart-notes { list-style: none; margin: 0 0 10px; padding: 0; }
+    ul.chart-notes li { margin: 0; padding: 0; line-height: 1.45; }
+    .hist-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px; margin: 0 0 28px; }
+    .hist-grid figure { margin: 0; background: var(--paper); border: 1px solid var(--line);
+      border-radius: 12px; box-shadow: var(--shadow); padding: 10px 12px 12px; }
+    .hist-grid img { width: 100%; height: auto; display: block; }
+    .hist-grid figcaption { color: var(--muted); font-size: 13px; line-height: 1.45; margin-top: 8px; }
+    .missing { color: var(--muted); font-size: 13px; }
 
   </style>
 </head>
@@ -68,6 +78,7 @@
       <li><a href="#divergent">Divergent orbits</a></li>
       <li><a href="#skipped">Skipped rules</a></li>
       <li><a href="#peaks">Peak chart</a></li>
+      <li><a href="#periods">Period-length histograms</a></li>
     </ul>
 
     <div class="note">
@@ -254,13 +265,193 @@
     <h2 id="peaks">Peak values by rule</h2>
     <p>For each converged rule (no recorded divergence) whose surveyed maximum $K$ is at least $200$, the bar is $\log_{10}$ of the largest orbit peak
     found over all $K$ and starting values in the database. The bars are in
-    ascending order of that value.</p>
+    ascending order of that value. The number on top of each bar is the peak itself, written as $a\times 10^{b}$.</p>
     <figure class="chart">
       <img src="peak_log10.svg" alt="Bar chart of log base 10 of the largest orbit peak for each converged rule with max K at least 200, sorted in ascending order.">
-      <figcaption>Values computed from the survey databases, in ascending order. 5N_2_3: log<sub>10</sub> = 7.8165 (peak 6.55×10<sup>7</sup> at <i>K</i>=14,683, init=8,111, max <i>K</i>=16,207); 3N_2: log<sub>10</sub> = 10.7072 (peak 5.10×10<sup>10</sup> at <i>K</i>=3,741, init=6,547, max <i>K</i>=7,153); 17N_2_5_11: log<sub>10</sub> = 17.1850 (peak 1.53×10<sup>17</sup> at <i>K</i>=87, init=711, max <i>K</i>=301); 19N_2_5_7: log<sub>10</sub> = 17.2333 (peak 1.71×10<sup>17</sup> at <i>K</i>=39, init=6,093, max <i>K</i>=281); 25N_2_3_11: log<sub>10</sub> = 17.3525 (peak 2.25×10<sup>17</sup> at <i>K</i>=5, init=7,759, max <i>K</i>=203); 25N_2_3_7: log<sub>10</sub> = 17.3525 (peak 2.25×10<sup>17</sup> at <i>K</i>=19, init=6,707, max <i>K</i>=601); 7N_2_3: log<sub>10</sub> = 76.0417 (peak 1.10×10<sup>76</sup> at <i>K</i>=6,149, init=2,543, max <i>K</i>=7,699); 7N_2_5: log<sub>10</sub> = 111.3213 (peak 2.10×10<sup>111</sup> at <i>K</i>=3,181, init=4,583, max <i>K</i>=3,223). Converged rules with max <i>K</i> below 200 are omitted from the chart but remain in the batch survey: 37N_2_3_5 (max <i>K</i>=143), 17N_2_3 (max <i>K</i>=61), 13N_2_5 (max <i>K</i>=47), 11N_2_13 (max <i>K</i>=31), 17N_2_7_11 (max <i>K</i>=29), 13N_2_11 (max <i>K</i>=27), 19N_2_3 (max <i>K</i>=13), 23N_2_3 (max <i>K</i>=11), 23N_2_5 (max <i>K</i>=9), 29N_2_5 (max <i>K</i>=9), 17N_2_5 (max <i>K</i>=3), 19N_2_5 (max <i>K</i>=3), 21N_2_5 (max <i>K</i>=1), 27N_2_5 (max <i>K</i>=1).</figcaption>
+      <figcaption>
+        <p>Values computed from the survey databases, in ascending order:</p>
+        <ul class="chart-notes">
+          <li>5N_2_3: peak 6.55×10<sup>7</sup> at <i>K</i>=14,683, init=8,111, max <i>K</i>=16,207</li>
+          <li>3N_2: peak 5.10×10<sup>10</sup> at <i>K</i>=3,741, init=6,547, max <i>K</i>=7,153</li>
+          <li>17N_2_5_11: peak 1.53×10<sup>17</sup> at <i>K</i>=87, init=711, max <i>K</i>=301</li>
+          <li>19N_2_5_7: peak 1.71×10<sup>17</sup> at <i>K</i>=39, init=6,093, max <i>K</i>=281</li>
+          <li>25N_2_3_11: peak 2.25×10<sup>17</sup> at <i>K</i>=5, init=7,759, max <i>K</i>=203</li>
+          <li>25N_2_3_7: peak 2.25×10<sup>17</sup> at <i>K</i>=19, init=6,707, max <i>K</i>=601</li>
+          <li>7N_2_3: peak 1.10×10<sup>76</sup> at <i>K</i>=6,149, init=2,543, max <i>K</i>=7,699</li>
+          <li>7N_2_5: peak 2.10×10<sup>111</sup> at <i>K</i>=3,181, init=4,583, max <i>K</i>=3,223</li>
+        </ul>
+        <p>Converged rules with max <i>K</i> below 200 are omitted from the chart but remain in the batch survey:</p>
+        <ul class="chart-notes">
+          <li>37N_2_3_5 (max <i>K</i>=143)</li>
+          <li>17N_2_3 (max <i>K</i>=61)</li>
+          <li>13N_2_5 (max <i>K</i>=47)</li>
+          <li>11N_2_13 (max <i>K</i>=31)</li>
+          <li>17N_2_7_11 (max <i>K</i>=29)</li>
+          <li>13N_2_11 (max <i>K</i>=27)</li>
+          <li>19N_2_3 (max <i>K</i>=13)</li>
+          <li>23N_2_3 (max <i>K</i>=11)</li>
+          <li>23N_2_5 (max <i>K</i>=9)</li>
+          <li>29N_2_5 (max <i>K</i>=9)</li>
+          <li>17N_2_5 (max <i>K</i>=3)</li>
+          <li>19N_2_5 (max <i>K</i>=3)</li>
+          <li>21N_2_5 (max <i>K</i>=1)</li>
+          <li>27N_2_5 (max <i>K</i>=1)</li>
+        </ul>
+      </figcaption>
     </figure>
 
-    <p class="gen">Generated 2026-12-03 00:53 (America/New_York) by <code>make_web.py</code>
+    
+    <h2 id="periods">Period-length histograms</h2>
+    <p>For each rule that has cycle records in its database, the plot is a
+    histogram of cycle (period) lengths. The height of each stem is the number of
+    distinct $K$ whose set of recorded cycle lengths contains that length
+    &mdash; not the number of starting values or iterations. A $K$ that has two
+    cycles of the same length is counted once. The title of each graph gives the
+    total number of $K$ surveyed. The horizontal axis is logarithmic when the
+    range of lengths is wide. All configured rules with a <code>Periods</code>
+    table are shown, in the same order as the coverage table, including rules
+    with a recorded divergent orbit (those still have cycle records at earlier
+    $K$).</p>
+    <div class="hist-grid">
+      <figure>
+        <img src="period_hist/3N_2.svg" alt="3N_2 period-length histogram, 3,577 K surveyed">
+        <figcaption>3N_2: 892 distinct period lengths; 3,577 $K$ surveyed</figcaption>
+      </figure>
+      <figure>
+        <img src="period_hist/5N_2.svg" alt="5N_2 period-length histogram, 176 K surveyed">
+        <figcaption>5N_2: 580 distinct period lengths; 176 $K$ surveyed</figcaption>
+      </figure>
+      <figure>
+        <img src="period_hist/5N_2_3.svg" alt="5N_2_3 period-length histogram, 5,403 K surveyed">
+        <figcaption>5N_2_3: 574 distinct period lengths; 5,403 $K$ surveyed</figcaption>
+      </figure>
+      <figure>
+        <img src="period_hist/7N_2.svg" alt="7N_2 period-length histogram, 1 K surveyed">
+        <figcaption>7N_2: 1 distinct period lengths; 1 $K$ surveyed</figcaption>
+      </figure>
+      <figure>
+        <img src="period_hist/7N_2_3.svg" alt="7N_2_3 period-length histogram, 2,567 K surveyed">
+        <figcaption>7N_2_3: 1,455 distinct period lengths; 2,567 $K$ surveyed</figcaption>
+      </figure>
+      <figure>
+        <img src="period_hist/7N_2_5.svg" alt="7N_2_5 period-length histogram, 1,290 K surveyed">
+        <figcaption>7N_2_5: 1,242 distinct period lengths; 1,290 $K$ surveyed</figcaption>
+      </figure>
+      <figure>
+        <img src="period_hist/9N_2_7.svg" alt="9N_2_7 period-length histogram, 193 K surveyed">
+        <figcaption>9N_2_7: 595 distinct period lengths; 193 $K$ surveyed</figcaption>
+      </figure>
+      <figure>
+        <img src="period_hist/11N_2_3.svg" alt="11N_2_3 period-length histogram, 1 K surveyed">
+        <figcaption>11N_2_3: 1 distinct period lengths; 1 $K$ surveyed</figcaption>
+      </figure>
+      <figure>
+        <img src="period_hist/11N_2_5.svg" alt="11N_2_5 period-length histogram, 21 K surveyed">
+        <figcaption>11N_2_5: 79 distinct period lengths; 21 $K$ surveyed</figcaption>
+      </figure>
+      <figure>
+        <img src="period_hist/11N_2_13.svg" alt="11N_2_13 period-length histogram, 15 K surveyed">
+        <figcaption>11N_2_13: 68 distinct period lengths; 15 $K$ surveyed</figcaption>
+      </figure>
+      <figure>
+        <img src="period_hist/13N_2_3.svg" alt="13N_2_3 period-length histogram, 102 K surveyed">
+        <figcaption>13N_2_3: 353 distinct period lengths; 102 $K$ surveyed</figcaption>
+      </figure>
+      <figure>
+        <img src="period_hist/13N_2_5.svg" alt="13N_2_5 period-length histogram, 19 K surveyed">
+        <figcaption>13N_2_5: 75 distinct period lengths; 19 $K$ surveyed</figcaption>
+      </figure>
+      <figure>
+        <img src="period_hist/13N_2_11.svg" alt="13N_2_11 period-length histogram, 13 K surveyed">
+        <figcaption>13N_2_11: 53 distinct period lengths; 13 $K$ surveyed</figcaption>
+      </figure>
+      <figure>
+        <img src="period_hist/13N_2_17.svg" alt="13N_2_17 period-length histogram, 11 K surveyed">
+        <figcaption>13N_2_17: 58 distinct period lengths; 11 $K$ surveyed</figcaption>
+      </figure>
+      <figure>
+        <img src="period_hist/13N_2_5_11.svg" alt="13N_2_5_11 period-length histogram, 163 K surveyed">
+        <figcaption>13N_2_5_11: 514 distinct period lengths; 163 $K$ surveyed</figcaption>
+      </figure>
+      <figure>
+        <img src="period_hist/17N_2_3.svg" alt="17N_2_3 period-length histogram, 21 K surveyed">
+        <figcaption>17N_2_3: 88 distinct period lengths; 21 $K$ surveyed</figcaption>
+      </figure>
+      <figure>
+        <img src="period_hist/17N_2_5.svg" alt="17N_2_5 period-length histogram, 2 K surveyed">
+        <figcaption>17N_2_5: 10 distinct period lengths; 2 $K$ surveyed</figcaption>
+      </figure>
+      <figure>
+        <img src="period_hist/17N_2_5_7.svg" alt="17N_2_5_7 period-length histogram, 122 K surveyed">
+        <figcaption>17N_2_5_7: 390 distinct period lengths; 122 $K$ surveyed</figcaption>
+      </figure>
+      <figure>
+        <img src="period_hist/17N_2_5_11.svg" alt="17N_2_5_11 period-length histogram, 110 K surveyed">
+        <figcaption>17N_2_5_11: 265 distinct period lengths; 110 $K$ surveyed</figcaption>
+      </figure>
+      <figure>
+        <img src="period_hist/17N_2_7_11.svg" alt="17N_2_7_11 period-length histogram, 12 K surveyed">
+        <figcaption>17N_2_7_11: 30 distinct period lengths; 12 $K$ surveyed</figcaption>
+      </figure>
+      <figure>
+        <img src="period_hist/19N_2_3.svg" alt="19N_2_3 period-length histogram, 5 K surveyed">
+        <figcaption>19N_2_3: 22 distinct period lengths; 5 $K$ surveyed</figcaption>
+      </figure>
+      <figure>
+        <img src="period_hist/19N_2_5.svg" alt="19N_2_5 period-length histogram, 2 K surveyed">
+        <figcaption>19N_2_5: 10 distinct period lengths; 2 $K$ surveyed</figcaption>
+      </figure>
+      <figure>
+        <img src="period_hist/19N_2_5_7.svg" alt="19N_2_5_7 period-length histogram, 97 K surveyed">
+        <figcaption>19N_2_5_7: 210 distinct period lengths; 97 $K$ surveyed</figcaption>
+      </figure>
+      <figure>
+        <img src="period_hist/21N_2_5.svg" alt="21N_2_5 period-length histogram, 1 K surveyed">
+        <figcaption>21N_2_5: 4 distinct period lengths; 1 $K$ surveyed</figcaption>
+      </figure>
+      <figure>
+        <img src="period_hist/23N_2_3.svg" alt="23N_2_3 period-length histogram, 4 K surveyed">
+        <figcaption>23N_2_3: 18 distinct period lengths; 4 $K$ surveyed</figcaption>
+      </figure>
+      <figure>
+        <img src="period_hist/23N_2_5.svg" alt="23N_2_5 period-length histogram, 4 K surveyed">
+        <figcaption>23N_2_5: 12 distinct period lengths; 4 $K$ surveyed</figcaption>
+      </figure>
+      <figure>
+        <img src="period_hist/23N_2_3_7.svg" alt="23N_2_3_7 period-length histogram, 603 K surveyed">
+        <figcaption>23N_2_3_7: 1,592 distinct period lengths; 603 $K$ surveyed</figcaption>
+      </figure>
+      <figure>
+        <img src="period_hist/23N_2_3_11.svg" alt="23N_2_3_11 period-length histogram, 107 K surveyed">
+        <figcaption>23N_2_3_11: 348 distinct period lengths; 107 $K$ surveyed</figcaption>
+      </figure>
+      <figure>
+        <img src="period_hist/25N_2_3_7.svg" alt="25N_2_3_7 period-length histogram, 172 K surveyed">
+        <figcaption>25N_2_3_7: 424 distinct period lengths; 172 $K$ surveyed</figcaption>
+      </figure>
+      <figure>
+        <img src="period_hist/25N_2_3_11.svg" alt="25N_2_3_11 period-length histogram, 62 K surveyed">
+        <figcaption>25N_2_3_11: 159 distinct period lengths; 62 $K$ surveyed</figcaption>
+      </figure>
+      <figure>
+        <img src="period_hist/27N_2_5.svg" alt="27N_2_5 period-length histogram, 1 K surveyed">
+        <figcaption>27N_2_5: 3 distinct period lengths; 1 $K$ surveyed</figcaption>
+      </figure>
+      <figure>
+        <img src="period_hist/29N_2_5.svg" alt="29N_2_5 period-length histogram, 4 K surveyed">
+        <figcaption>29N_2_5: 15 distinct period lengths; 4 $K$ surveyed</figcaption>
+      </figure>
+      <figure>
+        <img src="period_hist/31N_2_3_5.svg" alt="31N_2_3_5 period-length histogram, 62 K surveyed">
+        <figcaption>31N_2_3_5: 231 distinct period lengths; 62 $K$ surveyed</figcaption>
+      </figure>
+      <figure>
+        <img src="period_hist/37N_2_3_5.svg" alt="37N_2_3_5 period-length histogram, 39 K surveyed">
+        <figcaption>37N_2_3_5: 105 distinct period lengths; 39 $K$ surveyed</figcaption>
+      </figure>
+    </div>
+
+    <p class="gen">Generated 2026-12-03 09:21 (America/New_York) by <code>make_web.py</code>
     from the <code>.db</code> files and logs in the survey repository.</p>
   </main>
 </body>
