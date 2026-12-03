@@ -80,6 +80,22 @@
     return FUNCS[0];
   }
 
+  // Natural file-name order: Poly2 before Poly10, 99 before 100. A map and its zooms
+  // share a name apart from the number at the end, so they land next to each other.
+  // The data files are written in this order already; sorting here keeps it true
+  // whatever order a file was built in. Filtering keeps this order.
+  function natKey(s) {
+    return String(s).split(/(\d+)/).map(function (t, i) { return i % 2 ? parseInt(t, 10) : t; });
+  }
+  function natCmp(a, b) {
+    var x = natKey(a.id), y = natKey(b.id), n = Math.min(x.length, y.length);
+    for (var i = 0; i < n; i++) {
+      if (x[i] < y[i]) return -1;
+      if (x[i] > y[i]) return 1;
+    }
+    return x.length - y.length;
+  }
+
   function filtered() {
     var list = cache[cur.type] || [];
     var f = funcMeta(cur.func);
@@ -299,7 +315,7 @@
     fetch("data/" + type + ".json?v=" + ASSET_VER).then(function (r) {
       if (!r.ok) throw new Error(r.status);
       return r.json();
-    }).then(function (d) { cache[type] = d; apply(); })
+    }).then(function (d) { d.sort(natCmp); cache[type] = d; apply(); })
       .catch(function (err) {
         desc.innerHTML = '<p class="err">Could not load the map list (' + esc(err.message) + ').</p>';
       });
