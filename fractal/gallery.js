@@ -5,21 +5,37 @@
     mandelbrot: { name: "Mandelbrot", anchor: "mandelbrot" },
     julia:      { name: "Julia",      anchor: "julia" }
   };
-  var cache = {};            // type -> array of entries
-  var cur = { type: "newton", i: 0 };
+  // Labels match GenFractal.py FUNC_* values. E/P is included even though
+  // it was omitted from the request, because it is a real function type.
+  var FUNCS = [
+    { id: "any",  label: "Any",  key: null,  slug: null },
+    { id: "P",    label: "P",    key: "P",    slug: "P" },
+    { id: "P+E",  label: "P+E",  key: "P+E",  slug: "PplusE" },
+    { id: "P*E",  label: "P*E",  key: "P*E",  slug: "PtimesE" },
+    { id: "P/E",  label: "P/E",  key: "P/E",  slug: "PdivE" },
+    { id: "E/P",  label: "E/P",  key: "E/P",  slug: "EdivP" }
+  ];
+  var SLUG = {};
+  FUNCS.forEach(function (f) { if (f.slug) SLUG[f.slug.toLowerCase()] = f.id; });
+
+  var cache = {};
+  var cur = { type: "newton", func: "any", i: 0 };
   var $ = function (id) { return document.getElementById(id); };
-  var img = $("img"), desc = $("desc"), counter = $("counter"), sel = $("type"), go = $("goto");
+  var img = $("img"), desc = $("desc"), counter = $("counter");
+  var sel = $("type"), funcSel = $("func"), go = $("goto");
+  var openDetails = false;
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   function tex(el, src) {
+    if (!el) return;
     if (window.katex) {
       try { window.katex.render(src, el, { throwOnError: false, displayMode: false }); return; } catch (e) {}
     }
     el.textContent = src;
   }
-  function texHtml(src) { // returns an HTML string; falls back to <code>
+  function texHtml(src) {
     if (window.katex) {
       try { return window.katex.renderToString(src, { throwOnError: false }); } catch (e) {}
     }
@@ -33,7 +49,6 @@
     return num(re) + (im < 0 ? " \u2212 " : " + ") + num(Math.abs(im)) + "i";
   }
 
-  // --- function form (no parameter values) -------------------------------
   function funcTex(e) {
     var P = "P_{" + e.p + "}(z)", E = "E_{" + e.q + "}(z)";
     switch (e.func_type) {
@@ -51,19 +66,28 @@
       s += ",\\qquad E_{" + e.q + "}(z) = \\sum_{m=0}^{" + (e.q - 1) + "} B_m\\, z^m e^{C_m z}";
     return s;
   }
-  function iterTex(t, e) {
+  function iterTex(t) {
     if (t === "newton") return "z_{n+1} = z_n - \\dfrac{F(z_n)}{F'(z_n)},\\quad z_0 = c";
     if (t === "julia") return "z_{n+1} = z_n + F(z_n),\\quad z_0 = c";
     return "z_{n+1} = z_n + F_c(z_n),\\quad z_0 = c";
   }
-  function mapTex(m) { // "A3" -> "A_{3}"
-    return m.charAt(0) + "_{" + m.slice(1) + "}";
+  function mapTex(m) { return m.charAt(0) + "_{" + m.slice(1) + "}"; }
+
+  function funcMeta(id) {
+    for (var i = 0; i < FUNCS.length; i++) if (FUNCS[i].id === id) return FUNCS[i];
+    return FUNCS[0];
   }
 
-  // --- parameters ---------------------------------------------------------
+  function filtered() {
+    var list = cache[cur.type] || [];
+    var f = funcMeta(cur.func);
+    if (!f.key) return list;
+    return list.filter(function (e) { return e.func_type === f.key; });
+  }
+
   function coefRows(letter, list, mapped) {
     var rows = [];
-    list.forEach(function (c) {
+    (list || []).forEach(function (c) {
       if (mapped === letter + c[0]) return;
       rows.push(texHtml(letter + "_{" + c[0] + "} = " + cplx(c[1], c[2]).replace(/\u2212/g, "-")));
     });
@@ -98,16 +122,71 @@
     return '<table class="params">' + rows.join("") + "</table>";
   }
 
-  // --- rendering ----------------------------------------------------------
-  var openDetails = false;
+  function setHash() {
+    var f = funcMeta(cur.func);
+    var h = "#" + cur.type;
+    if (f.slug) h += "/" + f.slug;
+    if (filtered().length) h += "/" + (cur.i + 1);
+    if (location.hash !== h) history.replaceState(null, "", h);
+  }
+
+  function fillFuncOptions() {
+    var list = cache[cur.type] || [];
+    var counts = {};
+    list.forEach(function (e) { counts[e.func_type] = (counts[e.func_type] || 0) + 1; });
+    funcSel.innerHTML = "";
+    FUNCS.forEach(function (f) {
+      var n = f.key ? (counts[f.key] || 0) : list.length;
+      var o = document.createElement("option");
+      o.value = f.id;
+      o.textContent = f.label + " (" + n + ")";
+      funcSel.appendChild(o);
+    });
+    funcSel.value = funcMeta(cur.func).id;
+    if (funcSel.selectedIndex < 0) { cur.func = "any"; funcSel.value = "any"; }
+  }
+
+  function setControlsEnabled(on) {
+    $("prev").disabled = $("next").disabled = $("rand").disabled = !on;
+    go.disabled = !on;
+  }
+
+  function renderEmpty() {
+    $("stage").classList.add("is-empty");
+    img.removeAttribute("src");
+    img.alt = "No maps";
+    var T = TYPES[cur.type], f = funcMeta(cur.func);
+    counter.textContent = T.name + " · 0 / 0";
+    go.value = ""; go.max = 0;
+    $("full").removeAttribute("href");
+    desc.innerHTML = '<p class="err">No maps for this combination' +
+      " (map type " + esc(T.name) + ", function " + esc(f.label) + ").</p>";
+    setControlsEnabled(false);
+    setHash();
+  }
+
+  var keep = [];
+  function preload(list) {
+    var n = list.length; keep = [];
+    if (n < 2) return;
+    [1, -1, 2].forEach(function (d) {
+      var im = new Image(); im.src = list[(cur.i + d + n) % n].img; keep.push(im);
+    });
+  }
+
   function render() {
-    var list = cache[cur.type], e = list[cur.i], T = TYPES[cur.type];
+    var list = filtered(), T = TYPES[cur.type];
+    if (!list.length) { renderEmpty(); return; }
+    $("stage").classList.remove("is-empty");
+    setControlsEnabled(true);
+    if (cur.i < 0 || cur.i >= list.length) cur.i = 0;
+    var e = list[cur.i];
     img.src = e.img;
     img.alt = T.name + " map " + (cur.i + 1) + ": " + e.id;
     counter.textContent = T.name + " \u00b7 " + (cur.i + 1) + " / " + list.length;
     go.max = list.length; go.value = cur.i + 1;
     $("full").href = e.img;
-    history.replaceState(null, "", "#" + cur.type + "/" + (cur.i + 1));
+    setHash();
 
     var html = '<p class="row"><span class="label">Map type</span><span class="maptype">' +
       '<a href="maps.html#' + T.anchor + '" title="Explanation of ' + T.name + ' maps">' + T.name + ' map</a></span>' +
@@ -122,45 +201,82 @@
       paramsHtml(cur.type, e) + "</details>";
     desc.innerHTML = html;
     tex($("m-f"), funcTex(e) + ",\\quad " + defsTex(e));
-    tex($("m-it"), iterTex(cur.type, e));
+    tex($("m-it"), iterTex(cur.type));
     if (cur.type === "mandelbrot") tex($("m-map"), mapTex(e.mapping));
     $("det").addEventListener("toggle", function (ev) { openDetails = ev.target.open; });
-    preload();
-  }
-
-  var keep = [];
-  function preload() {
-    var list = cache[cur.type], n = list.length; keep = [];
-    [1, -1, 2].forEach(function (d) {
-      var im = new Image(); im.src = list[(cur.i + d + n) % n].img; keep.push(im);
-    });
+    preload(list);
   }
 
   function show(i) {
-    var n = cache[cur.type].length;
+    var n = filtered().length;
+    if (!n) { renderEmpty(); return; }
     cur.i = ((i % n) + n) % n;
     render();
   }
-  function load(type, idx) {
-    cur.type = type; sel.value = type;
-    var done = function () { show(idx || 0); };
-    if (cache[type]) return done();
+
+  function currentId() {
+    var list = filtered();
+    return list[cur.i] ? list[cur.i].id : null;
+  }
+
+  function load(type, func, idx, preferId) {
+    cur.type = type;
+    cur.func = funcMeta(func).id;
+    sel.value = type;
+    var apply = function () {
+      fillFuncOptions();
+      var list = filtered();
+      if (preferId) {
+        var j = -1;
+        for (var k = 0; k < list.length; k++) if (list[k].id === preferId) { j = k; break; }
+        cur.i = j >= 0 ? j : 0;
+      } else {
+        cur.i = idx || 0;
+      }
+      render();
+    };
+    if (cache[type]) return apply();
     counter.textContent = "Loading\u2026";
     fetch("data/" + type + ".json").then(function (r) {
       if (!r.ok) throw new Error(r.status);
       return r.json();
-    }).then(function (d) { cache[type] = d; done(); })
-      .catch(function (err) { desc.innerHTML = '<p class="err">Could not load the map list (' + esc(err.message) + ').</p>'; });
+    }).then(function (d) { cache[type] = d; apply(); })
+      .catch(function (err) {
+        desc.innerHTML = '<p class="err">Could not load the map list (' + esc(err.message) + ').</p>';
+      });
   }
 
   function fromHash() {
-    var m = /^#(newton|mandelbrot|julia)(?:\/(\d+))?$/.exec(location.hash);
-    return m ? { type: m[1], i: m[2] ? parseInt(m[2], 10) - 1 : 0 } : { type: "newton", i: 0 };
+    var m = /^#(newton|mandelbrot|julia)(?:\/([A-Za-z][A-Za-z0-9]*))?(?:\/(\d+))?$/.exec(location.hash);
+    if (!m) return { type: "newton", func: "any", i: 0 };
+    var func = "any", rest = m[2], idx = m[3];
+    if (rest) {
+      if (/^\d+$/.test(rest)) { idx = rest; }
+      else if (SLUG[rest.toLowerCase()]) { func = SLUG[rest.toLowerCase()]; }
+    }
+    return { type: m[1], func: func, i: idx ? parseInt(idx, 10) - 1 : 0 };
   }
 
-  sel.addEventListener("change", function () { sel.blur(); load(sel.value, 0); });
+  function randomMap() {
+    var n = filtered().length;
+    if (n <= 1) return;
+    var j;
+    do { j = Math.floor(Math.random() * n); } while (j === cur.i);
+    show(j);
+  }
+
+  sel.addEventListener("change", function () {
+    sel.blur();
+    load(sel.value, cur.func, 0);
+  });
+  funcSel.addEventListener("change", function () {
+    funcSel.blur();
+    var keep = currentId();
+    load(cur.type, funcSel.value, 0, keep);
+  });
   $("prev").addEventListener("click", function () { show(cur.i - 1); });
   $("next").addEventListener("click", function () { show(cur.i + 1); });
+  $("rand").addEventListener("click", randomMap);
   go.addEventListener("change", function () {
     var v = parseInt(go.value, 10); if (!isNaN(v)) show(v - 1);
   });
@@ -169,6 +285,7 @@
     if (tg === "INPUT" || tg === "SELECT" || tg === "TEXTAREA" || ev.altKey || ev.ctrlKey || ev.metaKey) return;
     if (ev.key === "ArrowLeft") { ev.preventDefault(); show(cur.i - 1); }
     else if (ev.key === "ArrowRight") { ev.preventDefault(); show(cur.i + 1); }
+    else if (ev.key === "r" || ev.key === "R") { ev.preventDefault(); randomMap(); }
   });
   var tx = null;
   $("stage").addEventListener("touchstart", function (ev) { tx = ev.touches[0].clientX; }, { passive: true });
@@ -178,10 +295,11 @@
     if (Math.abs(dx) > 50) show(cur.i + (dx < 0 ? 1 : -1));
   });
   window.addEventListener("hashchange", function () {
-    var h = fromHash(); if (h.type !== cur.type || h.i !== cur.i) load(h.type, h.i);
+    var h = fromHash();
+    if (h.type !== cur.type || h.func !== cur.func || h.i !== cur.i) load(h.type, h.func, h.i);
   });
 
-  function start() { var h = fromHash(); load(h.type, h.i); }
+  function start() { var h = fromHash(); load(h.type, h.func, h.i); }
   if (window.katex || document.readyState === "complete") start();
   else window.addEventListener("load", start);
 })();

@@ -16,7 +16,7 @@ h1 { margin: 0; font-size: 32px; font-weight: 650; letter-spacing: -.03em; }
 .lede { margin: 0; max-width: 460px; color: #d5e7e3; font-size: 15px; }
 .top a { color: #bfe6e0; }
 .nav { max-width: 1180px; margin: 0 auto; padding: 10px 20px 0; font-size: 14px; }
-main { max-width: 1180px; margin: 0 auto; padding: 14px 20px 40px; }
+main { max-width: 1180px; margin: 0 auto; padding: 16px 20px 40px; }
 
 /* gallery */
 .controls { display: flex; gap: 14px; align-items: end; flex-wrap: wrap; margin-bottom: 12px; }
@@ -52,6 +52,39 @@ table.params th { color: var(--muted); font-weight: 600; width: 190px; white-spa
 code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; word-break: break-all; }
 .hint { color: var(--muted); font-size: 13px; margin-top: 10px; }
 .err { background: #fde8e8; border: 1px solid #e3a0a0; padding: 10px 14px; border-radius: 8px; }
+
+
+.byline { margin: 4px 0 0; font-size: 14px; color: #b7d4cf; }
+.gallery-top .top-bar {
+  max-width: 1180px; margin: 0 auto; padding: 16px 20px 10px;
+  display: flex; gap: 16px 28px; justify-content: space-between;
+  align-items: end; flex-wrap: wrap;
+}
+.gallery-top .controls { margin: 0; flex: 1 1 560px; }
+.gallery-top .field { color: #b7d4cf; }
+.gallery-top .field select, .gallery-top .field input, .gallery-top .btn-random {
+  background: #f4fbfa; border-color: #8eb8b2;
+}
+.gallery-top .field select { min-width: 150px; }
+.gallery-top .counter { color: #d5e7e3; margin-left: 0; padding: 8px 0; white-space: nowrap; }
+.gallery-top .counter-wrap { margin-left: auto; }
+.by-nav { margin-left: 12px; font-size: 13px; color: #8eb8b2; white-space: nowrap; }
+.gallery-top { padding-bottom: 4px; }
+.goto-row { display: flex; gap: 8px; align-items: center; }
+.btn-random {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 8px;
+  padding: 8px 14px; cursor: pointer; font-size: 15px; white-space: nowrap;
+  color: var(--ink);
+}
+.btn-random:hover, .btn-random:focus-visible { background: #e3f0ed; outline: none; }
+.btn-random:disabled, .arrow:disabled { opacity: .4; cursor: default; }
+.stage.is-empty img { visibility: hidden; }
+.nav-author { color: var(--muted); }
+
+@media (max-width: 600px) {
+  .gallery-top .top-bar { align-items: start; }
+  .gallery-top .field select { min-width: 120px; }
+}
 
 /* explanation page */
 article { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 8px 28px 24px;
