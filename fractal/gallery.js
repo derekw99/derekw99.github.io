@@ -188,9 +188,10 @@
     $("full").href = e.img;
     setHash();
 
-    var html = '<p class="row"><span class="label">Map type</span><span class="maptype">' +
+    var html = '<p class="row headline"><span class="maptype">' +
       '<a href="maps.html#' + T.anchor + '" title="Explanation of ' + T.name + ' maps">' + T.name + ' map</a></span>' +
-      '<span class="badge">' + esc(e.func_type) + '</span></p>' +
+      '<span class="badge">' + esc(e.func_type) + '</span>' +
+      '<span class="filename">' + esc(e.id) + '</span></p>' +
       '<p class="row"><span class="label">Function</span><span class="math" id="m-f"></span></p>' +
       '<p class="row"><span class="label">Iteration</span><span class="math" id="m-it"></span></p>';
     if (cur.type === "mandelbrot") {
