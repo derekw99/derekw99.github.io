@@ -1,0 +1,30 @@
+# ent_lj_small.inp -- input for ent_lj.py  (usage: python ent_lj.py ent_lj_small.inp)
+# Lennard-Jones version of the corner-start experiment, small N, dilute gas.
+# Reduced LJ units: sigma = LJRmin/2^(1/6) = 1, eps = m = k_B = 1, time unit tau = sigma sqrt(m/eps).
+
+Summary = "Lennard-Jones gas, small N: 150 particles start packed in an 8^3 corner (rho* = 0.29) at T0 ~ 1.5 and expand into a 20^3 box (rho* = 0.019); the attraction turns kinetic into potential energy, T falls to ~0.7 (below the LJ critical T* ~ 1.3, so small clusters form); velocity Verlet dt = 0.002, truncated-and-shifted LJ at r_c = 2.5 sigma (LJRmin = 2^(1/6), LJCutoff = 2.227); 5 runs, 300-frame movie of run 1."
+
+N            = 150
+Mass         = 1.0
+Box          = 20x20x20
+InitRegion   = 8x8x8
+InitCorner   = 0,0,0
+KEMin        = 1.5           # KE uniform in [1.5, 3]: mean 2.25 -> T0 ~ 1.5 eps
+KEMax        = 3.0
+ZeroMomentum = yes
+
+LJEpsilon    = 1.0           # well depth eps
+LJRmin       = 1.122462048309373  # position of the minimum = 2^(1/6) sigma for the old sigma = 1 (v6.5 Rmin form)
+LJCutoff     = 2.2272467953508    # r_c = LJCutoff x LJRmin = 2.5 (= the old 2.5 sigma; v6.5: ratio of LJRmin)
+LJShift      = yes           # truncated and shifted (U continuous at r_c)
+TimeStep     = 0.002         # velocity Verlet step (0.002 tau)
+
+TotalTime      = 1000
+OutputInterval = 2
+Cells        = 3x3x3         # 27 coarse-graining cells for S_pos (N/cell ~ 5.6)
+VelocityBins = 40
+VelocityRange = 5
+
+Movie        = 300           # mp4 of run 1 with 300 frames (ent_lj_small_movie.mp4)
+Seed         = 12345
+Runs         = 5

@@ -1,0 +1,34 @@
+# ent_g_small.inp -- input for ent_g.py  (usage: python ent_g.py ent_g_small.inp)
+# Self-gravitating particles that merge on contact, small N (O(N^2) direct force sum, no cutoff).
+# Units: m0 = Mass = 1, lengths in the box units, G a free parameter (not yet normalised).
+
+Summary = "Gravity, small N: 100 equal particles (m = 1, R = 0.5) start at rest-frame T0 ~ 1 in a 40^3 corner of a 100^3 box; G = 0.5 gives an initial virial ratio 2KE/|U| ~ 2.4 and a free-fall time t_ff ~ 19; particles closer than r_i + r_j merge (mass and momentum conserved, constant density); velocity Verlet dt = 0.005; 5 runs, 300-frame 3-D movie of run 1."
+
+N            = 100
+Mass         = 1.0
+R            = 0.5           # radius; contact (merge) distance r_i + r_j = 1 for two unmerged particles
+Box          = 100x100x100   # larger box than ent.py so the cloud does not collapse onto a wall at once
+InitRegion   = 40x40x40
+InitCorner   = 0,0,0
+KEMin        = 1             # KE uniform in [1, 2]: T0 ~ 1
+KEMax        = 2
+ZeroMomentum = yes
+
+G            = 0.5           # gravitational constant (free parameter)
+TimeStep     = 0.005         # velocity Verlet (t_c = sqrt((2R)^3/(2 G m0)) = 1: dt = 0.005 t_c)
+Merge        = yes
+MergeRadiusRule = volume     # merged radius R (m/m0)^(1/3)
+
+TotalTime      = 600
+OutputInterval = 2
+Cells        = 3x3x3
+VelocityBins = 40
+VelocityRange = 6
+SlopeWindow  = 0.8           # fit a over the last 80 % of the run (ent_g default)
+PlotBlock    = 5
+
+Movie        = 300           # 3-D mp4 of run 1 (ent_g_small_movie.mp4), colour = mass
+MovieView    = 3d
+MovieRotate  = 360
+Seed         = 2026
+Runs         = 5

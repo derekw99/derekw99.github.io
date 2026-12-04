@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About the simulation — Entropy</title>
+  <meta name="description" content="How the entropy-versus-time simulations work: elastic and inelastic hard-sphere collisions, the Lennard-Jones potential, and Newtonian gravity with merging.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css?v=20261204a">
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div>
+        <p class="eyebrow"><a href="./">Entropy</a></p>
+        <h1>About the simulation</h1>
+        <p class="byline">Huangxin (Derek) Wang
+          <span class="by-nav"><a href="../">Home</a> &middot; <a href="./">Gallery</a></span>
+        </p>
+      </div>
+      <p class="lede">Particles start packed in a corner of a box, a low-entropy state, and the programs follow the coarse-grained entropy as they spread, collide, attract or merge.</p>
+    </div>
+  </header>
+  <main>
+    <article>
+      <h2 id="idea">The question</h2>
+      <p>These runs are part of a project on whether entropy is “really one directional.” A gas of <em>N</em> particles is started in a small corner of a rectangular box, all with the same mass and with kinetic energies drawn from a narrow range. The programs then record coarse-grained <em>total</em> entropies as the system evolves: a configurational (position) entropy from how the particles fill a cell grid, a kinetic (momentum) entropy from the momentum histogram of each species, and a mixing entropy of the particle types. The kinetic temperature, the energies and the number of particles are recorded with them.</p>
+      <p>The headline chart on each gallery page is the entropy evolution: how those totals rise, overshoot or fall. A 3-D movie of the first run sits beside it when one was requested. The other charts, and a short commentary, follow underneath.</p>
+
+      <h2 id="systems">The four systems</h2>
+      <p>The dropdown on the gallery splits the runs by the physical model, which is read from the input file (not just the file name):</p>
+      <ul>
+        <li><strong>Gravity</strong> — the input sets a gravitational constant <code>G</code> (it may be a series). The program is <code>ent_g.py</code>: Newtonian attraction with a direct sum over all pairs, no cutoff, and a complete inelastic merger whenever two particles touch.</li>
+        <li><strong>LJ Potential</strong> — the input sets a Lennard-Jones key (<code>LJEpsilon</code>, <code>LJRmin</code> or <code>LJCutoff</code>). The program is <code>ent_lj.py</code>: a truncated-and-shifted Lennard-Jones force, integrated with velocity Verlet.</li>
+        <li><strong>Inelastic Collision</strong> — a hard-sphere run (<code>ent.py</code>) in which at least one of these is active: a nonzero inelastic probability, a nonzero energy change in a collision, a nonzero merge probability, or type change (A+A&nbsp;&rarr;&nbsp;B+B).</li>
+        <li><strong>Elastic Collision</strong> — every other hard-sphere run: ordinary elastic collisions, no merging and no type change.</li>
+      </ul>
+      <p>If a file could match more than one rule, the first match in that list wins, so a gravity input that also happens to merge is filed under Gravity.</p>
+
+      <h2 id="elastic">Elastic Collision</h2>
+      <p>Hard spheres in a box, event-driven molecular dynamics, elastic collisions that conserve energy and momentum. The particles start in a corner and fill the box. The position entropy rises toward a finite-<em>N</em> plateau; the momentum entropy stays close to the Maxwell–Boltzmann value once the directions have mixed. In a dilute elastic gas the total entropy therefore rises and then levels off. A series in <em>N</em> tests how the convergence time and the late-time slope scale.</p>
+
+      <h2 id="inelastic">Inelastic Collision</h2>
+      <p>The same hard-sphere engine, but a collision can be inelastic or exothermic (a fixed fractional energy change), can merge the two particles into one, or can turn a pair of type-A particles into type B. Merging always creates a new species, labelled by how many original particles it contains (M2, M3, &hellip;). The total entropy can fall: kinetic energy is removed, so the momentum entropy drops, and when particles merge the totals are proportional to the falling <em>N</em>(<em>t</em>). The mixing entropy of the new types rises, but usually not enough to offset that. The long-term growth rate <em>a</em> of <em>S</em>&nbsp;=&nbsp;<em>S</em><sub>0</sub>&nbsp;exp(<em>a t</em>) is fitted at the end of the run and, in a series, is regressed on the series variable.</p>
+
+      <h2 id="lj">LJ Potential</h2>
+      <p>The hard cores are replaced by a continuous Lennard-Jones interaction, written in the <em>R</em><sub>min</sub> form, truncated and shifted at a cutoff. There are no collisions: the motion is integrated with velocity Verlet, and neighbours within the cutoff come from a cell list. Expansion can pull particles out of each other’s wells, so temperature falls as potential energy rises; a cold, dense start can condense into a droplet and heat up. The charts include the potential and the total energy, and the energy error of the integrator. The coarse-grained entropy still counts only one-particle distributions, so it is not the thermodynamic entropy of a dense or clustered fluid.</p>
+
+      <h2 id="gravity">Gravity</h2>
+      <p>Newtonian gravity, a direct <em>O</em>(<em>N</em><sup>2</sup>) sum with no cutoff and no softening, plus a complete inelastic merger at contact (the new particle keeps the mass and the momentum and sits at the centre of mass; its radius grows as the cube root of the mass). <code>G</code> is a free parameter in the units of the input. The run prints the free-fall time of the initial region and the virial ratio 2<em>KE</em>/|<em>U</em>| at the start. A bound cloud can collapse, heat up (negative heat capacity) and end as one heavy body plus a few survivors. The totals <em>S</em><sub>pos</sub> and <em>S</em><sub>mom</sub> then fall with <em>N</em>, and the internal energy booked into merged bodies is not counted as entropy. A case that merges everything into one particle has a constant entropy at late times; the fit of the growth rate treats that as a degenerate point rather than a crash.</p>
+
+      <h2 id="publish">How a case is published</h2>
+      <p>Each input file is one case, keyed by the file name without the <code>.inp</code> suffix (for example <code>g2</code> or <code>ent_lj_small</code>). Rerunning the same input and publishing again <em>replaces</em> that page; it does not add a second copy. From the <code>simulation</code> folder, after a run:</p>
+      <pre><code>python3 publish_web.py g2.inp</code></pre>
+      <p>That commits the new charts and movie to the simulation repository, copies them onto this site under <code>Entropy/cases/g2/</code>, and pushes the site. <code>python3 publish_web.py</code> (no arguments) publishes every case that has an entropy chart. You can also set <code>Publish = yes</code> in the input, or pass <code>--publish</code> to <code>ent.py</code>, <code>ent_lj.py</code> or <code>ent_g.py</code>, so the same step happens at the end of the run. Left and right arrows (and the arrow keys) move between cases of the system you have selected; the address hash, for example <code>#gravity/g2</code>, is a stable link to that case.</p>
+    </article>
+  </main>
+</body>
+</html>

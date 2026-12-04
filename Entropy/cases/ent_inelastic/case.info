@@ -1,0 +1,79 @@
+# ent.py -- series summary: particles in a 3-D box
+# input file: ent_inelastic.inp
+# written: 2026-11-21 11:52:45 EST
+# Summary: Series in N; half of the collisions are inelastic and each removes exactly 7.5% of the impact energy (EnergyChange = -0.075): the gas cools and S_total falls at late times.
+#
+# ---- parameters ----
+#   N = 1000, 5000, 10000
+#   R = 0.5
+#   Mass = 1.0
+#   Box = 100x100x100
+#   InitRegion = 30x30x30
+#   InitCorner = 0,0,0
+#   KEMin = 1.0
+#   KEMax = 2.0
+#   ZeroMomentum = yes
+#   Restitution = 1.0
+#   InelasticProbability = 0.5
+#   EnergyChange = -0.075
+#   EnergyChangeBasis = normal
+#   MergeProbability = 0
+#   MergeRadiusRule = volume
+#   TotalTime = 400
+#   OutputInterval = 2
+#   Cells = 10x10x10
+#   EntropyVariable = momentum
+#   VelocityBins = 40
+#   TypeChange = 0
+#   VelocityRange = 5
+#   ConvergenceFraction = 0.99
+#   PlateauWindow = 0.2
+#   ConvergenceSmoothing = 5
+#   AFitModel = both
+#   SlopeWindow = 0.5
+#   PlotBlock = 1
+#   Movie = 0
+#   MovieView = 3d
+#   MovieRotate = 360
+#   Seed = 2026
+#   Runs = 3
+#   EqSamples = 200
+#   OverlapCheck = yes
+#   Engine = auto
+#   NeighborCell = auto
+#   Debug = no
+#   series: N = 1000, 5000, 10000   (curves: N)
+#   engine = numba
+#   timing (version 6.5): host grok-bot-vm-447813250 (Linux x86_64, 8 logical CPUs; Python 3.13.5, numba 0.68.1, 8 threads available); engine numba (compiled), single-threaded; all cases 2026-11-21 11:52:26 EST -> 2026-11-21 11:52:41 EST, 15.3 s (column wall_s = per case; per-run details in the per-case files)
+#
+# ---- per-case files (full header and time table) ----
+#   N=1000                        : ent_inelastic_N1000.info
+#   N=5000                        : ent_inelastic_N5000.info
+#   N=10000                       : ent_inelastic_N10000.info
+#
+# ---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----
+#   KE_end/KE0, T_end, N_end and the *_end/N0 entropies (S_mom: EntropyVariable = momentum) are ensemble means at t = TotalTime; wall_s is the wall-clock time for all runs of a case
+#         N      N0  S_eq/N0 Spos_pl/N0 t_conv_pos  t_reach t_conv_tot    dSpos/dt       +/-    dStot/dt       +/- dStot/dt/N0        a_exp       +/-        a_lin       +/-  pair_coll KE_end/KE0    T_end    N_end E_int/KE0 Spos_end/N0 S_mom_end/N0 Smix_end/N0 Stot_end/N0       T0  wall_s
+       1000    1000   6.3325     6.3368         58       58        250   +0.006811     0.009     +0.3529     0.024  +0.0003529  +3.3643e-05  2.26e-06  +3.3689e-05  2.28e-06       2805    0.94394   0.9473   1000.0    0.0000      6.3490       4.1583      0.0000     10.5073   1.0035     0.6
+       5000    5000   6.8026     6.8052         70       70         92    +0.01511     0.034      -3.044      0.03  -0.0006089  -5.6882e-05  5.73e-07  -5.6879e-05  5.77e-07      66525    0.75389   0.7544   5000.0    0.0000      6.8091       3.8405      0.0000     10.6495   1.0007     4.0
+      10000   10000   6.8561     6.8578         76       76         76    +0.01535     0.099      -10.78      0.12   -0.001078  -1.0305e-04  1.13e-06  -1.0305e-04  1.13e-06     250302    0.59759   0.5987  10000.0    0.0000      6.8587       3.4977      0.0000     10.3564   1.0018    10.5
+#
+# ---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = N ----
+#   models through the origin (version 6.3; no intercept, a ~ 0 at x = 0; AFitModel = both): (A) linear: a = c1 x; (B) quadratic: a = c1 x + c2 x^2
+#         N             a        +/-         a_lin        +/-   a_lin/a     res_line    /err     res_quad    /err
+       1000  +3.36432e-05   2.26e-06  +3.36887e-05   2.28e-06    1.0014  +4.4419e-05  +19.66  +4.5426e-05  +20.11
+       5000  -5.68819e-05   5.73e-07  -5.68792e-05   5.77e-07    1.0000  -3.0036e-06   -5.24  -1.0522e-06   -1.84
+      1e+04  -1.03050e-04   1.13e-06  -1.03051e-04   1.13e-06    1.0000  +4.7071e-06   +4.17  +9.0514e-07   +0.80
+#   (A) linear model a = c1 x (weighted by 1/err(a)^2; 3 points, 1 parameter):
+#     weighted  : c1 = -1.07757e-08 +/- 1.18e-09;  R^2 (uncentred) = 0.9766;  reduced chi^2 = 216;  chi^2 = 431.4, AIC = 433.4
+#       (reduced chi^2 > 1: errors scaled by sqrt(chi2_red); the model misses some points by more than err(a), or err(a) from few runs is underestimated)
+#     unweighted: c1 = -1.01687e-08 +/- 2.79e-09;  R^2 (uncentred) = 0.8694
+#     same fit for a_lin (cross-check): c1 = -1.07717e-08 +/- 1.18e-09;  R^2 (uncentred) = 0.9767;  reduced chi^2 = 213
+#   (B) quadratic model a = c1 x + c2 x^2 (weighted by 1/err(a)^2; 3 points, 2 parameters):
+#     weighted  : c1 = -1.19364e-08 +/- 5.14e-09, c2 = +1.54094e-13 +/- 6.47e-13, cov(c1,c2) = -3.153e-21 (correlation -0.949);  R^2 (uncentred) = 0.9778;  reduced chi^2 = 408;  chi^2 = 408.2, AIC = 412.2
+#       (reduced chi^2 > 1: errors scaled by sqrt(chi2_red); the model misses some points by more than err(a), or err(a) from few runs is underestimated)
+#     unweighted: c1 = -6.30938e-09 +/- 1.67e-08, c2 = -4.31866e-13 +/- 1.81e-12, cov(c1,c2) = -2.938e-20 (correlation -0.973);  R^2 (uncentred) = 0.8764
+#     same fit for a_lin (cross-check): c1 = -1.19372e-08 +/- 5.13e-09, c2 = +1.54314e-13 +/- 6.44e-13, cov(c1,c2) = -3.136e-21 (correlation -0.949);  R^2 (uncentred) = 0.9780;  reduced chi^2 = 403
+#   model comparison (A vs B): dchi^2 = chi^2_A - chi^2_B = 23.16, dAIC = AIC_A - AIC_B = 21.16, dAICc n/a (unweighted dAIC = -1.834):  c2 justified (AIC_lin - AIC_quad > 2): the quadratic model is preferred
+#   for comparison, the v6.2 straight line with intercept a = c0 + c1 x: c1 = -1.17024e-08, c0 = +6.16743e-06, R^2 (centred) = 0.8713, reduced chi^2 = 411
+#   note: for N=5000; N=10000 an entropy peaks and then falls (no steady plateau); the convergence time there is only the time to first reach the late-time level

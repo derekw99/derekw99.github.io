@@ -1,0 +1,34 @@
+# MergeProbability as a series (0 = no merging).
+# usage: python ent.py ent_merge_series.inp
+# MergeProbability is the only series, so it is the curve dimension.
+
+Summary = "MergeProbability series 0 to 0.4 at N0 = 5000: how the merging rate controls N(t), the cooling, and the long-term decline (slope) of the total entropy."
+
+MergeProbability = 0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4   # probability that a ball-ball collision merges the two balls
+MergeRadiusRule  = volume
+InelasticProbability = 0
+
+N            = 10000
+R            = 0.5
+Mass         = 1.0           # every particle starts with this mass (merged particles: summed)
+Box          = 100x100x100
+InitRegion   = 30x30x30
+InitCorner   = 0,0,0
+
+KEMin        = 1.0           # initial KE of each particle uniform in [KEMin, KEMax],
+KEMax        = 2.0           #   random direction; mean 1.5 -> T0 ~ 1 (measured T0 in .info)
+ZeroMomentum = yes
+
+TotalTime      = 800
+OutputInterval = 4
+
+Cells        = 10x10x10
+VelocityBins = 40
+VelocityRange = 5
+TypeChange   = 1             # merging always makes a new species (Mk); stated here for clarity
+ConvergenceFraction = 0.99
+PlateauWindow = 0.2
+SlopeWindow   = 0.5          # slope fitted over t = 400 .. 800
+
+Seed         = 2026
+Runs         = 2

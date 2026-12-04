@@ -1,0 +1,29 @@
+# ent_lj_cold.inp -- input for ent_lj.py: a dense, cold start (condensation).
+
+Summary = "Lennard-Jones condensation, small N: 150 particles start in a 6.5^3 corner (rho* = 0.55, liquid-like density) at T0 ~ 0.07, far below the triple point (T* ~ 0.69); they stay a droplet that heats up as potential energy is released, with a few evaporating; compare with ent_lj_small (hot dilute gas). 3 runs, 300-frame movie."
+
+N            = 150
+Mass         = 1.0
+R            = 0.5           # placement/wall radius: start at centre distance >= sigma (liquid-like packing)
+Box          = 20x20x20
+InitRegion   = 6.5x6.5x6.5
+InitCorner   = 0,0,0
+KEMin        = 0.05          # KE uniform in [0.05, 0.15]: T0 ~ 0.07 eps
+KEMax        = 0.15
+ZeroMomentum = yes
+
+LJEpsilon    = 1.0
+LJRmin       = 1.122462048309373  # position of the minimum = 2^(1/6) sigma for the old sigma = 1 (v6.5 Rmin form)
+LJCutoff     = 2.2272467953508    # r_c = LJCutoff x LJRmin = 2.5 (= the old 2.5 sigma; v6.5: ratio of LJRmin)
+LJShift      = yes
+TimeStep     = 0.002
+
+TotalTime      = 1000
+OutputInterval = 2
+Cells        = 3x3x3
+VelocityBins = 40
+VelocityRange = 8            # T rises several-fold above T0: widen the momentum histogram
+
+Movie        = 300
+Seed         = 12345
+Runs         = 3

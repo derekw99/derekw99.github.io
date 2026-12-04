@@ -1,0 +1,82 @@
+# ent.py -- series summary: particles in a 3-D box
+# input file: ent_bench.inp
+# written: 2026-11-21 11:52:41 EST
+# Summary: Timing benchmark: elastic, equal masses, initial KE uniform in [1, 2], N = 1000 ... 20000, one run each.
+#
+# ---- parameters ----
+#   N = 1000, 5000, 10000, 20000
+#   R = 0.5
+#   Mass = 1.0
+#   Box = 100x100x100
+#   InitRegion = 30x30x30
+#   InitCorner = 0,0,0
+#   KEMin = 1.0
+#   KEMax = 2.0
+#   ZeroMomentum = yes
+#   Restitution = 1.0
+#   InelasticProbability = 0
+#   EnergyChange = -0.075
+#   EnergyChangeBasis = normal
+#   MergeProbability = 0
+#   MergeRadiusRule = volume
+#   TotalTime = 400
+#   OutputInterval = 2
+#   Cells = 10x10x10
+#   EntropyVariable = momentum
+#   VelocityBins = 40
+#   TypeChange = 0
+#   VelocityRange = 5
+#   ConvergenceFraction = 0.99
+#   PlateauWindow = 0.2
+#   ConvergenceSmoothing = 5
+#   AFitModel = both
+#   SlopeWindow = 0.5
+#   PlotBlock = 1
+#   Movie = 0
+#   MovieView = 3d
+#   MovieRotate = 360
+#   Seed = 2026
+#   Runs = 1
+#   EqSamples = 200
+#   OverlapCheck = yes
+#   Engine = auto
+#   NeighborCell = auto
+#   Debug = no
+#   series: N = 1000, 5000, 10000, 20000   (curves: N)
+#   engine = numba
+#   timing (version 6.5): host grok-bot-vm-447813250 (Linux x86_64, 8 logical CPUs; Python 3.13.5, numba 0.68.1, 8 threads available); engine numba (compiled), single-threaded; all cases 2026-11-21 11:52:20 EST -> 2026-11-21 11:52:38 EST, 18.1 s (column wall_s = per case; per-run details in the per-case files)
+#
+# ---- per-case files (full header and time table) ----
+#   N=1000                        : ent_bench_N1000.info
+#   N=5000                        : ent_bench_N5000.info
+#   N=10000                       : ent_bench_N10000.info
+#   N=20000                       : ent_bench_N20000.info
+#
+# ---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----
+#   KE_end/KE0, T_end, N_end and the *_end/N0 entropies (S_mom: EntropyVariable = momentum) are ensemble means at t = TotalTime; wall_s is the wall-clock time for all runs of a case
+#         N      N0  S_eq/N0 Spos_pl/N0 t_conv_pos  t_reach t_conv_tot    dSpos/dt       +/-    dStot/dt       +/- dStot/dt/N0        a_exp       +/-        a_lin       +/-  pair_coll KE_end/KE0    T_end    N_end E_int/KE0 Spos_end/N0 S_mom_end/N0 Smix_end/N0 Stot_end/N0       T0  wall_s
+       1000    1000   6.3325     6.3362         54       54        240    -0.01024     0.031     +0.3685     0.033  +0.0003685  +3.4851e-05  3.15e-06  +3.4866e-05  3.15e-06       2859    1.00000   1.0138   1000.0    0.0000      6.3523       4.2598      0.0000     10.6121   1.0138     0.2
+       5000    5000   6.8026     6.8044         66       66        114    +0.02969     0.044    +0.09807     0.046  +1.961e-05  +1.7709e-06  8.36e-07  +1.7717e-06  8.36e-07      70579    1.00000   1.0032   5000.0    0.0000      6.8060       4.2673      0.0000     11.0733   1.0032     1.5
+      10000   10000   6.8561     6.8584         66       66        114    +0.01755     0.037    +0.06294     0.042  +6.294e-06  +5.6557e-07  3.81e-07  +5.6572e-07  3.81e-07     279468    1.00000   1.0035  10000.0    0.0000      6.8624       4.2689      0.0000     11.1313   1.0035     4.1
+      20000   20000   6.8820     6.8845         74       74        126     +0.2077      0.04     +0.7773     0.069  +3.886e-05  +3.4863e-06  3.11e-07  +3.4871e-06  3.11e-07    1108247    1.00000   0.9993  20000.0    0.0000      6.8853       4.2626      0.0000     11.1479   0.9993    12.0
+#
+# ---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = N ----
+#   models through the origin (version 6.3; no intercept, a ~ 0 at x = 0; AFitModel = both): (A) linear: a = c1 x; (B) quadratic: a = c1 x + c2 x^2
+#         N             a        +/-         a_lin        +/-   a_lin/a     res_line    /err     res_quad    /err
+       1000  +3.48512e-05   3.15e-06  +3.48660e-05   3.15e-06    1.0004  +3.4692e-05  +11.01  +3.4835e-05  +11.06
+       5000  +1.77089e-06   8.36e-07  +1.77173e-06   8.36e-07    1.0005  +9.7262e-07   +1.16  +1.5265e-06   +1.83
+      1e+04  +5.65571e-07   3.81e-07  +5.65715e-07   3.81e-07    1.0003  -1.0310e-06   -2.71  -3.3440e-07   -0.88
+      2e+04  +3.48626e-06   3.11e-07  +3.48708e-06   3.11e-07    1.0002  +2.9314e-07   +0.94  +4.1684e-08   +0.13
+#   (A) linear model a = c1 x (weighted by 1/err(a)^2; 4 points, 1 parameter):
+#     weighted  : c1 = +1.59656e-10 +/- 9.47e-11;  R^2 (uncentred) = 0.4865;  reduced chi^2 = 43.6;  chi^2 = 130.8, AIC = 132.8
+#       (reduced chi^2 > 1: errors scaled by sqrt(chi2_red); the model misses some points by more than err(a), or err(a) from few runs is underestimated)
+#     unweighted: c1 = +2.26400e-10 +/- 8.73e-10;  R^2 (uncentred) = 0.0219
+#     same fit for a_lin (cross-check): c1 = +1.59699e-10 +/- 9.48e-11;  R^2 (uncentred) = 0.4861;  reduced chi^2 = 43.7
+#   (B) quadratic model a = c1 x + c2 x^2 (weighted by 1/err(a)^2; 4 points, 2 parameters):
+#     weighted  : c1 = +7.76606e-12 +/- 5.84e-10, c2 = +8.22313e-15 +/- 3.10e-14, cov(c1,c2) = -1.777e-23 (correlation -0.981);  R^2 (uncentred) = 0.5040;  reduced chi^2 = 63.2;  chi^2 = 126.4, AIC = 130.4
+#       (reduced chi^2 > 1: errors scaled by sqrt(chi2_red); the model misses some points by more than err(a), or err(a) from few runs is underestimated)
+#     unweighted: c1 = +9.82895e-10 +/- 3.95e-09, c2 = -4.36025e-14 +/- 2.19e-13, cov(c1,c2) = -8.327e-22 (correlation -0.963);  R^2 (uncentred) = 0.0409
+#     same fit for a_lin (cross-check): c1 = +7.83851e-12 +/- 5.85e-10, c2 = +8.22145e-15 +/- 3.11e-14, cov(c1,c2) = -1.781e-23 (correlation -0.981);  R^2 (uncentred) = 0.5035;  reduced chi^2 = 63.3
+#   model comparison (A vs B): dchi^2 = chi^2_A - chi^2_B = 4.441, dAIC = AIC_A - AIC_B = 2.441, dAICc = -7.559 (unweighted dAIC = -1.922):  c2 justified (AIC_lin - AIC_quad > 2): the quadratic model is preferred
+#   for comparison, the v6.2 straight line with intercept a = c0 + c1 x: c1 = +1.39089e-10, c0 = +3.53283e-07, R^2 (centred) = 0.0809, reduced chi^2 = 65.3
+#   note: 1 of 4 cases have S ~ saturated (a ~ 0): there a measures only the residual drift of a nearly stationary entropy

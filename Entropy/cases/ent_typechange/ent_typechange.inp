@@ -1,0 +1,39 @@
+# ent_typechange.inp -- particle types (TypeChange = 1): an inelastic collision is
+# possible only between two A particles (type 0, version 6.1) and turns both into B
+# (A + A -> B + B, one way).  All particles start as type A, so the mixing entropy
+# S_mix starts at 0, rises to at most N ln 2 (reached at 50/50) and then falls
+# again as A is used up; the energy change stops once A+A pairs become rare.
+# usage: python ent.py ent_typechange.inp
+# InelasticProbability is the series (curve dimension): it sets the rate of
+# type changes, so it controls how fast S_mix rises.
+
+Summary = "TypeChange = 1: InelasticProbability series 0.02, 0.1, 0.3 at N = 2000, an inelastic collision (EnergyChange = -0.05) is possible only between two A particles and turns both into B (A+A -> B+B, one way, v6.1); S_mix rises from 0 towards N ln 2 and falls again as A is depleted, faster for larger probability."
+
+InelasticProbability = 0.02, 0.1, 0.3   # probability that an A+A collision is inelastic (and turns both into B)
+EnergyChange = -0.05         # each inelastic collision loses 5% of its head-on impact energy
+EnergyChangeBasis = normal
+TypeChange   = 1             # 1: inelastic A+A collisions give B+B (alias: ChargeType)
+
+N            = 2000
+R            = 0.5
+Mass         = 1.0           # every particle starts with this mass
+Box          = 100x100x100
+InitRegion   = 30x30x30
+InitCorner   = 0,0,0
+
+KEMin        = 1.0           # initial KE of each particle uniform in [KEMin, KEMax],
+KEMax        = 2.0           #   random direction; mean 1.5 -> T0 ~ 1 (measured T0 in .info)
+ZeroMomentum = yes
+
+TotalTime      = 400
+OutputInterval = 2
+
+Cells        = 10x10x10
+VelocityBins = 40
+VelocityRange = 5
+ConvergenceFraction = 0.99
+PlateauWindow = 0.2
+SlopeWindow   = 0.5
+
+Seed         = 2026
+Runs         = 2

@@ -1,0 +1,83 @@
+# ent_lj.py (version 6.6) -- series summary: Lennard-Jones particles in a 3-D box
+# input file: ent_lj_rmin_series.inp
+# written: 2026-11-21 11:52:15 EST
+# Summary: LJRmin series: 150 Lennard-Jones particles (eps = 1, r_c = 2.25 Rmin, shifted) start in a 13^3 corner of a 25^3 box at T0 ~ 1.5, for Rmin = 0 (no interaction: ideal gas), 0.5, 1, 1.5, 2; all cases start from the same positions (R = 1 = largest Rmin/2); growth rate a of S_total vs Rmin fitted through the origin (AFitModel = both). 4 runs per case, 150-frame movie per case.
+#
+# ---- parameters ----
+#   N = 150
+#   R = 1.0
+#   Mass = 1.0
+#   Box = 25x25x25
+#   InitRegion = 13x13x13
+#   InitCorner = 0,0,0
+#   KEMin = 1.5
+#   KEMax = 3.0
+#   ZeroMomentum = yes
+#   LJEpsilon = 1.0
+#   LJRmin = 0, 0.5, 1.0, 1.5, 2.0
+#   LJCutoff = 2.25
+#   LJShift = yes
+#   TimeStep = 0.002
+#   TotalTime = 1000
+#   OutputInterval = 2
+#   Cells = 3x3x3
+#   EntropyVariable = momentum
+#   VelocityBins = 40
+#   VelocityRange = 6
+#   ConvergenceFraction = 0.99
+#   PlateauWindow = 0.2
+#   ConvergenceSmoothing = 5
+#   AFitModel = both
+#   SlopeWindow = 0.8
+#   PlotBlock = 5
+#   Movie = 150
+#   MovieView = 3d
+#   MovieRotate = 360
+#   Seed = 12345
+#   Runs = 4
+#   EqSamples = 200
+#   Engine = auto
+#   Debug = no
+#   series: LJRmin = 0, 0.5, 1, 1.5, 2   (curves: LJRmin)
+#   engine = numba
+#   timing (version 6.5): host grok-bot-vm-447813250 (Linux x86_64, 8 logical CPUs; Python 3.13.5, numba 0.68.1, 8 threads available); engine numba (compiled), single-threaded; all cases 2026-11-21 11:48:44 EST -> 2026-11-21 11:52:11 EST, 206.6 s (column wall_s = per case; per-run details in the per-case files)
+#
+# ---- per-case files (full header and time table) ----
+#   Rmin=0                        : ent_lj_rmin_series_rmin0.info
+#   Rmin=0.5                      : ent_lj_rmin_series_rmin0.5.info
+#   Rmin=1                        : ent_lj_rmin_series_rmin1.info
+#   Rmin=1.5                      : ent_lj_rmin_series_rmin1.5.info
+#   Rmin=2                        : ent_lj_rmin_series_rmin2.info
+#
+# ---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----
+#   KE_end/KE0, T_end, N_end and the *_end/N0 entropies (S_mom: EntropyVariable = momentum) are ensemble means at t = TotalTime; wall_s is the wall-clock time for all runs of a case
+#   pairs<rc = pairs within the cutoff at the end (mean over runs); E_int/KE0 is 0 (no merges); energy drift per case: Rmin=0 max|dE|/KE0 0.0e+00; Rmin=0.5 max|dE|/KE0 1.2e-03; Rmin=1 max|dE|/KE0 2.7e-03; Rmin=1.5 max|dE|/KE0 1.2e-03; Rmin=2 max|dE|/KE0 8.1e-04
+#      Rmin      N0  S_eq/N0 Spos_pl/N0 t_conv_pos  t_reach t_conv_tot    dSpos/dt       +/-    dStot/dt       +/- dStot/dt/N0        a_exp       +/-        a_lin       +/-  pairs<rc  KE_end/KE0    T_end    N_end E_int/KE0 Spos_end/N0 S_mom_end/N0 Smix_end/N0 Stot_end/N0       T0  wall_s
+          0     150   3.1996     3.1995        558       20        196   -0.001337    0.0014  -0.0001373    0.0019  -9.151e-07  -1.2527e-07  1.63e-06  -1.1830e-07  1.63e-06          0    1.00000   1.4887    150.0    0.0000      3.1693       4.5393      0.0000      7.7086   1.4887    81.3
+        0.5     150   3.1996     3.1968         14       14         52  -0.0008568   0.00053  -0.0009531   0.00072  -6.354e-06  -8.0253e-07  6.05e-07  -7.9472e-07  6.01e-07          4    1.00314   1.4934    150.0    0.0000      3.2063       4.7885      0.0000      7.9948   1.4887    24.8
+          1     150   3.1996     3.1984         14       14         26  +0.0005307   0.00054  +0.0003659   0.00055   +2.44e-06  +3.0493e-07  4.60e-07  +3.0445e-07  4.59e-07         39    1.01834   1.5160    150.0    0.0000      3.2144       4.8193      0.0000      8.0337   1.4887    23.1
+        1.5     150   3.1996     3.1969        508       34         18   +0.001966    0.0014  +0.0008542    0.0014  +5.694e-06  +7.3557e-07  1.15e-06  +7.3080e-07  1.18e-06        127    0.87492   1.3025    150.0    0.0000      3.1965       4.5826      0.0000      7.7790   1.4887    28.4
+          2     150   3.1996     2.9097         54       54         20  -0.0004813    0.0045   -0.006603    0.0032  -4.402e-05  -6.5210e-06  3.15e-06  -6.4923e-06  3.18e-06        744    0.51709   0.7698    150.0    0.0000      2.8627       3.8128      0.0000      6.6754   1.4887    48.9
+#
+# ---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = Rmin ----
+#   models through the origin (version 6.3; no intercept, a ~ 0 at x = 0; AFitModel = both): (A) linear: a = c1 x; (B) quadratic: a = c1 x + c2 x^2
+#      Rmin             a        +/-         a_lin        +/-   a_lin/a     res_line    /err     res_quad    /err
+          0  -1.25274e-07   1.63e-06  -1.18302e-07   1.63e-06    0.9443  -1.2527e-07   -0.08  -1.2527e-07   -0.08
+        0.5  -8.02530e-07   6.05e-07  -7.94723e-07   6.01e-07    0.9903  -7.9321e-07   -1.31  -9.1057e-07   -1.50
+          1  +3.04934e-07   4.60e-07  +3.04450e-07   4.59e-07    0.9984  +3.2358e-07   +0.70  +2.7789e-07   +0.60
+        1.5  +7.35571e-07   1.15e-06  +7.30803e-07   1.18e-06    0.9935  +7.6354e-07   +0.66  +9.7857e-07   +0.85
+          2  -6.52098e-06   3.15e-06  -6.49235e-06   3.18e-06    0.9956  -6.4837e-06   -2.06  -5.8189e-06   -1.85
+#   (A) linear model a = c1 x (weighted by 1/err(a)^2; 5 points, 1 parameter):
+#     weighted  : c1 = -1.86473e-08 +/- 4.79e-07;  R^2 (uncentred) = 0.0004;  reduced chi^2 = 1.72;  chi^2 = 6.889, AIC = 8.889
+#       (reduced chi^2 > 1: errors scaled by sqrt(chi2_red); the model misses some points by more than err(a), or err(a) from few runs is underestimated)
+#     unweighted: c1 = -1.60466e-06 +/- 9.04e-07;  R^2 (uncentred) = 0.4407
+#     same fit for a_lin (cross-check): c1 = -1.94515e-08 +/- 4.75e-07;  R^2 (uncentred) = 0.0004;  reduced chi^2 = 1.69
+#   (B) quadratic model a = c1 x + c2 x^2 (weighted by 1/err(a)^2; 5 points, 2 parameters):
+#     weighted  : c1 = +4.05131e-07 +/- 1.87e-06, c2 = -3.78086e-07 +/- 1.59e-06, cov(c1,c2) = -2.851e-12 (correlation -0.956);  R^2 (uncentred) = 0.0188;  reduced chi^2 = 2.25;  chi^2 = 6.762, AIC = 10.76
+#       (reduced chi^2 > 1: errors scaled by sqrt(chi2_red); the model misses some points by more than err(a), or err(a) from few runs is underestimated)
+#     unweighted: c1 = +3.90032e-06 +/- 2.82e-06, c2 = -3.30299e-06 +/- 1.64e-06, cov(c1,c2) = -4.479e-12 (correlation -0.970);  R^2 (uncentred) = 0.7623
+#     same fit for a_lin (cross-check): c1 = +3.89151e-07 +/- 1.85e-06, c2 = -3.66315e-07 +/- 1.59e-06, cov(c1,c2) = -2.815e-12 (correlation -0.956);  R^2 (uncentred) = 0.0178;  reduced chi^2 = 2.21
+#   model comparison (A vs B): dchi^2 = chi^2_A - chi^2_B = 0.1267, dAIC = AIC_A - AIC_B = -1.873, dAICc = -6.54 (unweighted dAIC = 2.279):  c2 marginal (|dAIC| <= 2): the data hardly distinguish the two models
+#   x = 0 point: a = -1.253e-07 +/- 1.63e-06; every model gives 0 there, so this residual (-0.08 err) tests the forced zero (drift of the reference case)
+#   for comparison, the v6.2 straight line with intercept a = c0 + c1 x: c1 = +5.41696e-07, c0 = -5.66549e-07, R^2 (centred) = 0.0502, reduced chi^2 = 2.15
+#   note: 4 of 5 cases have S ~ saturated (a ~ 0): there a measures only the residual drift of a nearly stationary entropy

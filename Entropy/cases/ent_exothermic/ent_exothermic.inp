@@ -1,0 +1,35 @@
+# ent_exothermic.inp -- "chemical" collisions that mostly release energy (the gas heats up).
+# usage: python ent.py ent_exothermic.inp   (about 30 s with numba)
+# Box, particle size and starting cube are the same for every N, so N sets the
+# density: mean free path 225 (N=1000, nearly collisionless) to 22.5
+# (N=10000, collisional).  The coarse-graining grid is also fixed, so S_max
+# is the same for every N and the curves can be overlaid.
+
+Summary = "Series in N; 20% of the collisions are exothermic and each releases exactly 12.5% extra impact energy (EnergyChange = +0.125): the gas heats up and S_total keeps rising."
+
+N            = 1000, 5000, 10000
+R            = 0.5
+Mass         = 1.0           # every particle starts with this mass (merged particles: summed)
+Box          = 100x100x100
+InitRegion   = 30x30x30      # fixed for all N (10000 particles fill it to volume fraction 0.19)
+InitCorner   = 0,0,0
+
+KEMin        = 1.0           # initial KE of each particle uniform in [KEMin, KEMax],
+KEMax        = 2.0           #   random direction; mean 1.5 -> T0 ~ 1 (measured T0 in .info)
+ZeroMomentum = yes
+InelasticProbability = 0.2   # one collision in five is reactive
+EnergyChange = 0.125         # each reactive collision releases exactly 12.5% extra impact energy
+                             # (the mean of the old random range [-0.05, +0.3])
+EnergyChangeBasis = normal
+
+TotalTime      = 400
+OutputInterval = 2
+
+Cells        = 10x10x10
+VelocityBins = 40
+VelocityRange = 8             # wider histogram: the gas heats up
+ConvergenceFraction = 0.99
+PlateauWindow = 0.2
+
+Seed         = 2026
+Runs         = 3             # 3 seeds per N, averaged

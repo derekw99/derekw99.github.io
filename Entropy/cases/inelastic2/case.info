@@ -1,0 +1,88 @@
+# ent.py -- series summary: particles in a 3-D box
+# input file: inelastic2.inp
+# written: 2026-11-20 23:47:30 EST
+# Summary: EnergyChange series +0.2 to -0.4 at N = 5000 with 30% reactive collisions: heating vs cooling, and how the convergence time and the long-term entropy slope depend on the sign and size of the energy change.
+#
+# ---- parameters ----
+#   N = 10000
+#   R = 0.5
+#   Mass = 1.0
+#   Box = 100x100x100
+#   InitRegion = 30x30x30
+#   InitCorner = 0,0,0
+#   KEMin = 1.0
+#   KEMax = 2.0
+#   ZeroMomentum = yes
+#   Restitution = 1.0
+#   InelasticProbability = 0.4
+#   EnergyChange = 0.2, 0.1, 0, -0.1, -0.2, -0.3, -0.4
+#   EnergyChangeBasis = normal
+#   MergeProbability = 0
+#   MergeRadiusRule = volume
+#   TotalTime = 400
+#   OutputInterval = 2
+#   Cells = 10x10x10
+#   EntropyVariable = momentum
+#   VelocityBins = 40
+#   TypeChange = 0
+#   VelocityRange = 8
+#   ConvergenceFraction = 0.99
+#   PlateauWindow = 0.2
+#   ConvergenceSmoothing = 5
+#   AFitModel = both
+#   SlopeWindow = 0.5
+#   Seed = 2026
+#   Runs = 2
+#   EqSamples = 200
+#   OverlapCheck = yes
+#   Engine = auto
+#   NeighborCell = auto
+#   Debug = no
+#   series: EnergyChange = +0.2, +0.1, 0, -0.1, -0.2, -0.3, -0.4   (curves: EnergyChange)
+#   engine = numba
+#
+# ---- per-case files (full header and time table) ----
+#   dE=+0.2                       : inelastic2_dE+0.2.info
+#   dE=+0.1                       : inelastic2_dE+0.1.info
+#   dE=0                          : inelastic2_dE0.info
+#   dE=-0.1                       : inelastic2_dE-0.1.info
+#   dE=-0.2                       : inelastic2_dE-0.2.info
+#   dE=-0.3                       : inelastic2_dE-0.3.info
+#   dE=-0.4                       : inelastic2_dE-0.4.info
+#
+# ---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----
+#   KE_end/KE0, T_end, N_end and the *_end/N0 entropies (S_mom: EntropyVariable = momentum) are ensemble means at t = TotalTime; wall_s is the wall-clock time for all runs of a case
+#        dE      N0  S_eq/N0 Spos_pl/N0 t_conv_pos  t_reach t_conv_tot    dSpos/dt       +/-    dStot/dt       +/- dStot/dt/N0        a_exp       +/-        a_lin       +/-  pair_coll KE_end/KE0    T_end    N_end E_int/KE0 Spos_end/N0 S_mom_end/N0 Smix_end/N0 Stot_end/N0       T0  wall_s
+       +0.2   10000   6.8561     6.8584         78       54        354   +0.006179     0.011      +63.69      0.35   +0.006369  +4.7224e-04  1.62e-06  +4.7180e-04  1.65e-06     419652    7.83092   7.8484  10000.0    0.0000      6.8586       7.3076      0.0000     14.1662   1.0022    12.0
+       +0.1   10000   6.8561     6.8586         58       58        340    +0.04354    0.0061      +19.94      0.15   +0.001994  +1.6514e-04  1.15e-06  +1.6511e-04  1.15e-06     326570    2.15998   2.1648  10000.0    0.0000      6.8593       5.4225      0.0000     12.2818   1.0022     9.6
+          0   10000   6.8561     6.8584         66       64        112    +0.07763      0.06     +0.1177     0.059  +1.177e-05  +1.0568e-06  5.32e-07  +1.0568e-06  5.32e-07     279010    1.00000   1.0022  10000.0    0.0000      6.8604       4.2782      0.0000     11.1386   1.0022     8.8
+       -0.1   10000   6.8561     6.8581         76       76         74    +0.07029     0.096      -11.29     0.032   -0.001129  -1.0815e-04  2.80e-07  -1.0813e-04  2.84e-07     248899    0.57997   0.5813  10000.0    0.0000      6.8578       3.4764      0.0000     10.3342   1.0022     8.8
+       -0.2   10000   6.8561     6.8580         92       92         72     +0.1464     0.076      -18.44      0.11   -0.001844  -1.8604e-04  1.04e-06  -1.8603e-04  1.05e-06     227824    0.38289   0.3837  10000.0    0.0000      6.8577       2.8700      0.0000      9.7277   1.0022     8.1
+       -0.3   10000   6.8561     6.8575        110      108         74     +0.2953     0.017      -23.67      0.15   -0.002367  -2.5001e-04  1.52e-06  -2.4997e-04  1.56e-06     212306    0.27226   0.2729  10000.0    0.0000      6.8566       2.3794      0.0000      9.2360   1.0022     7.6
+       -0.4   10000   6.8561     6.8564        138      136         78     +0.5364     0.082      -26.68     0.045   -0.002668  -2.9336e-04  5.90e-07  -2.9337e-04  5.79e-07     200022    0.20462   0.2051  10000.0    0.0000      6.8569       1.9749      0.0000      8.8318   1.0022     7.1
+#
+# ---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = dE ----
+#   models through the origin (version 6.3; no intercept, a ~ 0 at x = 0; AFitModel = both): (A) linear: a = c1 x; (B) quadratic: a = c1 x + c2 x^2
+#        dE             a        +/-         a_lin        +/-   a_lin/a     res_line    /err     res_quad    /err
+        0.2  +4.72238e-04   1.62e-06  +4.71796e-04   1.65e-06    0.9991  +3.0012e-04 +185.17  +1.2691e-04  +78.30
+        0.1  +1.65136e-04   1.15e-06  +1.65107e-04   1.15e-06    0.9998  +7.9079e-05  +69.06  +9.4861e-06   +8.28
+          0  +1.05675e-06   5.32e-07  +1.05681e-06   5.32e-07    1.0001  +1.0568e-06   +1.99  +1.0568e-06   +1.99
+       -0.1  -1.08148e-04   2.80e-07  -1.08132e-04   2.84e-07    0.9999  -2.2091e-05  -78.78  +1.3475e-05  +48.05
+       -0.2  -1.86037e-04   1.04e-06  -1.86034e-04   1.05e-06    1.0000  -1.3922e-05  -13.34  +2.3183e-05  +22.21
+       -0.3  -2.50010e-04   1.52e-06  -2.49968e-04   1.56e-06    0.9998  +8.1615e-06   +5.38  +1.2780e-05   +8.42
+       -0.4  -2.93358e-04   5.90e-07  -2.93366e-04   5.79e-07    1.0000  +5.0870e-05  +86.23  -1.1026e-05  -18.69
+#   (A) linear model a = c1 x (weighted by 1/err(a)^2; 7 points, 1 parameter):
+#     weighted  : c1 = +8.60571e-04 +/- 1.13e-04;  R^2 (uncentred) = 0.9056;  reduced chi^2 = 8.82e+03;  chi^2 = 5.291e+04, AIC = 5.291e+04
+#       (reduced chi^2 > 1: errors scaled by sqrt(chi2_red); the model misses some points by more than err(a), or err(a) from few runs is underestimated)
+#     unweighted: c1 = +1.00380e-03 +/- 2.10e-04;  R^2 (uncentred) = 0.7922
+#     same fit for a_lin (cross-check): c1 = +8.55119e-04 +/- 1.11e-04;  R^2 (uncentred) = 0.9080;  reduced chi^2 = 8.6e+03
+#   (B) quadratic model a = c1 x + c2 x^2 (weighted by 1/err(a)^2; 7 points, 2 parameters):
+#     weighted  : c1 = +1.38636e-03 +/- 1.21e-04, c2 = +1.70133e-03 +/- 3.54e-04, cov(c1,c2) = +3.879e-08 (correlation +0.902);  R^2 (uncentred) = 0.9832;  reduced chi^2 = 1.89e+03;  chi^2 = 9426, AIC = 9430
+#       (reduced chi^2 > 1: errors scaled by sqrt(chi2_red); the model misses some points by more than err(a), or err(a) from few runs is underestimated)
+#     unweighted: c1 = +1.66009e-03 +/- 1.04e-04, c2 = +2.52421e-03 +/- 3.19e-04, cov(c1,c2) = +2.650e-08 (correlation +0.799);  R^2 (uncentred) = 0.9846
+#     same fit for a_lin (cross-check): c1 = +1.38431e-03 +/- 1.21e-04, c2 = +1.69182e-03 +/- 3.50e-04, cov(c1,c2) = +3.837e-08 (correlation +0.906);  R^2 (uncentred) = 0.9838;  reduced chi^2 = 1.82e+03
+#   model comparison (A vs B): dchi^2 = chi^2_A - chi^2_B = 4.348e+04, dAIC = AIC_A - AIC_B = 4.348e+04, dAICc = 4.348e+04 (unweighted dAIC = 16.22):  c2 justified (AIC_lin - AIC_quad > 2): the quadratic model is preferred
+#   x = 0 point: a = +1.057e-06 +/- 5.32e-07; every model gives 0 there, so this residual (+1.99 err) tests the forced zero (drift of the reference case)
+#   for comparison, the v6.2 straight line with intercept a = c0 + c1 x: c1 = +8.71432e-04, c0 = +2.88327e-06, R^2 (centred) = 0.8443, reduced chi^2 = 1.06e+04
+#   note: 1 of 7 cases have S ~ saturated (a ~ 0): there a measures only the residual drift of a nearly stationary entropy
+#   note: for dE=-0.1; dE=-0.2; dE=-0.3; dE=-0.4 an entropy peaks and then falls (no steady plateau); the convergence time there is only the time to first reach the late-time level

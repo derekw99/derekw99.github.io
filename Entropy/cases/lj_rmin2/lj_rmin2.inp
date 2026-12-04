@@ -1,0 +1,25 @@
+# ent_lj_rmin_series.inp -- input for ent_lj.py (version 6.5): series in the interaction range LJRmin.
+
+Summary = "LJRmin series: 150 Lennard-Jones particles (eps = 1, r_c = 2.25 Rmin, shifted) start in a 13^3 corner of a 25^3 box at T0 ~ 1.5, for Rmin = 0 (no interaction: ideal gas), 0.5, 1, 1.5, 2; all cases start from the same positions (R = 1 = largest Rmin/2); growth rate a of S_total vs Rmin fitted through the origin (AFitModel = both). 4 runs per case, 150-frame movie per case."
+
+N            = 500
+Mass         = 1.0
+R            = 0.1           # wall/placement/drawing radius, = (largest Rmin)/2, the same for every case
+Box          = 25x25x25
+InitRegion   = 13x13x13
+KEMin        = 1.5
+KEMax        = 3.0
+
+LJEpsilon    = 1.0
+LJRmin       = 0, 0.5, 1.0, 1.5, 2.0   # series: position of the potential minimum (interaction range)
+LJCutoff     = 2.25          # r_c = 2.25 x Rmin per case (cells adapt)
+TimeStep     = 0.002
+
+TotalTime      = 2000
+OutputInterval = 2
+Cells        = 3x3x3
+VelocityRange = 6
+
+AFitModel    = both
+Seed         = 12345
+Runs         = 4

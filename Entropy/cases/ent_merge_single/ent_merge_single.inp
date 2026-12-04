@@ -1,0 +1,33 @@
+# ent_merge_single.inp -- one N, completely inelastic (merging) collisions.
+# usage: python ent.py ent_merge_single.inp
+# 2000 particles of radius 1 (mean free path ~28): 10% of collisions merge the
+# two particles into one, so N falls steadily through the run.
+
+Summary = "Single case: 2000 particles, 10% of collisions merge; N falls to about a fifth; total entropy, its late-time slope, N(t) and the species counts M1..Mk with their mixing entropy."
+
+N            = 2000
+R            = 1.0
+Mass         = 1.0           # every particle starts with this mass (merged particles: summed)
+Box          = 100x100x100
+InitRegion   = 40x40x40
+InitCorner   = 0,0,0
+
+KEMin        = 1.0           # initial KE of each particle uniform in [KEMin, KEMax],
+KEMax        = 2.0           #   random direction; mean 1.5 -> T0 ~ 1 (measured T0 in .info)
+ZeroMomentum = yes
+
+MergeProbability = 0.1       # 10% of particle-particle collisions merge (checked first)
+MergeRadiusRule  = volume    # merged radius (R1^3 + R2^3)^(1/3)
+InelasticProbability = 0     # the other 90% are elastic
+
+TotalTime      = 1000
+OutputInterval = 5
+
+Cells        = 8x8x8
+VelocityBins = 40
+VelocityRange = 5            # mass-scaled momentum w = p sqrt(m0/m): same width for every species
+TypeChange   = 1             # merging always makes a new species (Mk); stated here for clarity
+ConvergenceFraction = 0.99
+
+Seed         = 7
+Runs         = 3

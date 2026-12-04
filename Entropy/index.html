@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entropy</title>
+  <meta name="description" content="Coarse-grained entropy versus time for particles in a box: elastic and inelastic collisions, the Lennard-Jones potential, and self-gravitating particles that merge. By Huangxin (Derek) Wang.">
+  <link rel="icon" href="data:,">
+  <!-- Bump ?v= here and ASSET_VER in gallery.js whenever these assets change. -->
+  <link rel="stylesheet" href="style.css?v=20261204a">
+  <script defer src="gallery.js?v=20261204a"></script>
+</head>
+<body>
+  <header class="top gallery-top">
+    <div class="top-bar">
+      <div class="brand">
+        <h1>Entropy</h1>
+        <p class="byline">Huangxin (Derek) Wang
+          <span class="by-nav">
+            <a href="../">Home</a>
+            &middot;
+            <a href="about.html">About the simulation</a>
+          </span>
+        </p>
+      </div>
+      <div class="controls">
+        <label class="field"><span>System</span>
+          <select id="system">
+            <option value="elastic">Elastic Collision</option>
+            <option value="inelastic">Inelastic Collision</option>
+            <option value="lj">LJ Potential</option>
+            <option value="gravity">Gravity</option>
+          </select>
+        </label>
+        <label class="field"><span>Go to #</span>
+          <input id="goto" type="number" min="1" value="1" inputmode="numeric">
+        </label>
+        <div class="field">
+          <span>&nbsp;</span>
+          <span class="goto-row">
+            <button type="button" class="btn-random" id="rand" title="Random case (R)">Random</button>
+          </span>
+        </div>
+        <div class="field counter-wrap">
+          <span>&nbsp;</span>
+          <div class="counter" id="counter" aria-live="polite">&nbsp;</div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="hero" id="viewer">
+      <button class="arrow prev" id="prev" aria-label="Previous case" title="Previous (left arrow)">
+        <svg viewBox="0 0 24 48" width="56" height="64" aria-hidden="true">
+          <polyline points="17 6 7 24 17 42" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <figure class="hero-entropy">
+        <img id="entropy" alt="Entropy evolution" decoding="async">
+      </figure>
+      <div class="hero-movie">
+        <div class="movie-pick" id="movie-pick" hidden>
+          <span>Movie</span>
+          <select id="movie-sel" aria-label="Choose a movie"></select>
+        </div>
+        <video id="movie" controls playsinline muted hidden></video>
+        <div class="movie-ph" id="movie-ph">No movie for this case. Set <code>Movie = n</code> in the input (n = 1&ndash;1000 frames) and rerun to add one.</div>
+      </div>
+      <button class="arrow next" id="next" aria-label="Next case" title="Next (right arrow)">
+        <svg viewBox="0 0 24 48" width="56" height="64" aria-hidden="true">
+          <polyline points="7 6 17 24 7 42" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <section class="panel" id="desc" aria-live="polite"></section>
+    </div>
+    <section class="charts" id="charts"></section>
+    <section class="explain" id="explain"></section>
+    <p class="hint">Left/right arrow keys move between cases of the selected system. Press R for a random case.
+      <a id="full" href="#" target="_blank" rel="noopener">Open the entropy chart full size</a></p>
+    <noscript><p class="err">This gallery needs JavaScript.</p></noscript>
+  </main>
+</body>
+</html>

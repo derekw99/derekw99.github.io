@@ -1,0 +1,78 @@
+# ent.py -- series summary: particles in a 3-D box
+# input file: ent_typechange.inp
+# written: 2026-11-21 11:53:11 EST
+# Summary: TypeChange = 1: InelasticProbability series 0.02, 0.1, 0.3 at N = 2000, an inelastic collision (EnergyChange = -0.05) is possible only between two A particles and turns both into B (A+A -> B+B, one way, v6.1); S_mix rises from 0 towards N ln 2 and falls again as A is depleted, faster for larger probability.
+#
+# ---- parameters ----
+#   N = 2000
+#   R = 0.5
+#   Mass = 1.0
+#   Box = 100x100x100
+#   InitRegion = 30x30x30
+#   InitCorner = 0,0,0
+#   KEMin = 1.0
+#   KEMax = 2.0
+#   ZeroMomentum = yes
+#   Restitution = 1.0
+#   InelasticProbability = 0.02, 0.1, 0.3
+#   EnergyChange = -0.05
+#   EnergyChangeBasis = normal
+#   MergeProbability = 0
+#   MergeRadiusRule = volume
+#   TotalTime = 400
+#   OutputInterval = 2
+#   Cells = 10x10x10
+#   EntropyVariable = momentum
+#   VelocityBins = 40
+#   TypeChange = 1
+#   VelocityRange = 5
+#   ConvergenceFraction = 0.99
+#   PlateauWindow = 0.2
+#   ConvergenceSmoothing = 5
+#   AFitModel = both
+#   SlopeWindow = 0.5
+#   PlotBlock = 1
+#   Movie = 0
+#   MovieView = 3d
+#   MovieRotate = 360
+#   Seed = 2026
+#   Runs = 2
+#   EqSamples = 200
+#   OverlapCheck = yes
+#   Engine = auto
+#   NeighborCell = auto
+#   Debug = no
+#   series: InelasticProbability = 0.02, 0.1, 0.3   (curves: InelasticProbability)
+#   engine = numba
+#   timing (version 6.5): host grok-bot-vm-447813250 (Linux x86_64, 8 logical CPUs; Python 3.13.5, numba 0.68.1, 8 threads available); engine numba (compiled), single-threaded; all cases 2026-11-21 11:53:04 EST -> 2026-11-21 11:53:07 EST, 2.9 s (column wall_s = per case; per-run details in the per-case files)
+#
+# ---- per-case files (full header and time table) ----
+#   p_inel=0.02                   : ent_typechange_pin0.02.info
+#   p_inel=0.1                    : ent_typechange_pin0.1.info
+#   p_inel=0.3                    : ent_typechange_pin0.3.info
+#
+# ---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----
+#   KE_end/KE0, T_end, N_end and the *_end/N0 entropies (S_mom: EntropyVariable = momentum) are ensemble means at t = TotalTime; wall_s is the wall-clock time for all runs of a case
+#    p_inel      N0  S_eq/N0 Spos_pl/N0 t_conv_pos  t_reach t_conv_tot    dSpos/dt       +/-    dStot/dt       +/- dStot/dt/N0        a_exp       +/-        a_lin       +/-  pair_coll KE_end/KE0    T_end    N_end E_int/KE0 Spos_end/N0 S_mom_end/N0 Smix_end/N0 Stot_end/N0       T0  wall_s
+       0.02    2000   6.6221     6.6261         62       58        258    +0.04051      0.05      +0.821     0.012  +0.0004105  +3.6253e-05  5.14e-07  +3.6268e-05  5.07e-07      11129    0.99739   1.0013   2000.0    0.0000      6.6278       4.2567      0.4736     11.3581   1.0039     1.0
+        0.1    2000   6.6221     6.6238         62       62        184  -0.0004394     0.019     +0.2167       0.1  +0.0001084  +9.3673e-06  4.42e-06  +9.3727e-06  4.42e-06      11250    0.99239   0.9963   2000.0    0.0000      6.6191       4.2515      0.6917     11.5623   1.0039     0.9
+        0.3    2000   6.6221     6.6250         64       62        134    -0.03331     0.026     -0.4798       0.1  -0.0002399  -2.0940e-05  4.41e-06  -2.0942e-05  4.41e-06      11243    0.98895   0.9928   2000.0    0.0000      6.6135       4.2485      0.5545     11.4165   1.0039     0.9
+#
+# ---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = p_inel ----
+#   models through the origin (version 6.3; no intercept, a ~ 0 at x = 0; AFitModel = both): (A) linear: a = c1 x; (B) quadratic: a = c1 x + c2 x^2
+#    p_inel             a        +/-         a_lin        +/-   a_lin/a     res_line    /err     res_quad    /err
+       0.02  +3.62528e-05   5.14e-07  +3.62683e-05   5.07e-07    1.0004  +2.8830e-05  +56.09  +4.8355e-06   +9.41
+        0.1  +9.36735e-06   4.42e-06  +9.37268e-06   4.42e-06    1.0006  -2.7748e-05   -6.28  -9.9939e-05  -22.63
+        0.3  -2.09397e-05   4.41e-06  -2.09418e-05   4.41e-06    1.0001  -1.3229e-04  -30.00  +9.4942e-06   +2.15
+#   (A) linear model a = c1 x (weighted by 1/err(a)^2; 3 points, 1 parameter):
+#     weighted  : c1 = +3.71154e-04 +/- 5.54e-04;  R^2 (uncentred) = 0.1833;  reduced chi^2 = 2.04e+03;  chi^2 = 4086, AIC = 4088
+#       (reduced chi^2 > 1: errors scaled by sqrt(chi2_red); the model misses some points by more than err(a), or err(a) from few runs is underestimated)
+#     unweighted: c1 = -4.60173e-05 +/- 9.00e-05;  R^2 (uncentred) = 0.1155
+#     same fit for a_lin (cross-check): c1 = +3.80083e-04 +/- 5.58e-04;  R^2 (uncentred) = 0.1882;  reduced chi^2 = 2.09e+03
+#   (B) quadratic model a = c1 x + c2 x^2 (weighted by 1/err(a)^2; 3 points, 2 parameters):
+#     weighted  : c1 = +1.69031e-03 +/- 6.27e-04, c2 = -5.97254e-03 +/- 2.49e-03, cov(c1,c2) = -1.370e-06 (correlation -0.877);  R^2 (uncentred) = 0.8790;  reduced chi^2 = 605;  chi^2 = 605.4, AIC = 609.4
+#       (reduced chi^2 > 1: errors scaled by sqrt(chi2_red); the model misses some points by more than err(a), or err(a) from few runs is underestimated)
+#     unweighted: c1 = +3.05489e-04 +/- 4.63e-04, c2 = -1.26004e-03 +/- 1.62e-03, cov(c1,c2) = -7.307e-07 (correlation -0.976);  R^2 (uncentred) = 0.4493
+#     same fit for a_lin (cross-check): c1 = +1.69714e-03 +/- 6.22e-04, c2 = -5.99562e-03 +/- 2.47e-03, cov(c1,c2) = -1.345e-06 (correlation -0.875);  R^2 (uncentred) = 0.8818;  reduced chi^2 = 608
+#   model comparison (A vs B): dchi^2 = chi^2_A - chi^2_B = 3480, dAIC = AIC_A - AIC_B = 3478, dAICc n/a (unweighted dAIC = -0.5785):  c2 justified (AIC_lin - AIC_quad > 2): the quadratic model is preferred
+#   for comparison, the v6.2 straight line with intercept a = c0 + c1 x: c1 = -2.13786e-04, c0 = +4.04347e-05, R^2 (centred) = 0.9739, reduced chi^2 = 5.24

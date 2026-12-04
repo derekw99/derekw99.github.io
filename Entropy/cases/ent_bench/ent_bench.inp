@@ -1,0 +1,32 @@
+# ent_bench.inp -- timing benchmark: N = 1000 ... 20000, one run each (see ent.md).
+# usage: python ent.py ent_bench.inp     (about 30 s with numba)
+# Box, particle size and starting cube are the same for every N, so N sets the
+# density: mean free path 225 (N=1000, nearly collisionless) to 22.5
+# (N=10000, collisional).  The coarse-graining grid is also fixed, so S_max
+# is the same for every N and the curves can be overlaid.
+
+Summary = "Timing benchmark: elastic, equal masses, initial KE uniform in [1, 2], N = 1000 ... 20000, one run each."
+
+N            = 1000, 5000, 10000, 20000
+R            = 0.5
+Mass         = 1.0           # every particle starts with this mass (merged particles: summed)
+Box          = 100x100x100
+InitRegion   = 30x30x30      # fixed for all N (10000 particles fill it to volume fraction 0.19)
+InitCorner   = 0,0,0
+
+KEMin        = 1.0           # initial KE of each particle uniform in [KEMin, KEMax],
+KEMax        = 2.0           #   random direction; mean 1.5 -> T0 ~ 1 (measured T0 in .info)
+ZeroMomentum = yes
+InelasticProbability = 0     # elastic
+
+TotalTime      = 400
+OutputInterval = 2
+
+Cells        = 10x10x10
+VelocityBins = 40
+VelocityRange = 5
+ConvergenceFraction = 0.99
+PlateauWindow = 0.2
+
+Seed         = 2026
+Runs         = 1

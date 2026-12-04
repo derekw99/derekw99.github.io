@@ -1,0 +1,36 @@
+# ent_energy_series.inp -- EnergyChange as a series, from positive (energy released,
+# the gas heats) through 0 to negative (energy lost, the gas cools).
+# usage: python ent.py ent_energy_series.inp
+# EnergyChange is the only series, so it is the curve dimension: all five
+# values are overlaid on one chart set, plus convergence time and late-time
+# entropy growth rate a against EnergyChange (with the regression of a).
+
+Summary = "EnergyChange series +0.2, +0.1, 0, -0.1, -0.2 at N = 5000 with 30% reactive collisions: heating vs cooling, and how the convergence time and the long-term entropy growth rate a (S_total = S0 exp(a t)) depend on the sign and size of the energy change; a is regressed on EnergyChange."
+
+EnergyChange = 0.2, 0.1, 0, -0.1, -0.2   # fixed fractional change of the impact energy per reactive collision
+InelasticProbability = 0.3   # 30% of particle-particle collisions are reactive
+EnergyChangeBasis = normal
+
+N            = 5000
+R            = 0.5
+Mass         = 1.0           # every particle starts with this mass (merged particles: summed)
+Box          = 100x100x100
+InitRegion   = 30x30x30
+InitCorner   = 0,0,0
+
+KEMin        = 1.0           # initial KE of each particle uniform in [KEMin, KEMax],
+KEMax        = 2.0           #   random direction; mean 1.5 -> T0 ~ 1 (measured T0 in .info)
+ZeroMomentum = yes
+
+TotalTime      = 400
+OutputInterval = 2
+
+Cells        = 10x10x10
+VelocityBins = 40
+VelocityRange = 8            # wide enough for the heating cases
+ConvergenceFraction = 0.99
+PlateauWindow = 0.2
+SlopeWindow   = 0.5          # slope and growth rate a fitted over t = 200 .. 400
+
+Seed         = 2026
+Runs         = 2

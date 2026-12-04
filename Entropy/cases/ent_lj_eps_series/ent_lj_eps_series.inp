@@ -1,0 +1,24 @@
+# ent_lj_eps_series.inp -- input for ent_lj.py: series in the well depth eps.
+
+Summary = "Lennard-Jones well-depth series: the ent_lj_small set-up (150 particles, 8^3 corner start, 20^3 box, T0 ~ 1.5) for eps = 0 (ideal point gas with hard walls), 0.5, 1, 2; growth rate a of S_total vs eps, fitted through the origin (AFitModel = both). 4 runs per case."
+
+N            = 150
+Mass         = 1.0
+Box          = 20x20x20
+InitRegion   = 8x8x8
+KEMin        = 1.5
+KEMax        = 3.0
+
+LJEpsilon    = 0, 0.5, 1, 2  # series: one curve per eps
+LJRmin       = 1.122462048309373  # position of the minimum = 2^(1/6) sigma for the old sigma = 1 (v6.5 Rmin form)
+LJCutoff     = 2.2272467953508    # r_c = LJCutoff x LJRmin = 2.5 (= the old 2.5 sigma; v6.5: ratio of LJRmin)
+TimeStep     = 0.002
+
+TotalTime      = 1000
+OutputInterval = 2
+Cells        = 3x3x3
+VelocityRange = 6
+
+AFitModel    = both
+Seed         = 12345
+Runs         = 4

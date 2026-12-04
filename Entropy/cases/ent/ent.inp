@@ -1,0 +1,32 @@
+# ent.inp -- input for ent.py  (usage: python ent.py ent.inp)
+# key = value, one per line; '#' starts a comment. Units: k_B = 1.
+# The original Project-2 case: equal masses, elastic collisions.
+# See ent.md for every key; ent_multiN.inp, ent_inelastic.inp and
+# ent_exothermic.inp show several N and inelastic collisions.
+
+Summary = "Original Project-2 baseline: dilute gas of 100 equal-mass particles, elastic collisions; the total entropy rises from a corner start to its finite-N plateau (10-run ensemble)."
+
+N            = 100           # number of particles (a comma list such as 1000,5000,10000 is a series)
+R            = 0.1           # initial particle radius
+Mass         = 1.0           # every particle starts with this mass (merged particles: summed)
+Box          = 100x100x100   # box edges Lx x Ly x Lz
+InitRegion   = 10x10x10      # all particles start inside this corner cube (low entropy)
+InitCorner   = 0,0,0         # lower corner of the starting cube
+
+KEMin        = 1.0           # initial KE of each particle uniform in [KEMin, KEMax],
+KEMax        = 2.0           #   random direction; mean 1.5 -> T0 ~ 1 (measured T0 in .info)
+ZeroMomentum = yes           # remove centre-of-mass motion (total momentum exactly 0 at t=0)
+Restitution  = 1.0           # 1 = elastic ordinary collisions
+InelasticProbability = 0     # 0 = no inelastic/reactive collisions
+
+TotalTime      = 1000        # simulated time
+OutputInterval = 5           # sampling interval for the table/chart
+
+Cells        = 5x5x5         # coarse-graining grid for S_pos (keep Ncells << N, see README)
+EntropyVariable = momentum   # momentum (default, p = m v) | velocity (mass-scaled velocity, versions 1-4)
+VelocityBins = 40            # histogram bins per momentum component
+VelocityRange = 5            # histogram spans +/- 5 sqrt(m kT0) (momentum) or 5 sqrt(kT0/m) (velocity)
+ConvergenceFraction = 0.99   # convergence time: reach and stay above 99% of the entropy rise
+
+Seed         = 12345
+Runs         = 10            # ensemble average over Runs seeds (Seed, Seed+1, ...)

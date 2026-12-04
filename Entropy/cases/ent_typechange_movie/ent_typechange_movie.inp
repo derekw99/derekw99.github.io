@@ -1,0 +1,38 @@
+# ent_typechange_movie.inp -- a small movie example for the species colours (version 6.6).
+# usage: python ent.py ent_typechange_movie.inp
+# 500 particles start as A (blue) in a corner; an inelastic A+A collision turns both into B
+# (red, TypeChange = 1), and 0.5 % of all collisions merge (green, darker = heavier; a black rim
+# marks merged particles that contain B).  The 3-D movie (MovieView = 3d) turns the camera
+# once around the box.
+
+Summary = "Movie example for the species colours (v6.6): 500 particles start as A in a 15^3 corner of a 40^3 box; 50 % of A+A collisions are inelastic (EnergyChange = -0.05) and turn both into B (TypeChange = 1); 0.5 % of collisions merge (Mk); 300-frame 3-D movie with a rotating camera, A blue, B red, merged green by mass."
+
+N            = 500
+R            = 0.6
+Mass         = 1.0
+Box          = 40x40x40
+InitRegion   = 15x15x15
+InitCorner   = 0,0,0
+KEMin        = 1.0
+KEMax        = 2.0
+ZeroMomentum = yes
+
+InelasticProbability = 0.5   # probability that an A+A collision is inelastic (and turns both into B)
+EnergyChange = -0.05
+EnergyChangeBasis = normal
+TypeChange   = 1
+MergeProbability = 0.005     # 0.5 % of particle-particle collisions merge (checked first)
+MergeRadiusRule  = volume
+
+TotalTime      = 200
+OutputInterval = 1
+Cells        = 5x5x5
+VelocityBins = 40
+VelocityRange = 6
+
+Movie        = 300           # 3-D movie of run 1 (ent_typechange_movie_movie.mp4)
+MovieView    = 3d
+MovieRotate  = 360
+
+Seed         = 66
+Runs         = 2

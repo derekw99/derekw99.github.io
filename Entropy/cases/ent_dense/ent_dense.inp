@@ -1,0 +1,26 @@
+# ent_dense.inp -- a denser gas where particle-particle collisions matter
+# (mean free path ~ 25, a quarter of the box). usage: python ent.py ent_dense.inp
+
+Summary = "Dense gas (N = 1000, R = 1.5, mean free path ~25) where particle-particle collisions matter; all particles start with the same speed, so collisions must build the Maxwellian."
+
+N            = 1000
+R            = 1.5
+Mass         = 1.0           # every particle starts with this mass (merged particles: summed)
+Box          = 100x100x100
+InitRegion   = 36x36x36      # 1000 particles of diameter 3 need a ~33^3 cube
+InitCorner   = 0,0,0
+
+KEMin        = 1.5           # KEMin = KEMax: every particle starts with the same speed,
+KEMax        = 1.5           #   far from Maxwell; collisions must build the Maxwellian
+ZeroMomentum = yes
+Restitution  = 1.0
+
+TotalTime      = 1000
+OutputInterval = 5
+
+Cells        = 10x10x10
+VelocityBins = 40
+VelocityRange = 5
+
+Seed         = 2026
+Runs         = 1

@@ -1,0 +1,34 @@
+# ent_two_series.inp -- two series at once, to show the chart-set rule.
+# usage: python ent.py ent_two_series.inp
+# N comes first in the file, so it is the curve dimension; EnergyChange is the
+# second series, so each of its values gets its own chart set with one curve
+# per N:  ent_two_series_dE-0.1*.jpg and ent_two_series_dE+0.1*.jpg.
+# ent_two_series.info summarises all four cases.
+
+Summary = "Two series: N = 1000, 5000 (curves) x EnergyChange = -0.1, +0.1 (one chart set each), 30% reactive collisions; exercises the multi-series chart rule."
+
+N            = 1000, 5000
+EnergyChange = -0.1, 0.1
+InelasticProbability = 0.3
+
+R            = 0.5
+Mass         = 1.0           # every particle starts with this mass (merged particles: summed)
+Box          = 100x100x100
+InitRegion   = 30x30x30
+InitCorner   = 0,0,0
+
+KEMin        = 1.0           # initial KE of each particle uniform in [KEMin, KEMax],
+KEMax        = 2.0           #   random direction; mean 1.5 -> T0 ~ 1 (measured T0 in .info)
+ZeroMomentum = yes
+
+TotalTime      = 400
+OutputInterval = 2
+
+Cells        = 10x10x10
+VelocityBins = 40
+VelocityRange = 8
+ConvergenceFraction = 0.99
+PlateauWindow = 0.2
+
+Seed         = 2026
+Runs         = 2
