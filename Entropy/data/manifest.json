@@ -1,6 +1,6 @@
 {
   "version": "6.8",
-  "generated": "2026-12-04 00:47 EST",
+  "generated": "2026-12-04 00:49 EST",
   "systems": [
     {
       "id": "elastic",
@@ -3106,7 +3106,7 @@
       "results": "ent.py -- series summary: particles in a 3-D box\nSummary: EnergyChange series +0.2, +0.1, 0, -0.1, -0.2, -0.3 at N = 5000 with 30% reactive collisions: heating vs cooling, and how the convergence time and the long-term entropy slope depend on the sign and size of the energy change.\n---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----\n---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = dE ----",
       "explanation": "EnergyChange series +0.2, +0.1, 0, -0.1, -0.2, -0.3 at N = 5000 with 30% reactive collisions: heating vs cooling, and how the convergence time and the long-term entropy slope depend on the sign and size of the energy change.",
       "system_text": "This is a hard-sphere run with an inelastic, exothermic, merging or type-changing process. Kinetic energy can be removed or released in a collision; two particles may merge into one, and an A+A collision may turn both into B. The total entropy can fall, because S_pos and S_mom are totals proportional to N(t), and because a cooler momentum distribution has a smaller S_mom.",
-      "updated": "2026-12-04 00:47 EST"
+      "updated": "2026-12-04 00:49 EST"
     },
     "inelastic2": {
       "key": "inelastic2",
