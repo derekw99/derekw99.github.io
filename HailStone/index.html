@@ -56,6 +56,9 @@
     .hist-grid img { width: 100%; height: auto; display: block; }
     .hist-grid figcaption { color: var(--muted); font-size: 13px; line-height: 1.45; margin-top: 8px; }
     .missing { color: var(--muted); font-size: 13px; }
+    .footnote { color: var(--muted); font-size: 13px; line-height: 1.45; margin: -12px 0 28px; }
+    .footnote p { margin: 0 0 .6em; }
+    .footnote p:last-child { margin-bottom: 0; }
 
   </style>
 </head>
@@ -74,7 +77,6 @@
   <main>
     <ul class="toc">
       <li><a href="#coverage">Coverage and status</a></li>
-      <li><a href="#divergent">Divergent orbits</a></li>
       <li><a href="#skipped">Skipped rules</a></li>
       <li><a href="#peaks">Peak chart</a></li>
       <li><a href="#periods">Period-length histograms</a></li>
@@ -145,82 +147,7 @@
 </table>
 </div>
 
-    <h2 id="divergent">Recorded divergent orbits</h2>
-    <p>The official survey stops when the first admissible divergent orbit is recorded,
-    so later $K$ already present in a database were typically surveyed under an older
-    test and have not been re-tested. How many later $K$ are also flagged is therefore
-    not computed here as evidence for or against the conjecture.</p>
-    <div class="table-wrap">
-<table class="results">
-<caption>Divergent orbits recorded in the survey databases or as a “!!! … No period found” line in a rule’s .txt log. An inadmissible <i>K</i> (divisible by a prime in <i>P</i>) is kept as a historical log entry and is not used to skip the rule.</caption>
-<thead><tr><th>Rule</th><th>Source</th><th><i>K</i></th><th>Init</th><th>Note</th><th>In database?</th></tr></thead>
-<tbody>
-<tr><td class="rule">5N_2</td><td>database</td><td class="num">1</td><td class="num">7</td><td>div_count = 1</td><td>yes</td></tr>
-<tr class="inadmissible"><td class="rule">5N_2</td><td>log</td><td class="num">302</td><td class="num">1</td><td>inadmissible <i>K</i> (divisible by 2); not used to skip. 10<sup>20969102</sup>, relax 30,000,000, line 1,420</td><td>no matching row</td></tr>
-<tr><td class="rule">5N_2</td><td>log</td><td class="num">1</td><td class="num">7</td><td>10<sup>30102</sup>, relax 937,633, line 9,103</td><td>yes</td></tr>
-<tr><td class="rule">7N_2</td><td>database</td><td class="num">1</td><td class="num">3</td><td>div_count = 1</td><td>yes</td></tr>
-<tr><td class="rule">7N_2</td><td>log</td><td class="num">1</td><td class="num">3</td><td>10<sup>30102</sup>, relax 368,626, line 7</td><td>yes</td></tr>
-<tr><td class="rule">9N_2_7</td><td>database</td><td class="num">449</td><td class="num">3,347</td><td>div_count = 1</td><td>yes</td></tr>
-<tr><td class="rule">9N_2_7</td><td>log</td><td class="num">449</td><td class="num">3,347</td><td>10<sup>30102</sup>, relax 652,543, line 5,379</td><td>yes</td></tr>
-<tr><td class="rule">11N_2_3</td><td>database</td><td class="num">1</td><td class="num">95</td><td>div_count = 1</td><td>yes</td></tr>
-<tr><td class="rule">11N_2_3</td><td>log</td><td class="num">1</td><td class="num">95</td><td>10<sup>30103</sup>, relax 3,065,867, line 62,903</td><td>yes</td></tr>
-<tr><td class="rule">11N_2_5</td><td>database</td><td class="num">51</td><td class="num">3,977</td><td>div_count = 1</td><td>yes</td></tr>
-<tr><td class="rule">11N_2_5</td><td>log</td><td class="num">51</td><td class="num">3,977</td><td>10<sup>30103</sup>, relax 413,283, line 3,777</td><td>yes</td></tr>
-<tr><td class="rule">11N_2_13</td><td>database</td><td class="num">31</td><td class="num">17</td><td>div_count = 1</td><td>yes</td></tr>
-<tr><td class="rule">11N_2_13</td><td>log</td><td class="num">31</td><td class="num">17</td><td>10<sup>30103</sup>, relax 238,705, line 7,136</td><td>yes</td></tr>
-<tr><td class="rule">13N_2_3</td><td>database</td><td class="num">305</td><td class="num">4,213</td><td>div_count = 1</td><td>yes</td></tr>
-<tr><td class="rule">13N_2_3</td><td>log</td><td class="num">305</td><td class="num">4,213</td><td>10<sup>30103</sup>, relax 421,251, line 5,594</td><td>yes</td></tr>
-<tr><td class="rule">13N_2_5</td><td>database</td><td class="num">47</td><td class="num">1,409</td><td>div_count = 1</td><td>yes</td></tr>
-<tr><td class="rule">13N_2_5</td><td>log</td><td class="num">47</td><td class="num">1,409</td><td>10<sup>30103</sup>, relax 254,555, line 6,898</td><td>yes</td></tr>
-<tr><td class="rule">13N_2_11</td><td>database</td><td class="num">27</td><td class="num">807</td><td>div_count = 1</td><td>yes</td></tr>
-<tr><td class="rule">13N_2_11</td><td>log</td><td class="num">27</td><td class="num">807</td><td>10<sup>30102</sup>, relax 242,737, line 7,332</td><td>yes</td></tr>
-<tr><td class="rule">13N_2_17</td><td>database</td><td class="num">23</td><td class="num">399</td><td>div_count = 1</td><td>yes</td></tr>
-<tr><td class="rule">13N_2_17</td><td>log</td><td class="num">23</td><td class="num">399</td><td>10<sup>30103</sup>, relax 202,052, line 6,533</td><td>yes</td></tr>
-<tr><td class="rule">13N_2_5_11</td><td>database</td><td class="num">447</td><td class="num">2,433</td><td>div_count = 1</td><td>yes</td></tr>
-<tr><td class="rule">13N_2_5_11</td><td>log</td><td class="num">447</td><td class="num">2,433</td><td>10<sup>30102</sup>, relax 406,527, line 5,416</td><td>yes</td></tr>
-<tr><td class="rule">17N_2_3</td><td>database</td><td class="num">61</td><td class="num">4,987</td><td>div_count = 1</td><td>yes</td></tr>
-<tr><td class="rule">17N_2_3</td><td>log</td><td class="num">61</td><td class="num">4,987</td><td>10<sup>30103</sup>, relax 435,972, line 5,071</td><td>yes</td></tr>
-<tr><td class="rule">17N_2_5</td><td>database</td><td class="num">3</td><td class="num">1,543</td><td>div_count = 1</td><td>yes</td></tr>
-<tr><td class="rule">17N_2_5</td><td>log</td><td class="num">3</td><td class="num">1,543</td><td>10<sup>30103</sup>, relax 245,552, line 3,778</td><td>yes</td></tr>
-<tr><td class="rule">17N_2_5_7</td><td>database</td><td class="num">353</td><td class="num">9,623</td><td>div_count = 1</td><td>yes</td></tr>
-<tr><td class="rule">17N_2_5_7</td><td>log</td><td class="num">353</td><td class="num">9,623</td><td>10<sup>30102</sup>, relax 393,735, line 5,467</td><td>yes</td></tr>
-<tr><td class="rule">17N_2_5_11</td><td>database</td><td class="num">91</td><td class="num">2,407</td><td>div_count = 1</td><td>yes</td></tr>
-<tr><td class="rule">17N_2_5_11</td><td>log</td><td class="num">91</td><td class="num">2,407</td><td>10<sup>30102</sup>, relax 368,265, line 4,046</td><td>yes</td></tr>
-<tr><td class="rule">17N_2_7_11</td><td>database</td><td class="num">3</td><td class="num">7,361</td><td>div_count = 1</td><td>yes</td></tr>
-<tr><td class="rule">17N_2_7_11</td><td>log</td><td class="num">3</td><td class="num">7,361</td><td>10<sup>30103</sup>, relax 258,173, line 3,620</td><td>yes</td></tr>
-<tr><td class="rule">19N_2_3</td><td>database</td><td class="num">7</td><td class="num">8,921</td><td>div_count = 1</td><td>yes</td></tr>
-<tr><td class="rule">19N_2_3</td><td>log</td><td class="num">7</td><td class="num">8,921</td><td>10<sup>30103</sup>, relax 240,034, line 4,681</td><td>yes</td></tr>
-<tr><td class="rule">19N_2_5</td><td>database</td><td class="num">3</td><td class="num">5,301</td><td>div_count = 1</td><td>yes</td></tr>
-<tr><td class="rule">19N_2_5</td><td>log</td><td class="num">3</td><td class="num">5,301</td><td>10<sup>30103</sup>, relax 222,199, line 2,602</td><td>yes</td></tr>
-<tr><td class="rule">19N_2_5_7</td><td>database</td><td class="num">43</td><td class="num">3,239</td><td>div_count = 1</td><td>yes</td></tr>
-<tr><td class="rule">19N_2_5_7</td><td>log</td><td class="num">43</td><td class="num">3,239</td><td>10<sup>30103</sup>, relax 310,207, line 3,658</td><td>yes</td></tr>
-<tr><td class="rule">21N_2_5</td><td>database</td><td class="num">1</td><td class="num">4,891</td><td>div_count = 1</td><td>yes</td></tr>
-<tr><td class="rule">21N_2_5</td><td>log</td><td class="num">1</td><td class="num">4,891</td><td>10<sup>30102</sup>, relax 181,808, line 17</td><td>yes</td></tr>
-<tr><td class="rule">23N_2_3</td><td>database</td><td class="num">7</td><td class="num">7,033</td><td>div_count = 1</td><td>yes</td></tr>
-<tr><td class="rule">23N_2_3</td><td>log</td><td class="num">7</td><td class="num">7,033</td><td>10<sup>30102</sup>, relax 271,358, line 6,646</td><td>yes</td></tr>
-<tr><td class="rule">23N_2_5</td><td>database</td><td class="num">1</td><td class="num">7,027</td><td>div_count = 1</td><td>yes</td></tr>
-<tr><td class="rule">23N_2_5</td><td>log</td><td class="num">1</td><td class="num">7,027</td><td>10<sup>30102</sup>, relax 151,033, line 4,402</td><td>yes</td></tr>
-<tr><td class="rule">23N_2_3_7</td><td>database</td><td class="num">2,111</td><td class="num">5,377</td><td>div_count = 1</td><td>yes</td></tr>
-<tr><td class="rule">23N_2_3_7</td><td>log</td><td class="num">2,111</td><td class="num">5,377</td><td>10<sup>30102</sup>, relax 519,464, line 8,976</td><td>yes</td></tr>
-<tr><td class="rule">23N_2_3_11</td><td>database</td><td class="num">353</td><td class="num">763</td><td>div_count = 1</td><td>yes</td></tr>
-<tr><td class="rule">23N_2_3_11</td><td>log</td><td class="num">353</td><td class="num">763</td><td>10<sup>30102</sup>, relax 415,415, line 6,638</td><td>yes</td></tr>
-<tr><td class="rule">25N_2_3_7</td><td>database</td><td class="num">229</td><td class="num">2,413</td><td>div_count = 1</td><td>yes</td></tr>
-<tr><td class="rule">25N_2_3_7</td><td>log</td><td class="num">229</td><td class="num">2,413</td><td>10<sup>30103</sup>, relax 269,803, line 4,358</td><td>yes</td></tr>
-<tr><td class="rule">25N_2_3_11</td><td>database</td><td class="num">47</td><td class="num">7,367</td><td>div_count = 1</td><td>yes</td></tr>
-<tr><td class="rule">25N_2_3_11</td><td>log</td><td class="num">47</td><td class="num">7,367</td><td>10<sup>30103</sup>, relax 253,249, line 3,795</td><td>yes</td></tr>
-<tr><td class="rule">27N_2_5</td><td>database</td><td class="num">1</td><td class="num">4,397</td><td>div_count = 1</td><td>yes</td></tr>
-<tr><td class="rule">27N_2_5</td><td>log</td><td class="num">1</td><td class="num">4,397</td><td>10<sup>30102</sup>, relax 160,003, line 4,098</td><td>yes</td></tr>
-<tr><td class="rule">29N_2_5</td><td>database</td><td class="num">1</td><td class="num">3,557</td><td>div_count = 1</td><td>yes</td></tr>
-<tr><td class="rule">29N_2_5</td><td>log</td><td class="num">1</td><td class="num">3,557</td><td>10<sup>30103</sup>, relax 153,061, line 1,590</td><td>yes</td></tr>
-<tr><td class="rule">31N_2_3_5</td><td>database</td><td class="num">229</td><td class="num">3,133</td><td>div_count = 1</td><td>yes</td></tr>
-<tr><td class="rule">31N_2_3_5</td><td>log</td><td class="num">229</td><td class="num">3,133</td><td>10<sup>30103</sup>, relax 286,970, line 4,636</td><td>yes</td></tr>
-<tr><td class="rule">37N_2_3_5</td><td>database</td><td class="num">43</td><td class="num">2,099</td><td>div_count = 1</td><td>yes</td></tr>
-<tr><td class="rule">37N_2_3_5</td><td>log</td><td class="num">43</td><td class="num">2,099</td><td>10<sup>30103</sup>, relax 246,145, line 3,510</td><td>yes</td></tr>
-</tbody>
-</table>
-</div>
-
-    <h2 id="skipped">Rules skipped by the run script</h2>
+    <h2 id="skipped">Skipped rules and recorded divergences</h2>
     <p>A rule is skipped when any of the following holds, unless it is listed in
     <code>FORCE_INCLUDE</code>:</p>
     <ul>
@@ -230,44 +157,50 @@
         <i>K</i> is admissible for that rule;</li>
       <li>the rule is listed in <code>FORCE_EXCLUDE</code>.</li>
     </ul>
-    <p>$Q_c$ is shown in the table when Table 6 lists it, but it is not used to skip a rule.</p>
+    <p>The official survey stops when the first admissible divergent orbit is recorded,
+    so later $K$ already present in a database were typically surveyed under an older
+    test and have not been re-tested. How many later $K$ are also flagged is therefore
+    not computed here as evidence for or against the conjecture.</p>
     <div class="table-wrap">
 <table class="results">
-<caption>Rules the batch runner currently skips, unless listed in FORCE_INCLUDE. Recorded divergent is the database count, or “none in db” when the skip is from a log line only.</caption>
-<thead><tr><th>Rule</th><th><i>q</i></th><th><i>Q</i><sub>c</sub></th><th>Max <i>K</i></th><th><i>D</i></th><th>Reason</th><th>Recorded divergent</th></tr></thead>
+<caption>One row per skipped rule. First <i>K</i> and first init are the earliest admissible recorded divergence, from the survey database and/or an admissible “!!! … No period found” log line (the two are not listed separately when they record the same orbit). “At flag” is the size and step count logged at that record, when a log line exists. <i>Q</i><sub>c</sub> (Table 6 of the author’s note) is a label only; it is not used to skip a rule. An inadmissible <i>K</i> (divisible by a prime in <i>P</i>) is not used to skip and is noted below the table.</caption>
+<thead><tr><th>Rule</th><th><i>q</i></th><th><i>Q</i><sub>c</sub></th><th>First <i>K</i></th><th>First init</th><th>Source</th><th>At flag</th><th>Reason</th></tr></thead>
 <tbody>
-<tr class="skip"><td class="rule">5N_2</td><td class="num">5</td><td class="num">7</td><td class="num">351</td><td class="num">+0.223</td><td>recorded divergence (database)</td><td>1</td></tr>
-<tr class="skip"><td class="rule">7N_2</td><td class="num">7</td><td class="num">7</td><td class="num">1</td><td class="num">+0.560</td><td>recorded divergence (database)</td><td>1</td></tr>
-<tr class="skip"><td class="rule">9N_2_7</td><td class="num">9</td><td class="num">9</td><td class="num">449</td><td class="num">+0.433</td><td>recorded divergence (database)</td><td>1</td></tr>
-<tr class="skip"><td class="rule">11N_2_3</td><td class="num">11</td><td class="num">13</td><td class="num">1</td><td class="num">+0.188</td><td>recorded divergence (database)</td><td>1</td></tr>
-<tr class="skip"><td class="rule">11N_2_5</td><td class="num">11</td><td class="num">11</td><td class="num">51</td><td class="num">+0.509</td><td>recorded divergence (database)</td><td>1</td></tr>
-<tr class="skip"><td class="rule">11N_2_13</td><td class="num">11</td><td class="num">7</td><td class="num">31</td><td class="num">+0.780</td><td>recorded divergence (database)</td><td>1</td></tr>
-<tr class="skip"><td class="rule">13N_2_3</td><td class="num">13</td><td class="num">13</td><td class="num">305</td><td class="num">+0.355</td><td>recorded divergence (database)</td><td>1</td></tr>
-<tr class="skip"><td class="rule">13N_2_5</td><td class="num">13</td><td class="num">11</td><td class="num">47</td><td class="num">+0.676</td><td>recorded divergence (database)</td><td>1</td></tr>
-<tr class="skip"><td class="rule">13N_2_11</td><td class="num">13</td><td class="num">7</td><td class="num">27</td><td class="num">+0.915</td><td>recorded divergence (database)</td><td>1</td></tr>
-<tr class="skip"><td class="rule">13N_2_17</td><td class="num">13</td><td class="num">—</td><td class="num">23</td><td class="num">+0.991</td><td>recorded divergence (database)</td><td>1</td></tr>
-<tr class="skip"><td class="rule">13N_2_5_11</td><td class="num">13</td><td class="num">13</td><td class="num">447</td><td class="num">+0.412</td><td>recorded divergence (database)</td><td>1</td></tr>
-<tr class="skip"><td class="rule">17N_2_3</td><td class="num">17</td><td class="num">13</td><td class="num">61</td><td class="num">+0.623</td><td>recorded divergence (database)</td><td>1</td></tr>
-<tr class="skip"><td class="rule">17N_2_5</td><td class="num">17</td><td class="num">11</td><td class="num">3</td><td class="num">+0.944</td><td>recorded divergence (database)</td><td>1</td></tr>
-<tr class="skip"><td class="rule">17N_2_5_7</td><td class="num">17</td><td class="num">17</td><td class="num">353</td><td class="num">+0.566</td><td>recorded divergence (database)</td><td>1</td></tr>
-<tr class="skip"><td class="rule">17N_2_5_11</td><td class="num">17</td><td class="num">13</td><td class="num">301</td><td class="num">+0.680</td><td>recorded divergence (database)</td><td>1</td></tr>
-<tr class="skip"><td class="rule">17N_2_7_11</td><td class="num">17</td><td class="num">15</td><td class="num">29</td><td class="num">+0.805</td><td>recorded divergence (database)</td><td>1</td></tr>
-<tr class="skip"><td class="rule">19N_2_3</td><td class="num">19</td><td class="num">13</td><td class="num">13</td><td class="num">+0.734</td><td>recorded divergence (database)</td><td>1</td></tr>
-<tr class="skip"><td class="rule">19N_2_5</td><td class="num">19</td><td class="num">11</td><td class="num">3</td><td class="num">+1.055</td><td>recorded divergence (database)</td><td>1</td></tr>
-<tr class="skip"><td class="rule">19N_2_5_7</td><td class="num">19</td><td class="num">17</td><td class="num">281</td><td class="num">+0.677</td><td>recorded divergence (database)</td><td>1</td></tr>
-<tr class="skip"><td class="rule">21N_2_5</td><td class="num">21</td><td class="num">11</td><td class="num">1</td><td class="num">+1.155</td><td>recorded divergence (database)</td><td>1</td></tr>
-<tr class="skip"><td class="rule">23N_2_3</td><td class="num">23</td><td class="num">13</td><td class="num">11</td><td class="num">+0.925</td><td>recorded divergence (database)</td><td>1</td></tr>
-<tr class="skip"><td class="rule">23N_2_5</td><td class="num">23</td><td class="num">11</td><td class="num">9</td><td class="num">+1.246</td><td>recorded divergence (database)</td><td>1</td></tr>
-<tr class="skip"><td class="rule">23N_2_3_7</td><td class="num">23</td><td class="num">23</td><td class="num">2,111</td><td class="num">+0.547</td><td>recorded divergence (database)</td><td>1</td></tr>
-<tr class="skip"><td class="rule">23N_2_3_11</td><td class="num">23</td><td class="num">23</td><td class="num">353</td><td class="num">+0.661</td><td>recorded divergence (database)</td><td>1</td></tr>
-<tr class="skip"><td class="rule">25N_2_3_7</td><td class="num">25</td><td class="num">23</td><td class="num">601</td><td class="num">+0.630</td><td>recorded divergence (database)</td><td>1</td></tr>
-<tr class="skip"><td class="rule">25N_2_3_11</td><td class="num">25</td><td class="num">23</td><td class="num">203</td><td class="num">+0.745</td><td>recorded divergence (database)</td><td>1</td></tr>
-<tr class="skip"><td class="rule">27N_2_5</td><td class="num">27</td><td class="num">11</td><td class="num">1</td><td class="num">+1.407</td><td>recorded divergence (database)</td><td>1</td></tr>
-<tr class="skip"><td class="rule">29N_2_5</td><td class="num">29</td><td class="num">11</td><td class="num">9</td><td class="num">+1.478</td><td>recorded divergence (database)</td><td>1</td></tr>
-<tr class="skip"><td class="rule">31N_2_3_5</td><td class="num">31</td><td class="num">31</td><td class="num">229</td><td class="num">+0.721</td><td>recorded divergence (database)</td><td>1</td></tr>
-<tr class="skip"><td class="rule">37N_2_3_5</td><td class="num">37</td><td class="num">31</td><td class="num">143</td><td class="num">+0.898</td><td>recorded divergence (database)</td><td>1</td></tr>
+<tr class="skip"><td class="rule">5N_2</td><td class="num">5</td><td class="num">7</td><td class="num">1</td><td class="num">7</td><td>database and log</td><td>10<sup>30102</sup>, relax 937,633</td><td>recorded divergence (database)</td></tr>
+<tr class="skip"><td class="rule">7N_2</td><td class="num">7</td><td class="num">7</td><td class="num">1</td><td class="num">3</td><td>database and log</td><td>10<sup>30102</sup>, relax 368,626</td><td>recorded divergence (database)</td></tr>
+<tr class="skip"><td class="rule">9N_2_7</td><td class="num">9</td><td class="num">9</td><td class="num">449</td><td class="num">3,347</td><td>database and log</td><td>10<sup>30102</sup>, relax 652,543</td><td>recorded divergence (database)</td></tr>
+<tr class="skip"><td class="rule">11N_2_3</td><td class="num">11</td><td class="num">13</td><td class="num">1</td><td class="num">95</td><td>database and log</td><td>10<sup>30103</sup>, relax 3,065,867</td><td>recorded divergence (database)</td></tr>
+<tr class="skip"><td class="rule">11N_2_5</td><td class="num">11</td><td class="num">11</td><td class="num">51</td><td class="num">3,977</td><td>database and log</td><td>10<sup>30103</sup>, relax 413,283</td><td>recorded divergence (database)</td></tr>
+<tr class="skip"><td class="rule">11N_2_13</td><td class="num">11</td><td class="num">7</td><td class="num">31</td><td class="num">17</td><td>database and log</td><td>10<sup>30103</sup>, relax 238,705</td><td>recorded divergence (database)</td></tr>
+<tr class="skip"><td class="rule">13N_2_3</td><td class="num">13</td><td class="num">13</td><td class="num">305</td><td class="num">4,213</td><td>database and log</td><td>10<sup>30103</sup>, relax 421,251</td><td>recorded divergence (database)</td></tr>
+<tr class="skip"><td class="rule">13N_2_5</td><td class="num">13</td><td class="num">11</td><td class="num">47</td><td class="num">1,409</td><td>database and log</td><td>10<sup>30103</sup>, relax 254,555</td><td>recorded divergence (database)</td></tr>
+<tr class="skip"><td class="rule">13N_2_11</td><td class="num">13</td><td class="num">7</td><td class="num">27</td><td class="num">807</td><td>database and log</td><td>10<sup>30102</sup>, relax 242,737</td><td>recorded divergence (database)</td></tr>
+<tr class="skip"><td class="rule">13N_2_17</td><td class="num">13</td><td class="num">—</td><td class="num">23</td><td class="num">399</td><td>database and log</td><td>10<sup>30103</sup>, relax 202,052</td><td>recorded divergence (database)</td></tr>
+<tr class="skip"><td class="rule">13N_2_5_11</td><td class="num">13</td><td class="num">13</td><td class="num">447</td><td class="num">2,433</td><td>database and log</td><td>10<sup>30102</sup>, relax 406,527</td><td>recorded divergence (database)</td></tr>
+<tr class="skip"><td class="rule">17N_2_3</td><td class="num">17</td><td class="num">13</td><td class="num">61</td><td class="num">4,987</td><td>database and log</td><td>10<sup>30103</sup>, relax 435,972</td><td>recorded divergence (database)</td></tr>
+<tr class="skip"><td class="rule">17N_2_5</td><td class="num">17</td><td class="num">11</td><td class="num">3</td><td class="num">1,543</td><td>database and log</td><td>10<sup>30103</sup>, relax 245,552</td><td>recorded divergence (database)</td></tr>
+<tr class="skip"><td class="rule">17N_2_5_7</td><td class="num">17</td><td class="num">17</td><td class="num">353</td><td class="num">9,623</td><td>database and log</td><td>10<sup>30102</sup>, relax 393,735</td><td>recorded divergence (database)</td></tr>
+<tr class="skip"><td class="rule">17N_2_5_11</td><td class="num">17</td><td class="num">13</td><td class="num">91</td><td class="num">2,407</td><td>database and log</td><td>10<sup>30102</sup>, relax 368,265</td><td>recorded divergence (database)</td></tr>
+<tr class="skip"><td class="rule">17N_2_7_11</td><td class="num">17</td><td class="num">15</td><td class="num">3</td><td class="num">7,361</td><td>database and log</td><td>10<sup>30103</sup>, relax 258,173</td><td>recorded divergence (database)</td></tr>
+<tr class="skip"><td class="rule">19N_2_3</td><td class="num">19</td><td class="num">13</td><td class="num">7</td><td class="num">8,921</td><td>database and log</td><td>10<sup>30103</sup>, relax 240,034</td><td>recorded divergence (database)</td></tr>
+<tr class="skip"><td class="rule">19N_2_5</td><td class="num">19</td><td class="num">11</td><td class="num">3</td><td class="num">5,301</td><td>database and log</td><td>10<sup>30103</sup>, relax 222,199</td><td>recorded divergence (database)</td></tr>
+<tr class="skip"><td class="rule">19N_2_5_7</td><td class="num">19</td><td class="num">17</td><td class="num">43</td><td class="num">3,239</td><td>database and log</td><td>10<sup>30103</sup>, relax 310,207</td><td>recorded divergence (database)</td></tr>
+<tr class="skip"><td class="rule">21N_2_5</td><td class="num">21</td><td class="num">11</td><td class="num">1</td><td class="num">4,891</td><td>database and log</td><td>10<sup>30102</sup>, relax 181,808</td><td>recorded divergence (database)</td></tr>
+<tr class="skip"><td class="rule">23N_2_3</td><td class="num">23</td><td class="num">13</td><td class="num">7</td><td class="num">7,033</td><td>database and log</td><td>10<sup>30102</sup>, relax 271,358</td><td>recorded divergence (database)</td></tr>
+<tr class="skip"><td class="rule">23N_2_5</td><td class="num">23</td><td class="num">11</td><td class="num">1</td><td class="num">7,027</td><td>database and log</td><td>10<sup>30102</sup>, relax 151,033</td><td>recorded divergence (database)</td></tr>
+<tr class="skip"><td class="rule">23N_2_3_7</td><td class="num">23</td><td class="num">23</td><td class="num">2,111</td><td class="num">5,377</td><td>database and log</td><td>10<sup>30102</sup>, relax 519,464</td><td>recorded divergence (database)</td></tr>
+<tr class="skip"><td class="rule">23N_2_3_11</td><td class="num">23</td><td class="num">23</td><td class="num">353</td><td class="num">763</td><td>database and log</td><td>10<sup>30102</sup>, relax 415,415</td><td>recorded divergence (database)</td></tr>
+<tr class="skip"><td class="rule">25N_2_3_7</td><td class="num">25</td><td class="num">23</td><td class="num">229</td><td class="num">2,413</td><td>database and log</td><td>10<sup>30103</sup>, relax 269,803</td><td>recorded divergence (database)</td></tr>
+<tr class="skip"><td class="rule">25N_2_3_11</td><td class="num">25</td><td class="num">23</td><td class="num">47</td><td class="num">7,367</td><td>database and log</td><td>10<sup>30103</sup>, relax 253,249</td><td>recorded divergence (database)</td></tr>
+<tr class="skip"><td class="rule">27N_2_5</td><td class="num">27</td><td class="num">11</td><td class="num">1</td><td class="num">4,397</td><td>database and log</td><td>10<sup>30102</sup>, relax 160,003</td><td>recorded divergence (database)</td></tr>
+<tr class="skip"><td class="rule">29N_2_5</td><td class="num">29</td><td class="num">11</td><td class="num">1</td><td class="num">3,557</td><td>database and log</td><td>10<sup>30103</sup>, relax 153,061</td><td>recorded divergence (database)</td></tr>
+<tr class="skip"><td class="rule">31N_2_3_5</td><td class="num">31</td><td class="num">31</td><td class="num">229</td><td class="num">3,133</td><td>database and log</td><td>10<sup>30103</sup>, relax 286,970</td><td>recorded divergence (database)</td></tr>
+<tr class="skip"><td class="rule">37N_2_3_5</td><td class="num">37</td><td class="num">31</td><td class="num">43</td><td class="num">2,099</td><td>database and log</td><td>10<sup>30103</sup>, relax 246,145</td><td>recorded divergence (database)</td></tr>
 </tbody>
 </table>
+</div>
+<div class="footnote">
+<p>A historical <code>!!!</code> line in <code>5N_2.txt</code>, dated 2019-10-05, <i>K</i>=302, init=1, Max=10<sup>20969102</sup>, relax 30,000,000, is not an admissible offset (divisible by 2) and has no matching database row. It is kept as a historical log entry and is not used to skip the rule.</p>
 </div>
 
     
@@ -439,7 +372,7 @@
       </figure>
     </div>
 
-    <p class="gen">Generated 2026-12-03 22:16 (America/New_York) by <code>make_web.py</code>
+    <p class="gen">Generated 2026-12-03 22:26 (America/New_York) by <code>make_web.py</code>
     from the <code>.db</code> files and logs in the survey repository.</p>
   </main>
 </body>
