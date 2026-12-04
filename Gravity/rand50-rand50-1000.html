@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gravity - rand50 / rand50-1000</title>
+  <meta name="description" content="N-body gravity simulation rand50 / rand50-1000: movies, kinetic energy history, spectrum and description.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css?v=649bfe5fc0">
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div>
+        <h1><a href="./">Gravity</a></h1>
+        <p class="byline">Huangxin (Derek) Wang &middot; <a href="../">Home</a> &middot; <a href="./">All cases</a></p>
+      </div>
+      <p class="lede">N-body gravity in astronomical units: each case shows four movies, energy charts (kinetic energy beside its spectrum) and a description.</p>
+    </div>
+  </header>
+
+<div class="layout">
+<details class="sidebar" open id="side"><summary>Cases studied</summary>
+<a class="home" href="./">Overview</a>
+<h3>Helium</h3><ul>
+<li><a href="Helium-helium1.html">helium1 <small>N=3</small></a></li>
+<li><a href="Helium-helium2.html">helium2 <small>N=3</small></a></li>
+<li><a href="Helium-helium3.html">helium3 <small>N=3</small></a></li>
+<li><a href="Helium-helium4.html">helium4 <small>N=3</small></a></li>
+<li><a href="Helium-helium5.html">helium5 <small>N=3</small></a></li>
+</ul>
+<h3>Helium2</h3><ul>
+<li><a href="Helium2-helium1.html">helium1 <small>N=3</small></a></li>
+<li><a href="Helium2-helium2.html">helium2 <small>N=3</small></a></li>
+<li><a href="Helium2-helium3.html">helium3 <small>N=3</small></a></li>
+<li><a href="Helium2-helium4.html">helium4 <small>N=3</small></a></li>
+<li><a href="Helium2-helium5.html">helium5 <small>N=3</small></a></li>
+</ul>
+<h3>Helium3</h3><ul>
+<li><a href="Helium3-helium1.html">helium1 <small>N=3</small></a></li>
+<li><a href="Helium3-helium2.html">helium2 <small>N=3</small></a></li>
+<li><a href="Helium3-helium3.html">helium3 <small>N=3</small></a></li>
+<li><a href="Helium3-helium4.html">helium4 <small>N=3</small></a></li>
+<li><a href="Helium3-helium5.html">helium5 <small>N=3</small></a></li>
+</ul>
+<h3>BinaryS</h3><ul>
+<li><a href="BinaryS-BinaryS1.html">BinaryS1 <small>N=3</small></a></li>
+<li><a href="BinaryS-BinaryS2.html">BinaryS2 <small>N=4</small></a></li>
+<li><a href="BinaryS-BinaryS3.html">BinaryS3 <small>N=4</small></a></li>
+</ul>
+<h3>BinaryP4</h3><ul>
+<li><a href="BinaryP4-BinaryP4-1.html">BinaryP4-1 <small>N=4</small></a></li>
+<li><a href="BinaryP4-BinaryP4-2.html">BinaryP4-2 <small>N=4</small></a></li>
+<li><a href="BinaryP4-BinaryP4-3.html">BinaryP4-3 <small>N=4</small></a></li>
+<li><a href="BinaryP4-BinaryP4-4.html">BinaryP4-4 <small>N=4</small></a></li>
+<li><a href="BinaryP4-BinaryP4-5.html">BinaryP4-5 <small>N=4</small></a></li>
+</ul>
+<h3>Solar-Inner</h3><ul>
+<li><a href="Solar-Inner-Solar-Inner10.html">Solar-Inner10 <small>N=10</small></a></li>
+</ul>
+<h3>Solar-Invader</h3><ul>
+<li><a href="Solar-Invader-Solar-Invader10.html">Solar-Invader10 <small>N=10</small></a></li>
+</ul>
+<h3>Solar2-Invader</h3><ul>
+<li><a href="Solar2-Invader-Solar2-Invader.html">Solar2-Invader <small>N=4</small></a></li>
+</ul>
+<h3>nibiru</h3><ul>
+<li><a href="nibiru-nibiru1.html">nibiru1 <small>N=10</small></a></li>
+<li><a href="nibiru-nibiru2.html">nibiru2 <small>N=10</small></a></li>
+<li><a href="nibiru-nibiru3.html">nibiru3 <small>N=10</small></a></li>
+</ul>
+<h3>rand50</h3><ul>
+<li><a href="rand50-rand50.html">rand50 <small>N=50</small></a></li>
+<li><a class="current" href="rand50-rand50-1000.html">rand50-1000 <small>N=50</small></a></li>
+</ul>
+<h3>Rand100</h3><ul>
+<li><a href="Rand100-Rand100-100.html">Rand100-100 <small>N=100</small></a></li>
+</ul>
+</details>
+<script>if (window.matchMedia('(max-width: 900px)').matches) document.getElementById('side').removeAttribute('open');</script>
+<main class="content">
+<div class="case-head"><h2>rand50 / rand50-1000</h2><span class="badge">N = 50</span><span class="badge">1000 yr</span><span class="pager"><a href="rand50-rand50.html">&larr; rand50</a><a href="Rand100-Rand100-100.html">Rand100-100 &rarr;</a></span></div>
+<section class="videos">
+<figure><video src="media/rand50-rand50-1000/rand50-1000_3d.mp4?v=aec1dbbfa8" autoplay muted loop playsinline preload="auto" controls></video><figcaption>3-D view (oblique)</figcaption></figure>
+<figure><video src="media/rand50-rand50-1000/rand50-1000_x.mp4?v=25eba79169" autoplay muted loop playsinline preload="auto" controls></video><figcaption>View along x (y-z plane)</figcaption></figure>
+<figure><video src="media/rand50-rand50-1000/rand50-1000_y.mp4?v=b0c8832abd" autoplay muted loop playsinline preload="auto" controls></video><figcaption>View along y (x-z plane)</figcaption></figure>
+<figure><video src="media/rand50-rand50-1000/rand50-1000_z.mp4?v=76e4b29c29" autoplay muted loop playsinline preload="auto" controls></video><figcaption>View along z (x-y plane)</figcaption></figure>
+</section>
+<section class="charts">
+<figure class=""><a href="media/rand50-rand50-1000/rand50-1000_1_ke.png?v=da70a346c5" target="_blank" rel="noopener"><img src="media/rand50-rand50-1000/rand50-1000_1_ke.png?v=da70a346c5" alt="Kinetic energy history" loading="lazy"></a><figcaption>Kinetic energy history</figcaption></figure>
+<figure class=""><a href="media/rand50-rand50-1000/rand50-1000_1_spectrum.png?v=a9e10c9ed8" target="_blank" rel="noopener"><img src="media/rand50-rand50-1000/rand50-1000_1_spectrum.png?v=a9e10c9ed8" alt="Kinetic energy spectrum" loading="lazy"></a><figcaption>Kinetic energy spectrum</figcaption></figure>
+<figure class=""><a href="media/rand50-rand50-1000/rand50-1000_2_energy.png?v=3907ae0cc4" target="_blank" rel="noopener"><img src="media/rand50-rand50-1000/rand50-1000_2_energy.png?v=3907ae0cc4" alt="Energy and energy error" loading="lazy"></a><figcaption>Energy and energy error</figcaption></figure>
+<figure class="wide"><a href="media/rand50-rand50-1000/rand50-1000_3_orbits.png?v=3d50db4aae" target="_blank" rel="noopener"><img src="media/rand50-rand50-1000/rand50-1000_3_orbits.png?v=3d50db4aae" alt="Trajectories in the three planes" loading="lazy"></a><figcaption>Trajectories in the three planes</figcaption></figure>
+<figure class=""><a href="media/rand50-rand50-1000/rand50-1000_4_distance.png?v=c1a7b6ee65" target="_blank" rel="noopener"><img src="media/rand50-rand50-1000/rand50-1000_4_distance.png?v=c1a7b6ee65" alt="Distance from the centre of mass" loading="lazy"></a><figcaption>Distance from the centre of mass</figcaption></figure>
+</section>
+<section class="panel" id="spectrum"><h2>Kinetic energy spectrum</h2>
+<p>The total kinetic energy of <b>rand50 / rand50-1000</b> was linearly detrended, Hann-windowed and transformed with a real FFT (10001 samples, Δt = 0.1 yr). Frequency is in 1/yr; the spectrum is plotted on log–log axes. 5 merge(s) in the run add a weak broadband contribution.</p>
+<p><b>Dominant peaks.</b> The strongest peak is at f = 0.421 /yr (period 2.38 yr). Further peaks: f = 2.64 /yr (period 0.378 yr); f = 0.841 /yr (period 1.19 yr); f = 2.1 /yr (period 0.475 yr); f = 1.68 /yr (period 0.595 yr).</p>
+<p><b>Low-frequency shape.</b> Below 0.21 /yr the spectrum is falling, roughly 1/f-like (fitted slope α ≈ -0.85, P(f) ∝ f^α, r² = 0.32).</p>
+<p><b>High-frequency trend.</b> Not enough of a clean high-frequency band to fit a power law.</p>
+</section>
+<section class="panel"><h2>Description</h2>
+<p>The same 50-body initial state as rand50, integrated for 1,000 years (output every 0.1 year). The escape box is 20,000 AU (rather than 5,000 AU) so bodies that are already ~400 AU out at 100 years and still receding are not frozen at the wall. odeint may take up to 100,000 internal steps per output interval, in case the hard binary tightens further. The movie is still 360 frames (12 seconds at 30 fps); each frame covers about 2.8 years. What happens after the first 100 years is recorded in the charts and movies after the run.</p>
+<h3>About the rand50 case</h3>
+<p>A cold, random cluster of 50 bodies with masses between 0.01 and 0.1 M☉ (2.9 M☉ in total), placed at random in a cube about 50 AU across and given small random velocities. There is no central star: this is the classic &quot;cold collapse&quot; of a self-gravitating cluster.</p>
+<p>What to look for: the cluster falls in on itself (the half-mass radius shrinks from about 25 AU to 6 AU at around 22 years), the kinetic energy peaks at the moment of maximum collapse, and the cluster then rebounds and relaxes violently: close encounters form tight binaries and throw single bodies out (9 bodies are beyond 100 AU at 100 years, the farthest 400 AU). Two pairs touch and merge (at 37.5 and 40.0 years), which dissipates energy - the steps in the energy chart.</p>
+<h3>Initial state</h3><table class=params><tr><th>Body</th><th>Mass (M&#9737;)</th><th>Position x, y, z (AU)</th><th>Velocity vx, vy, vz (AU/yr)</th><th>Size</th></tr><tr><td>R00</td><td class=num>0.0984</td><td class=num>9.511, 27.99, 31.53</td><td class=num>-0.6133, -0.6764, -0.1155</td><td class=num>2</td></tr><tr><td>R01</td><td class=num>0.01025</td><td class=num>16.93, 16.57, 37.32</td><td class=num>-0.6692, -0.7589, -0.7751</td><td class=num>2</td></tr><tr><td>R02</td><td class=num>0.09891</td><td class=num>3.365, 49.18, 23.49</td><td class=num>-0.3817, -0.2809, -0.09265</td><td class=num>2</td></tr><tr><td>R03</td><td class=num>0.07215</td><td class=num>2.23, 39.87, 25.34</td><td class=num>-0.1046, -0.7003, -0.7563</td><td class=num>2</td></tr><tr><td>R04</td><td class=num>0.04147</td><td class=num>23.74, 49.34, 36.9</td><td class=num>-0.6653, -0.7539, -0.6345</td><td class=num>2</td></tr><tr><td>R05</td><td class=num>0.0691</td><td class=num>23.12, 3.757, 41.01</td><td class=num>-0.1471, -0.7619, -0.3791</td><td class=num>2</td></tr><tr><td>R06</td><td class=num>0.09326</td><td class=num>26.85, 18.72, 18.23</td><td class=num>-0.1491, -0.7602, -0.3306</td><td class=num>2</td></tr><tr><td>R07</td><td class=num>0.03823</td><td class=num>6.854, 1.362, 0.9069</td><td class=num>-0.2205, -0.204, -0.8358</td><td class=num>2</td></tr><tr><td>R08</td><td class=num>0.02752</td><td class=num>15.21, 9.072, 14.79</td><td class=num>-0.7365, -0.09824, -0.2119</td><td class=num>2</td></tr><tr><td>R09</td><td class=num>0.09786</td><td class=num>6.354, 36.39, 20.25</td><td class=num>-0.447, -0.2249, -0.6833</td><td class=num>2</td></tr><tr><td>R10</td><td class=num>0.04695</td><td class=num>33.87, 21.58, 3.057</td><td class=num>-0.3031, -0.1709, -0.6858</td><td class=num>2</td></tr><tr><td>R11</td><td class=num>0.08254</td><td class=num>23.61, 34.22, 0.3499</td><td class=num>-0.4507, -0.3804, -0.8712</td><td class=num>2</td></tr><tr><td colspan=5>... 38 more bodies in <code>rand50-1000.txt</code></td></tr></table><p class=hint>After DistScale scaling, before the centre-of-mass shift. 1 AU/yr = 4.74 km/s; a circular orbit at 1 AU around 1 M&#9737; has v = 2&pi; AU/yr.</p>
+<h3>Run</h3><table class=params><tr><th>Bodies</th><td>50</td></tr><tr><th>Simulated time</th><td>1000 yr, output every 0.1 yr (10001 samples)</td></tr><tr><th>Escape box (max_dim)</th><td>20000 AU</td></tr><tr><th>Integrator</th><td>scipy odeint (LSODA), default tolerances, mxstep 100000</td></tr><tr><th>Engine / wall time</th><td>numba, 1900.23 s, 38,715,753 right-hand-side calls</td></tr><tr><th>Initial kinetic energy K0</th><td>0.26748 M&#9737; AU&sup2;/yr&sup2;</td></tr><tr><th>Total energy E0</th><td>-5.8686 M&#9737; AU&sup2;/yr&sup2;</td></tr><tr><th>max |E - E0| / |E0|</th><td>2.13</td></tr><tr><th>Merges</th><td>R25 absorbs R46 at 37.54 yr, R06 absorbs R11 at 39.99 yr, R02 absorbs R03 at 153.64 yr, R02 absorbs R25 at 245.84 yr, R02 absorbs R45 at 413.02 yr</td></tr><tr><th>Frozen at the escape box</th><td>none</td></tr><tr><th>Run on</th><td>2026-12-04 09:43:53 EST</td></tr></table>
+<p class="hint">Source: <code>rand50/rand50-1000.txt</code> and <code>rand50/case.ini</code> in the Gravity repository. Rerun with <code>python3 run.py rand50/rand50-1000</code>.</p>
+</section></main></div>
+</body>
+</html>
