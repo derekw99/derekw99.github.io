@@ -1,6 +1,6 @@
-# ent_lj.py (version 6.6) -- series summary: Lennard-Jones particles in a 3-D box
+# ent_lj.py (version 6.8.1) -- series summary: Lennard-Jones particles in a 3-D box
 # input file: ent_lj_eps_series.inp
-# written: 2026-11-21 11:50:31 EST
+# written: 2026-12-04 02:03:36 EST
 # Summary: Lennard-Jones well-depth series: the ent_lj_small set-up (150 particles, 8^3 corner start, 20^3 box, T0 ~ 1.5) for eps = 0 (ideal point gas with hard walls), 0.5, 1, 2; growth rate a of S_total vs eps, fitted through the origin (AFitModel = both). 4 runs per case.
 #
 # ---- parameters ----
@@ -30,7 +30,7 @@
 #   AFitModel = both
 #   SlopeWindow = 0.8
 #   PlotBlock = 5
-#   Movie = 0
+#   Movie = 300
 #   MovieView = 3d
 #   MovieRotate = 360
 #   Seed = 12345
@@ -38,9 +38,10 @@
 #   EqSamples = 200
 #   Engine = auto
 #   Debug = no
+#   Publish = no
 #   series: LJEpsilon = 0, 0.5, 1, 2   (curves: LJEpsilon)
 #   engine = numba
-#   timing (version 6.5): host grok-bot-vm-447813250 (Linux x86_64, 8 logical CPUs; Python 3.13.5, numba 0.68.1, 8 threads available); engine numba (compiled), single-threaded; all cases 2026-11-21 11:48:44 EST -> 2026-11-21 11:50:27 EST, 102.6 s (column wall_s = per case; per-run details in the per-case files)
+#   timing (version 6.5): host grok-bot-vm-447813250 (Linux x86_64, 8 logical CPUs; Python 3.13.5, numba 0.68.1, 8 threads available); engine numba (compiled), single-threaded; all cases 2026-12-04 02:00:54 EST -> 2026-12-04 02:03:32 EST, 158.7 s (column wall_s = per case; per-run details in the per-case files)
 #
 # ---- per-case files (full header and time table) ----
 #   eps=0                         : ent_lj_eps_series_eps0.info
@@ -52,10 +53,10 @@
 #   KE_end/KE0, T_end, N_end and the *_end/N0 entropies (S_mom: EntropyVariable = momentum) are ensemble means at t = TotalTime; wall_s is the wall-clock time for all runs of a case
 #   pairs<rc = pairs within the cutoff at the end (mean over runs); E_int/KE0 is 0 (no merges); energy drift per case: eps=0 max|dE|/KE0 0.0e+00; eps=0.5 max|dE|/KE0 1.7e-03; eps=1 max|dE|/KE0 9.7e-04; eps=2 max|dE|/KE0 3.1e-03
 #       eps      N0  S_eq/N0 Spos_pl/N0 t_conv_pos  t_reach t_conv_tot    dSpos/dt       +/-    dStot/dt       +/- dStot/dt/N0        a_exp       +/-        a_lin       +/-  pairs<rc  KE_end/KE0    T_end    N_end E_int/KE0 Spos_end/N0 S_mom_end/N0 Smix_end/N0 Stot_end/N0       T0  wall_s
-          0     150   3.2023     3.2029         20       20        156  -0.0005244   0.00042  -0.0005605     0.001  -3.736e-06  -4.7958e-07  8.72e-07  -4.8057e-07  8.72e-07         92    1.00000   1.4892    150.0    0.0000      3.2160       4.5630      0.0000      7.7790   1.4892    19.8
-        0.5     150   3.2023     3.2017         26       26         26  -0.0006763   0.00067   -0.001452    0.0017  -9.682e-06  -1.2996e-06  1.47e-06  -1.3018e-06  1.47e-06         96    0.67818   1.0099    150.0    0.0000      3.2197       4.2241      0.0000      7.4437   1.4892    18.8
-          1     150   3.2023     3.1608        472      118         12   +0.002714    0.0026   -0.003341    0.0049  -2.227e-05  -3.3111e-06  4.82e-06  -3.3012e-06  4.84e-06        143    0.43972   0.6548    150.0    0.0000      3.1752       3.5994      0.0000      6.7746   1.4892    20.0
-          2     150   3.2023     2.6353         56       56         10   -0.001314    0.0059   -0.009191    0.0057  -6.127e-05  -8.4329e-06  5.11e-06  -8.4683e-06  5.29e-06        840    0.86749   1.2919    150.0    0.0000      2.6424       4.5861      0.0000      7.2285   1.4892    43.9
+          0     150   3.2023     3.2029         20       20        156  -0.0005244   0.00042  -0.0005605     0.001  -3.736e-06  -4.7958e-07  8.72e-07  -4.8057e-07  8.72e-07         92    1.00000   1.4892    150.0    0.0000      3.2160       4.5630      0.0000      7.7790   1.4892    49.7
+        0.5     150   3.2023     3.2017         26       26         26  -0.0006763   0.00067   -0.001452    0.0017  -9.682e-06  -1.2996e-06  1.47e-06  -1.3018e-06  1.47e-06         96    0.67818   1.0099    150.0    0.0000      3.2197       4.2241      0.0000      7.4437   1.4892    27.8
+          1     150   3.2023     3.1608        472      118         12   +0.002714    0.0026   -0.003341    0.0049  -2.227e-05  -3.3111e-06  4.82e-06  -3.3012e-06  4.84e-06        143    0.43972   0.6548    150.0    0.0000      3.1752       3.5994      0.0000      6.7746   1.4892    29.6
+          2     150   3.2023     2.6353         56       56         10   -0.001314    0.0059   -0.009191    0.0057  -6.127e-05  -8.4329e-06  5.11e-06  -8.4683e-06  5.29e-06        840    0.86749   1.2919    150.0    0.0000      2.6424       4.5861      0.0000      7.2285   1.4892    51.5
 #
 # ---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = eps ----
 #   models through the origin (version 6.3; no intercept, a ~ 0 at x = 0; AFitModel = both): (A) linear: a = c1 x; (B) quadratic: a = c1 x + c2 x^2

@@ -21,6 +21,9 @@ Cells        = 3x3x3
 VelocityRange = 6
 
 AFitModel    = both
-Movie        = 150
+Movie        = 300
+MovieView    = 3d
+MovieRotate  = 360
+
 Seed         = 12345
 Runs         = 4

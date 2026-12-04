@@ -27,8 +27,11 @@ VelocityRange = 6
 SlopeWindow  = 0.8           # fit a over the last 80 % of the run (ent_g default)
 PlotBlock    = 5
 
-Movie        = 100
+Movie        = 300
+
 MovieView    = 3d
-MovieRotate  = 0
+
+MovieRotate  = 360
+
 Seed         = 2026
 Runs         = 4

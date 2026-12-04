@@ -1,6 +1,6 @@
 # ent.py -- series summary: particles in a 3-D box
 # input file: ent_two_series.inp
-# written: 2026-11-21 11:53:10 EST
+# written: 2026-12-04 01:13:31 EST
 # Summary: Two series: N = 1000, 5000 (curves) x EnergyChange = -0.1, +0.1 (one chart set each), 30% reactive collisions; exercises the multi-series chart rule.
 #
 # ---- parameters ----
@@ -32,7 +32,7 @@
 #   AFitModel = both
 #   SlopeWindow = 0.5
 #   PlotBlock = 1
-#   Movie = 0
+#   Movie = 300
 #   MovieView = 3d
 #   MovieRotate = 360
 #   Seed = 2026
@@ -42,9 +42,10 @@
 #   Engine = auto
 #   NeighborCell = auto
 #   Debug = no
+#   Publish = no
 #   series: N = 1000, 5000, EnergyChange = -0.1, +0.1   (curves: N; one chart set per value of EnergyChange)
 #   engine = numba
-#   timing (version 6.5): host grok-bot-vm-447813250 (Linux x86_64, 8 logical CPUs; Python 3.13.5, numba 0.68.1, 8 threads available); engine numba (compiled), single-threaded; all cases 2026-11-21 11:52:57 EST -> 2026-11-21 11:53:07 EST, 10.3 s (column wall_s = per case; per-run details in the per-case files)
+#   timing (version 6.5): host grok-bot-vm-447813250 (Linux x86_64, 8 logical CPUs; Python 3.13.5, numba 0.68.1, 8 threads available); engine numba (compiled), single-threaded; all cases 2026-12-04 01:12:04 EST -> 2026-12-04 01:13:29 EST, 84.8 s (column wall_s = per case; per-run details in the per-case files)
 #
 # ---- per-case files (full header and time table) ----
 #   N=1000 dE=-0.1                : ent_two_series_dE-0.1_N1000.info
@@ -55,10 +56,10 @@
 # ---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----
 #   KE_end/KE0, T_end, N_end and the *_end/N0 entropies (S_mom: EntropyVariable = momentum) are ensemble means at t = TotalTime; wall_s is the wall-clock time for all runs of a case
 #         N        dE      N0  S_eq/N0 Spos_pl/N0 t_conv_pos  t_reach t_conv_tot    dSpos/dt       +/-    dStot/dt       +/- dStot/dt/N0        a_exp       +/-        a_lin       +/-  pair_coll KE_end/KE0    T_end    N_end E_int/KE0 Spos_end/N0 S_mom_end/N0 Smix_end/N0 Stot_end/N0       T0  wall_s
-       1000      -0.1    1000   6.3325     6.3343         58       58        264   -0.004676     0.003      +0.411     0.038   +0.000411  +3.9014e-05  3.61e-06  +3.9044e-05  3.63e-06       2728    0.95398   0.9618   1000.0    0.0000      6.3090       4.2167      0.0000     10.5257   1.0082     0.4
-       5000      -0.1    5000   6.8026     6.8041         68       68         92     -0.0297    0.0034      -2.422     0.063  -0.0004844  -4.4892e-05  1.19e-06  -4.4885e-05  1.19e-06      67450    0.79619   0.7977   5000.0    0.0000      6.8076       3.9426      0.0000     10.7503   1.0019     2.8
-       1000      +0.1    1000   6.3325     6.3328         60       60        272    -0.06196     0.036     +0.3805     0.018  +0.0003805  +3.5682e-05  1.64e-06  +3.5702e-05  1.65e-06       2874    1.05123   1.0599   1000.0    0.0000      6.3434       4.3511      0.0000     10.6944   1.0082     0.4
-       5000      +0.1    5000   6.8026     6.8047         62       62        282   -0.007696     0.035      +3.013     0.031  +0.0006026  +5.2830e-05  5.44e-07  +5.2827e-05  5.38e-07      74494    1.29854   1.3010   5000.0    0.0000      6.8051       4.6630      0.0000     11.4682   1.0019     3.2
+       1000      -0.1    1000   6.3325     6.3343         58       58        264   -0.004676     0.003      +0.411     0.038   +0.000411  +3.9014e-05  3.61e-06  +3.9044e-05  3.63e-06       2728    0.95398   0.9618   1000.0    0.0000      6.3090       4.2167      0.0000     10.5257   1.0082    11.5
+       5000      -0.1    5000   6.8026     6.8041         68       68         92     -0.0297    0.0034      -2.422     0.063  -0.0004844  -4.4892e-05  1.19e-06  -4.4885e-05  1.19e-06      67450    0.79619   0.7977   5000.0    0.0000      6.8076       3.9426      0.0000     10.7503   1.0019    29.1
+       1000      +0.1    1000   6.3325     6.3328         60       60        272    -0.06196     0.036     +0.3805     0.018  +0.0003805  +3.5682e-05  1.64e-06  +3.5702e-05  1.65e-06       2874    1.05123   1.0599   1000.0    0.0000      6.3434       4.3511      0.0000     10.6944   1.0082    11.8
+       5000      +0.1    5000   6.8026     6.8047         62       62        282   -0.007696     0.035      +3.013     0.031  +0.0006026  +5.2830e-05  5.44e-07  +5.2827e-05  5.38e-07      74494    1.29854   1.3010   5000.0    0.0000      6.8051       4.6630      0.0000     11.4682   1.0019    29.1
 #
 # ---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = N [dE=-0.1] ----
 #   models through the origin (version 6.3; no intercept, a ~ 0 at x = 0; AFitModel = both): (A) linear: a = c1 x; (B) quadratic: a = c1 x + c2 x^2

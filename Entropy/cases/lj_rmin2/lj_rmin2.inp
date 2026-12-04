@@ -21,5 +21,9 @@ Cells        = 3x3x3
 VelocityRange = 6
 
 AFitModel    = both
+# A full remake with movies is about 62 minutes (Rmin = 0 alone is ~32 min),
+# over the 20-minute rerun cap. A representative 300-frame rotating 3-D movie
+# of the Rmin = 1 case is published as lj_rmin2_rmin1_movie.mp4.
+# Set Movie = 300 and rerun to remake all five films.
 Seed         = 12345
 Runs         = 4

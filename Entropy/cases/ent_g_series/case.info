@@ -1,6 +1,6 @@
-# ent_g.py (version 6.7) -- series summary: self-gravitating, merging particles in a 3-D box
+# ent_g.py (version 6.8.1) -- series summary: self-gravitating, merging particles in a 3-D box
 # input file: ent_g_series.inp
-# written: 2026-11-21 12:04:57 EST
+# written: 2026-12-04 01:14:43 EST
 # Summary: Gravity series: the ent_g_small set-up (100 particles, R = 0.5, 40^3 corner of a 100^3 box, T0 ~ 1, merge on contact) for G = 0, 0.25, 0.5, 1 (initial virial ratio 2KE/|U| ~ inf, 4.8, 2.4, 1.2); G = 0 is the sticky free gas (merges by random contact only); 4 runs per G; regression of the growth rate a on G.
 #
 # ---- parameters ----
@@ -29,7 +29,7 @@
 #   AFitModel = both
 #   SlopeWindow = 0.8
 #   PlotBlock = 5
-#   Movie = 0
+#   Movie = 300
 #   MovieView = 3d
 #   MovieRotate = 360
 #   Seed = 2026
@@ -37,9 +37,10 @@
 #   EqSamples = 200
 #   Engine = auto
 #   Debug = no
+#   Publish = no
 #   series: G = 0, 0.25, 0.5, 1   (curves: G)
 #   engine = numba
-#   timing (version 6.5): host grok-bot-vm-447813250 (Linux x86_64, 8 logical CPUs; Python 3.13.5, numba 0.68.1, 8 threads available); engine numba (compiled), single-threaded; all cases 2026-11-21 12:04:26 EST -> 2026-11-21 12:04:52 EST, 25.6 s (column wall_s = per case; per-run details in the per-case files)
+#   timing (version 6.5): host grok-bot-vm-447813250 (Linux x86_64, 8 logical CPUs; Python 3.13.5, numba 0.68.1, 8 threads available); engine numba (compiled), single-threaded; all cases 2026-12-04 01:13:33 EST -> 2026-12-04 01:14:38 EST, 64.5 s (column wall_s = per case; per-run details in the per-case files)
 #
 # ---- per-case files (full header and time table) ----
 #   G=0                           : ent_g_series_G0.info
@@ -51,10 +52,10 @@
 #   KE_end/KE0, T_end, N_end and the *_end/N0 entropies (S_mom: EntropyVariable = momentum) are ensemble means at t = TotalTime; wall_s is the wall-clock time for all runs of a case
 #   merges column = 0 here (see the per-case files); per case: G=0: t_ff inf, merges/run 22.8, max|dE|/KE0 5.8e-16; G=0.25: t_ff 27.5, merges/run 27.8, max|dE|/KE0 1.1e-05; G=0.5: t_ff 19.4, merges/run 64.0, max|dE|/KE0 2.9e-05; G=1: t_ff 13.7, merges/run 93.5, max|dE|/KE0 1.8e-04
 #         G      N0  S_eq/N0 Spos_pl/N0 t_conv_pos  t_reach t_conv_tot    dSpos/dt       +/-    dStot/dt       +/- dStot/dt/N0        a_exp       +/-        a_lin       +/-    merges  KE_end/KE0    T_end    N_end E_int/KE0 Spos_end/N0 S_mom_end/N0 Smix_end/N0 Stot_end/N0       T0  wall_s
-          0     100   3.1557     2.4528         36       36        128    -0.09206     0.014   -0.008735     0.027  -8.735e-05  -1.4160e-05  4.16e-05  -1.3854e-05  4.19e-05          0    0.74055   0.9559     77.2    0.2594      2.3819       3.2674      0.5102      6.1595   0.9977     5.5
-       0.25     100   3.1557     2.2384         38       38         76    -0.09785     0.013    -0.05002     0.018  -0.0005002  -8.6361e-05  3.00e-05  -8.5040e-05  3.09e-05          0    0.56115   0.7750     72.2    0.2004      2.1811       2.8955      0.5655      5.6421   0.9977    11.9
-        0.5     100   3.1557     1.0418        n/a      n/a        n/a     -0.1897     0.033     -0.4667     0.048   -0.004667  -1.2652e-03  1.22e-04  -1.2428e-03  1.20e-04          0    0.33404   0.9296     36.0    0.2047      1.0186       1.5568      0.2952      2.8706   0.9977     6.5
-          1     100   3.1557     0.1262        n/a      n/a        n/a     -0.0629     0.013      -0.245     0.045    -0.00245  -2.9144e-03  5.37e-04  -2.7074e-03  4.97e-04          0    0.18002   3.4724      6.5   -0.5191      0.0978       0.3092      0.0368      0.4439   0.9977     1.7
+          0     100   3.1557     2.4528         36       36        128    -0.09206     0.014   -0.008735     0.027  -8.735e-05  -1.4160e-05  4.16e-05  -1.3854e-05  4.19e-05          0    0.74055   0.9559     77.2    0.2594      2.3819       3.2674      0.5102      6.1595   0.9977    14.2
+       0.25     100   3.1557     2.2384         38       38         76    -0.09785     0.013    -0.05002     0.018  -0.0005002  -8.6361e-05  3.00e-05  -8.5040e-05  3.09e-05          0    0.56115   0.7750     72.2    0.2004      2.1811       2.8955      0.5655      5.6421   0.9977    20.4
+        0.5     100   3.1557     1.0418        n/a      n/a        n/a     -0.1897     0.033     -0.4667     0.048   -0.004667  -1.2652e-03  1.22e-04  -1.2428e-03  1.20e-04          0    0.33404   0.9296     36.0    0.2047      1.0186       1.5568      0.2952      2.8706   0.9977    17.3
+          1     100   3.1557     0.1262        n/a      n/a        n/a     -0.0629     0.013      -0.245     0.045    -0.00245  -2.9144e-03  5.37e-04  -2.7074e-03  4.97e-04          0    0.18002   3.4724      6.5   -0.5191      0.0978       0.3092      0.0368      0.4439   0.9977    12.6
 #
 # ---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = G ----
 #   models through the origin (version 6.3; no intercept, a ~ 0 at x = 0; AFitModel = both): (A) linear: a = c1 x; (B) quadratic: a = c1 x + c2 x^2

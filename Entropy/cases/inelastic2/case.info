@@ -1,6 +1,6 @@
 # ent.py -- series summary: particles in a 3-D box
 # input file: inelastic2.inp
-# written: 2026-11-20 23:47:30 EST
+# written: 2026-12-04 01:37:06 EST
 # Summary: EnergyChange series +0.2 to -0.4 at N = 5000 with 30% reactive collisions: heating vs cooling, and how the convergence time and the long-term entropy slope depend on the sign and size of the energy change.
 #
 # ---- parameters ----
@@ -31,6 +31,10 @@
 #   ConvergenceSmoothing = 5
 #   AFitModel = both
 #   SlopeWindow = 0.5
+#   PlotBlock = 1
+#   Movie = 300
+#   MovieView = 3d
+#   MovieRotate = 360
 #   Seed = 2026
 #   Runs = 2
 #   EqSamples = 200
@@ -38,8 +42,10 @@
 #   Engine = auto
 #   NeighborCell = auto
 #   Debug = no
+#   Publish = no
 #   series: EnergyChange = +0.2, +0.1, 0, -0.1, -0.2, -0.3, -0.4   (curves: EnergyChange)
 #   engine = numba
+#   timing (version 6.5): host grok-bot-vm-447813250 (Linux x86_64, 8 logical CPUs; Python 3.13.5, numba 0.68.1, 8 threads available); engine numba (compiled), single-threaded; all cases 2026-12-04 01:28:25 EST -> 2026-12-04 01:37:03 EST, 517.4 s (column wall_s = per case; per-run details in the per-case files)
 #
 # ---- per-case files (full header and time table) ----
 #   dE=+0.2                       : inelastic2_dE+0.2.info
@@ -53,13 +59,13 @@
 # ---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----
 #   KE_end/KE0, T_end, N_end and the *_end/N0 entropies (S_mom: EntropyVariable = momentum) are ensemble means at t = TotalTime; wall_s is the wall-clock time for all runs of a case
 #        dE      N0  S_eq/N0 Spos_pl/N0 t_conv_pos  t_reach t_conv_tot    dSpos/dt       +/-    dStot/dt       +/- dStot/dt/N0        a_exp       +/-        a_lin       +/-  pair_coll KE_end/KE0    T_end    N_end E_int/KE0 Spos_end/N0 S_mom_end/N0 Smix_end/N0 Stot_end/N0       T0  wall_s
-       +0.2   10000   6.8561     6.8584         78       54        354   +0.006179     0.011      +63.69      0.35   +0.006369  +4.7224e-04  1.62e-06  +4.7180e-04  1.65e-06     419652    7.83092   7.8484  10000.0    0.0000      6.8586       7.3076      0.0000     14.1662   1.0022    12.0
-       +0.1   10000   6.8561     6.8586         58       58        340    +0.04354    0.0061      +19.94      0.15   +0.001994  +1.6514e-04  1.15e-06  +1.6511e-04  1.15e-06     326570    2.15998   2.1648  10000.0    0.0000      6.8593       5.4225      0.0000     12.2818   1.0022     9.6
-          0   10000   6.8561     6.8584         66       64        112    +0.07763      0.06     +0.1177     0.059  +1.177e-05  +1.0568e-06  5.32e-07  +1.0568e-06  5.32e-07     279010    1.00000   1.0022  10000.0    0.0000      6.8604       4.2782      0.0000     11.1386   1.0022     8.8
-       -0.1   10000   6.8561     6.8581         76       76         74    +0.07029     0.096      -11.29     0.032   -0.001129  -1.0815e-04  2.80e-07  -1.0813e-04  2.84e-07     248899    0.57997   0.5813  10000.0    0.0000      6.8578       3.4764      0.0000     10.3342   1.0022     8.8
-       -0.2   10000   6.8561     6.8580         92       92         72     +0.1464     0.076      -18.44      0.11   -0.001844  -1.8604e-04  1.04e-06  -1.8603e-04  1.05e-06     227824    0.38289   0.3837  10000.0    0.0000      6.8577       2.8700      0.0000      9.7277   1.0022     8.1
-       -0.3   10000   6.8561     6.8575        110      108         74     +0.2953     0.017      -23.67      0.15   -0.002367  -2.5001e-04  1.52e-06  -2.4997e-04  1.56e-06     212306    0.27226   0.2729  10000.0    0.0000      6.8566       2.3794      0.0000      9.2360   1.0022     7.6
-       -0.4   10000   6.8561     6.8564        138      136         78     +0.5364     0.082      -26.68     0.045   -0.002668  -2.9336e-04  5.90e-07  -2.9337e-04  5.79e-07     200022    0.20462   0.2051  10000.0    0.0000      6.8569       1.9749      0.0000      8.8318   1.0022     7.1
+       +0.2   10000   6.8561     6.8584         78       54        354   +0.006179     0.011      +63.69      0.35   +0.006369  +4.7224e-04  1.62e-06  +4.7180e-04  1.65e-06     419652    7.83092   7.8484  10000.0    0.0000      6.8586       7.3076      0.0000     14.1662   1.0022    58.0
+       +0.1   10000   6.8561     6.8586         58       58        340    +0.04354    0.0061      +19.94      0.15   +0.001994  +1.6514e-04  1.15e-06  +1.6511e-04  1.15e-06     326570    2.15998   2.1648  10000.0    0.0000      6.8593       5.4225      0.0000     12.2818   1.0022    55.0
+          0   10000   6.8561     6.8584         66       64        112    +0.07763      0.06     +0.1177     0.059  +1.177e-05  +1.0568e-06  5.32e-07  +1.0568e-06  5.32e-07     279010    1.00000   1.0022  10000.0    0.0000      6.8604       4.2782      0.0000     11.1386   1.0022    51.0
+       -0.1   10000   6.8561     6.8581         76       76         74    +0.07029     0.096      -11.29     0.032   -0.001129  -1.0815e-04  2.80e-07  -1.0813e-04  2.84e-07     248899    0.57997   0.5813  10000.0    0.0000      6.8578       3.4764      0.0000     10.3342   1.0022    50.3
+       -0.2   10000   6.8561     6.8580         92       92         72     +0.1464     0.076      -18.44      0.11   -0.001844  -1.8604e-04  1.04e-06  -1.8603e-04  1.05e-06     227824    0.38289   0.3837  10000.0    0.0000      6.8577       2.8700      0.0000      9.7277   1.0022    49.8
+       -0.3   10000   6.8561     6.8575        110      108         74     +0.2953     0.017      -23.67      0.15   -0.002367  -2.5001e-04  1.52e-06  -2.4997e-04  1.56e-06     212306    0.27226   0.2729  10000.0    0.0000      6.8566       2.3794      0.0000      9.2360   1.0022    49.4
+       -0.4   10000   6.8561     6.8564        138      136         78     +0.5364     0.082      -26.68     0.045   -0.002668  -2.9336e-04  5.90e-07  -2.9337e-04  5.79e-07     200022    0.20462   0.2051  10000.0    0.0000      6.8569       1.9749      0.0000      8.8318   1.0022   203.1
 #
 # ---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = dE ----
 #   models through the origin (version 6.3; no intercept, a ~ 0 at x = 0; AFitModel = both): (A) linear: a = c1 x; (B) quadratic: a = c1 x + c2 x^2

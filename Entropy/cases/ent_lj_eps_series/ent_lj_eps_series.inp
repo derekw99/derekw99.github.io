@@ -20,5 +20,8 @@ Cells        = 3x3x3
 VelocityRange = 6
 
 AFitModel    = both
+Movie        = 300           # 3-D rotating movie of run 1 (300 frames)
+MovieView    = 3d
+MovieRotate  = 360
 Seed         = 12345
 Runs         = 4

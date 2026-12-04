@@ -1,6 +1,6 @@
 {
   "version": "6.8",
-  "generated": "2026-12-04 00:49 EST",
+  "generated": "2026-12-04 02:11 EST",
   "systems": [
     {
       "id": "elastic",
@@ -116,6 +116,10 @@
           "5x5x5"
         ],
         [
+          "Movie",
+          "300"
+        ],
+        [
           "Seed",
           "12345"
         ],
@@ -125,13 +129,19 @@
         ]
       ],
       "entropy_chart": "entropy.jpg",
-      "movie": null,
-      "movies": [],
+      "movie": "movie.mp4",
+      "movies": [
+        {
+          "file": "movie.mp4",
+          "label": "Movie",
+          "source": "ent_movie.mp4"
+        }
+      ],
       "charts": [],
       "results": "Summary: Original Project-2 baseline: dilute gas of 100 equal-mass particles, elastic collisions; the total entropy rises from a corner start to its finite-N plateau (10-run ensemble).\n---- physics (N0 = 100) ----\nS_total: 392.32 -> 806.89  (3.9232 -> 8.0689; change +4.1457)\nT      : 0.99576 -> 0.99576;  s_mom per particle 3.9232 -> 3.9141 (change -0.0091); Maxwell-Boltzmann s_eq 4.2501 -> 4.2501 (change +0.0000; 3/2 ln(T_end/T0) = +0.0000)\nS_total: S(0) = 392.32, plateau = 807.979 +/- 2.26 (per initial particle 3.92320 -> 8.07979), first reach = 655, convergence time = 655  [noise-limited: stays-test used plateau - 4 sigma]\n(absolute criterion S >= 0.99 x plateau: S_pos 110, S_total 615)\ndS_total/dt = +0.036914 +/- 0.0036 k_B per time unit  (per initial particle +0.0003691; fit t = 500 .. 1000, 101 samples; error: run-to-run (10 runs)); relative rate (dS/dt)/S = +4.592e-05 per time unit\n---- long-term exponential growth rate of the total entropy (version 6.2) ----\nmodel S_total = S0 exp(a t), fitted as ln S vs t (weights S^2) over t = 500 .. 1000 (101 samples, same window as the slope above)\na     = +4.56042e-05 +/- 4.41e-06 per time unit  (error: run-to-run (10 runs)); S0 = 776.937; R^2(ln S) = 0.5310\n---- definitions (units of k_B; N0 = initial number of particles, N = N(t) = current number) ----\nS_mom  = N(t) s_mom;  S_total = S_pos + S_mom + S_mix  (totals; the columns S/N0 divide by the constant N0)",
       "explanation": "Original Project-2 baseline: dilute gas of 100 equal-mass particles, elastic collisions; the total entropy rises from a corner start to its finite-N plateau (10-run ensemble).",
       "system_text": "This is an elastic hard-sphere gas: collisions conserve energy and momentum. The particles start packed in a corner and spread through the box, so the position entropy rises toward a finite-N plateau while the momentum entropy stays close to the Maxwell\u2013Boltzmann value once the directions have mixed.",
-      "updated": "2026-12-04 00:47 EST"
+      "updated": "2026-12-04 02:11 EST"
     },
     "ent_bench": {
       "key": "ent_bench",
@@ -188,6 +198,10 @@
           "10x10x10"
         ],
         [
+          "Movie",
+          "300"
+        ],
+        [
           "Seed",
           "2026"
         ],
@@ -198,7 +212,28 @@
       ],
       "entropy_chart": "entropy.jpg",
       "movie": null,
-      "movies": [],
+      "movies": [
+        {
+          "file": "N10000_movie.mp4",
+          "label": "N = 10000",
+          "source": "ent_bench_N10000_movie.mp4"
+        },
+        {
+          "file": "N1000_movie.mp4",
+          "label": "N = 1000",
+          "source": "ent_bench_N1000_movie.mp4"
+        },
+        {
+          "file": "N20000_movie.mp4",
+          "label": "N = 20000",
+          "source": "ent_bench_N20000_movie.mp4"
+        },
+        {
+          "file": "N5000_movie.mp4",
+          "label": "N = 5000",
+          "source": "ent_bench_N5000_movie.mp4"
+        }
+      ],
       "charts": [
         {
           "file": "overview.jpg",
@@ -258,7 +293,7 @@
       "results": "ent.py -- series summary: particles in a 3-D box\nSummary: Timing benchmark: elastic, equal masses, initial KE uniform in [1, 2], N = 1000 ... 20000, one run each.\n---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----\n---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = N ----",
       "explanation": "Timing benchmark: elastic, equal masses, initial KE uniform in [1, 2], N = 1000 ... 20000, one run each.",
       "system_text": "This is an elastic hard-sphere gas: collisions conserve energy and momentum. The particles start packed in a corner and spread through the box, so the position entropy rises toward a finite-N plateau while the momentum entropy stays close to the Maxwell\u2013Boltzmann value once the directions have mixed.",
-      "updated": "2026-12-04 00:47 EST"
+      "updated": "2026-12-04 02:11 EST"
     },
     "ent_dense": {
       "key": "ent_dense",
@@ -315,6 +350,10 @@
           "10x10x10"
         ],
         [
+          "Movie",
+          "300"
+        ],
+        [
           "Seed",
           "2026"
         ],
@@ -324,13 +363,19 @@
         ]
       ],
       "entropy_chart": "entropy.jpg",
-      "movie": null,
-      "movies": [],
+      "movie": "movie.mp4",
+      "movies": [
+        {
+          "file": "movie.mp4",
+          "label": "Movie",
+          "source": "ent_dense_movie.mp4"
+        }
+      ],
       "charts": [],
       "results": "Summary: Dense gas (N = 1000, R = 1.5, mean free path ~25) where particle-particle collisions matter; all particles start with the same speed, so collisions must build the Maxwellian.\n---- physics (N0 = 1000) ----\nS_total: 7652.58 -> 10614.2  (7.6526 -> 10.6142; change +2.9616)\nT      : 0.99935 -> 0.99935;  s_mom per particle 3.7817 -> 4.2458 (change +0.4641); Maxwell-Boltzmann s_eq 4.2558 -> 4.2558 (change +0.0000; 3/2 ln(T_end/T0) = +0.0000)\nS_total: S(0) = 7652.58, plateau = 10615.8 +/- 19 (per initial particle 7.65258 -> 10.61585), first reach = 95, convergence time = 95  [noise-limited: stays-test used plateau - 4 sigma]\n(absolute criterion S >= 0.99 x plateau: S_pos 50, S_total 80)\ndS_total/dt = +0.039232 +/- 0.039 k_B per time unit  (per initial particle +3.923e-05; fit t = 740 .. 1000, 53 samples; error: least-squares s.e.); relative rate (dS/dt)/S = +3.697e-06 per time unit\n---- long-term exponential growth rate of the total entropy (version 6.2) ----\nmodel S_total = S0 exp(a t), fitted as ln S vs t (weights S^2) over t = 740 .. 1000 (53 samples, same window as the slope above)\na     = +3.67289e-06 +/- 3.64e-06 per time unit  (error: least-squares s.e.); S0 = 10579.3; R^2(ln S) = 0.0195\n---- definitions (units of k_B; N0 = initial number of particles, N = N(t) = current number) ----\nS_mom  = N(t) s_mom;  S_total = S_pos + S_mom + S_mix  (totals; the columns S/N0 divide by the constant N0)",
       "explanation": "Dense gas (N = 1000, R = 1.5, mean free path ~25) where particle-particle collisions matter; all particles start with the same speed, so collisions must build the Maxwellian.",
       "system_text": "This is an elastic hard-sphere gas: collisions conserve energy and momentum. The particles start packed in a corner and spread through the box, so the position entropy rises toward a finite-N plateau while the momentum entropy stays close to the Maxwell\u2013Boltzmann value once the directions have mixed.",
-      "updated": "2026-12-04 00:47 EST"
+      "updated": "2026-12-04 02:11 EST"
     },
     "ent_energy_series": {
       "key": "ent_energy_series",
@@ -395,6 +440,10 @@
           "10x10x10"
         ],
         [
+          "Movie",
+          "300"
+        ],
+        [
           "Seed",
           "2026"
         ],
@@ -405,7 +454,33 @@
       ],
       "entropy_chart": "entropy.jpg",
       "movie": null,
-      "movies": [],
+      "movies": [
+        {
+          "file": "dE+0.1_movie.mp4",
+          "label": "EnergyChange = +0.1",
+          "source": "ent_energy_series_dE+0.1_movie.mp4"
+        },
+        {
+          "file": "dE+0.2_movie.mp4",
+          "label": "EnergyChange = +0.2",
+          "source": "ent_energy_series_dE+0.2_movie.mp4"
+        },
+        {
+          "file": "dE-0.1_movie.mp4",
+          "label": "EnergyChange = -0.1",
+          "source": "ent_energy_series_dE-0.1_movie.mp4"
+        },
+        {
+          "file": "dE-0.2_movie.mp4",
+          "label": "EnergyChange = -0.2",
+          "source": "ent_energy_series_dE-0.2_movie.mp4"
+        },
+        {
+          "file": "dE0_movie.mp4",
+          "label": "EnergyChange = 0",
+          "source": "ent_energy_series_dE0_movie.mp4"
+        }
+      ],
       "charts": [
         {
           "file": "overview.jpg",
@@ -465,7 +540,7 @@
       "results": "ent.py -- series summary: particles in a 3-D box\nSummary: EnergyChange series +0.2, +0.1, 0, -0.1, -0.2 at N = 5000 with 30% reactive collisions: heating vs cooling, and how the convergence time and the long-term entropy growth rate a (S_total = S0 exp(a t)) depend on the sign and size of the energy change; a is regressed on EnergyChange.\n---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----\n---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = dE ----",
       "explanation": "EnergyChange series +0.2, +0.1, 0, -0.1, -0.2 at N = 5000 with 30% reactive collisions: heating vs cooling, and how the convergence time and the long-term entropy growth rate a (S_total = S0 exp(a t)) depend on the sign and size of the energy change; a is regressed on EnergyChange.",
       "system_text": "This is a hard-sphere run with an inelastic, exothermic, merging or type-changing process. Kinetic energy can be removed or released in a collision; two particles may merge into one, and an A+A collision may turn both into B. The total entropy can fall, because S_pos and S_mom are totals proportional to N(t), and because a cooler momentum distribution has a smaller S_mom.",
-      "updated": "2026-12-04 00:47 EST"
+      "updated": "2026-12-04 02:11 EST"
     },
     "ent_exothermic": {
       "key": "ent_exothermic",
@@ -530,6 +605,10 @@
           "10x10x10"
         ],
         [
+          "Movie",
+          "300"
+        ],
+        [
           "Seed",
           "2026"
         ],
@@ -540,7 +619,23 @@
       ],
       "entropy_chart": "entropy.jpg",
       "movie": null,
-      "movies": [],
+      "movies": [
+        {
+          "file": "N10000_movie.mp4",
+          "label": "N = 10000",
+          "source": "ent_exothermic_N10000_movie.mp4"
+        },
+        {
+          "file": "N1000_movie.mp4",
+          "label": "N = 1000",
+          "source": "ent_exothermic_N1000_movie.mp4"
+        },
+        {
+          "file": "N5000_movie.mp4",
+          "label": "N = 5000",
+          "source": "ent_exothermic_N5000_movie.mp4"
+        }
+      ],
       "charts": [
         {
           "file": "overview.jpg",
@@ -600,7 +695,7 @@
       "results": "ent.py -- series summary: particles in a 3-D box\nSummary: Series in N; 20% of the collisions are exothermic and each releases exactly 12.5% extra impact energy (EnergyChange = +0.125): the gas heats up and S_total keeps rising.\n---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----\n---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = N ----",
       "explanation": "Series in N; 20% of the collisions are exothermic and each releases exactly 12.5% extra impact energy (EnergyChange = +0.125): the gas heats up and S_total keeps rising.",
       "system_text": "This is a hard-sphere run with an inelastic, exothermic, merging or type-changing process. Kinetic energy can be removed or released in a collision; two particles may merge into one, and an A+A collision may turn both into B. The total entropy can fall, because S_pos and S_mom are totals proportional to N(t), and because a cooler momentum distribution has a smaller S_mom.",
-      "updated": "2026-12-04 00:47 EST"
+      "updated": "2026-12-04 02:11 EST"
     },
     "ent_g_series": {
       "key": "ent_g_series",
@@ -670,7 +765,7 @@
         ],
         [
           "Movie",
-          "0"
+          "300"
         ],
         [
           "Seed",
@@ -683,7 +778,28 @@
       ],
       "entropy_chart": "entropy.jpg",
       "movie": null,
-      "movies": [],
+      "movies": [
+        {
+          "file": "G0.25_movie.mp4",
+          "label": "G = 0.25",
+          "source": "ent_g_series_G0.25_movie.mp4"
+        },
+        {
+          "file": "G0.5_movie.mp4",
+          "label": "G = 0.5",
+          "source": "ent_g_series_G0.5_movie.mp4"
+        },
+        {
+          "file": "G0_movie.mp4",
+          "label": "G = 0",
+          "source": "ent_g_series_G0_movie.mp4"
+        },
+        {
+          "file": "G1_movie.mp4",
+          "label": "G = 1",
+          "source": "ent_g_series_G1_movie.mp4"
+        }
+      ],
       "charts": [
         {
           "file": "overview.jpg",
@@ -770,10 +886,10 @@
           "title": "Final values"
         }
       ],
-      "results": "ent_g.py (version 6.7) -- series summary: self-gravitating, merging particles in a 3-D box\nSummary: Gravity series: the ent_g_small set-up (100 particles, R = 0.5, 40^3 corner of a 100^3 box, T0 ~ 1, merge on contact) for G = 0, 0.25, 0.5, 1 (initial virial ratio 2KE/|U| ~ inf, 4.8, 2.4, 1.2); G = 0 is the sticky free gas (merges by random contact only); 4 runs per G; regression of the growth rate a on G.\n---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----\nmerges column = 0 here (see the per-case files); per case: G=0: t_ff inf, merges/run 22.8, max|dE|/KE0 5.8e-16; G=0.25: t_ff 27.5, merges/run 27.8, max|dE|/KE0 1.1e-05; G=0.5: t_ff 19.4, merges/run 64.0, max|dE|/KE0 2.9e-05; G=1: t_ff 13.7, merges/run 93.5, max|dE|/KE0 1.8e-04\nG      N0  S_eq/N0 Spos_pl/N0 t_conv_pos  t_reach t_conv_tot    dSpos/dt       +/-    dStot/dt       +/- dStot/dt/N0        a_exp       +/-        a_lin       +/-    merges  KE_end/KE0    T_end    N_end E_int/KE0 Spos_end/N0 S_mom_end/N0 Smix_end/N0 Stot_end/N0       T0  wall_s\n---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = G ----",
+      "results": "ent_g.py (version 6.8.1) -- series summary: self-gravitating, merging particles in a 3-D box\nSummary: Gravity series: the ent_g_small set-up (100 particles, R = 0.5, 40^3 corner of a 100^3 box, T0 ~ 1, merge on contact) for G = 0, 0.25, 0.5, 1 (initial virial ratio 2KE/|U| ~ inf, 4.8, 2.4, 1.2); G = 0 is the sticky free gas (merges by random contact only); 4 runs per G; regression of the growth rate a on G.\n---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----\nmerges column = 0 here (see the per-case files); per case: G=0: t_ff inf, merges/run 22.8, max|dE|/KE0 5.8e-16; G=0.25: t_ff 27.5, merges/run 27.8, max|dE|/KE0 1.1e-05; G=0.5: t_ff 19.4, merges/run 64.0, max|dE|/KE0 2.9e-05; G=1: t_ff 13.7, merges/run 93.5, max|dE|/KE0 1.8e-04\nG      N0  S_eq/N0 Spos_pl/N0 t_conv_pos  t_reach t_conv_tot    dSpos/dt       +/-    dStot/dt       +/- dStot/dt/N0        a_exp       +/-        a_lin       +/-    merges  KE_end/KE0    T_end    N_end E_int/KE0 Spos_end/N0 S_mom_end/N0 Smix_end/N0 Stot_end/N0       T0  wall_s\n---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = G ----",
       "explanation": "Gravity series: the ent_g_small set-up (100 particles, R = 0.5, 40^3 corner of a 100^3 box, T0 ~ 1, merge on contact) for G = 0, 0.25, 0.5, 1 (initial virial ratio 2KE/|U| ~ inf, 4.8, 2.4, 1.2); G = 0 is the sticky free gas (merges by random contact only); 4 runs per G; regression of the growth rate a on G.",
       "system_text": "The particles attract with Newtonian gravity (a direct sum over all pairs, no cutoff) and merge completely inelastically when they touch. G is a free parameter in the units of the input. A bound cloud can collapse, heat up (negative heat capacity) and leave one heavy body plus a few survivors. The totals fall with N; the internal energy of merged bodies is booked but is not counted as entropy.",
-      "updated": "2026-12-04 00:47 EST"
+      "updated": "2026-12-04 02:11 EST"
     },
     "ent_g_small": {
       "key": "ent_g_small",
@@ -892,7 +1008,7 @@
       "results": "Summary: Gravity, small N: 100 equal particles (m = 1, R = 0.5) start at rest-frame T0 ~ 1 in a 40^3 corner of a 100^3 box; G = 0.5 gives an initial virial ratio 2KE/|U| ~ 2.4 and a free-fall time t_ff ~ 19; particles closer than r_i + r_j merge (mass and momentum conserved, constant density); velocity Verlet dt = 0.005; 5 runs, 300-frame 3-D movie of run 1.\n---- gravity physics (N0 = 100; ent_g.py version 6.7) ----\nfree-fall time t_ff               = sqrt(3 pi/(32 G rho0)) = 19.42  (crossing time of the initial region 25.07, of the box 62.67; OutputInterval 2, TotalTime 600 = 30.9 t_ff)\nvirial ratio 2 KE/|U| at t = 0    = 2.405, 2.598, 2.567, 2.38, 2.353  (per run; < 1: bound, collapses; > 1: expands)\nmerges 67 (at most 1 in one step), N 100 -> 33; KE dissipated by merges 326.664, U change by merges +294.177 (E_int = dissipated - U change); mass spectrum at the end: M50 x1, M8 x1, M6 x1, M2 x6, A x24\nmax |E + E_int - E(0)|/KE0 = 2.03e-05 (merge losses excluded; at the samples), linear drift -6.06e-09 KE0 per time unit;  T 0.98633 -> 0.8146;  |P_end - P0| = 2.7e+01;  |L_end - L0| = 1.41e+03 (walls exchange angular momentum);  mass error 0.0e+00;  wall reflections 402;  min r/(r_i+r_j) 0.9905;  inside box True;  14.13 us per step (1.8 s)\nmerges 59 (at most 1 in one step), N 100 -> 41; KE dissipated by merges 292.184, U change by merges +251.478 (E_int = dissipated - U change); mass spectrum at the end: M45 x1, M4 x1, M3 x4, M2 x4, A x31\nmax |E + E_int - E(0)|/KE0 = 2.94e-05 (merge losses excluded; at the samples), linear drift +2.96e-08 KE0 per time unit;  T 1.0096 -> 0.80924;  |P_end - P0| = 2.4e+01;  |L_end - L0| = 468 (walls exchange angular momentum);  mass error 0.0e+00;  wall reflections 418;  min r/(r_i+r_j) 0.9856;  inside box True;  14.55 us per step (1.8 s)\nmerges 63 (at most 1 in one step), N 100 -> 37; KE dissipated by merges 282.302, U change by merges +252.484 (E_int = dissipated - U change); mass spectrum at the end: M44 x1, M8 x2, M3 x1, M2 x4, A x29\nmax |E + E_int - E(0)|/KE0 = 2.39e-05 (merge losses excluded; at the samples), linear drift -2.87e-09 KE0 per time unit;  T 0.9995 -> 1.0297;  |P_end - P0| = 1.1e+01;  |L_end - L0| = 1.11e+03 (walls exchange angular momentum);  mass error 0.0e+00;  wall reflections 472;  min r/(r_i+r_j) 0.9892;  inside box True;  12.11 us per step (1.5 s)\nmerges 67 (at most 1 in one step), N 100 -> 33; KE dissipated by merges 396.4, U change by merges +376.887 (E_int = dissipated - U change); mass spectrum at the end: M58 x1, M4 x1, M3 x2, M2 x3, A x26\nmax |E + E_int - E(0)|/KE0 = 1.21e-05 (merge losses excluded; at the samples), linear drift +3.95e-09 KE0 per time unit;  T 0.99522 -> 1.0648;  |P_end - P0| = 9.8e+00;  |L_end - L0| = 848 (walls exchange angular momentum);  mass error 0.0e+00;  wall reflections 390;  min r/(r_i+r_j) 0.9907;  inside box True;  10.81 us per step (1.4 s)\nmerges 69 (at most 1 in one step), N 100 -> 31; KE dissipated by merges 371.606, U change by merges +349.428 (E_int = dissipated - U change); mass spectrum at the end: M56 x1, M4 x1, M3 x3, M2 x5, A x21\nmax |E + E_int - E(0)|/KE0 = 1.51e-05 (merge losses excluded; at the samples), linear drift -2.22e-08 KE0 per time unit;  T 0.99595 -> 0.97796;  |P_end - P0| = 2.1e+01;  |L_end - L0| = 379 (walls exchange angular momentum);  mass error 0.0e+00;  wall reflections 381;  min r/(r_i+r_j) 0.984;  inside box True;  13.18 us per step (1.6 s)\nS_total: 513.128 -> 279.981  (5.1313 -> 2.7998; change -2.3315)\nT      : 0.99731 -> 0.93928;  s_mom per particle 3.9413 -> 4.3577 (change +0.4164); Maxwell-Boltzmann s_eq 4.2527 -> 4.6538 (change +0.4010; 3/2 ln(T_end/T0) = -0.0899)\nspecies at end (mean counts)      = A 26.2, M2 4.4, M3 2, M4 0.6, M6 0.2, M8 0.6, M44 0.2, M45 0.2, M50 0.2, M56 0.2, M58 0.2\nS_total: S(0) = 513.128, plateau = 295.072 +/- 7.79 (per initial particle 5.13128 -> 2.95072), first reach = n/a, convergence time = n/a  [no clear rise]\n(absolute criterion S >= 0.99 x plateau: S_pos n/a, S_total n/a)\nnote: KE is not conserved here, so S_mom and S_total keep drifting; their 'plateau' is only nominal\ndS_total/dt = -0.48774 +/- 0.042 k_B per time unit  (per initial particle -0.004877; fit t = 120 .. 600, 241 samples; error: run-to-run (5 runs)); relative rate (dS/dt)/S = -1.295e-03 per time unit\n---- long-term exponential growth rate of the total entropy (version 6.2) ----\nmodel S_total = S0 exp(a t), fitted as ln S vs t (weights S^2) over t = 120 .. 600 (241 samples, same window as the slope above)\na     = -1.31201e-03 +/- 1.05e-04 per time unit  (error: run-to-run (5 runs)); S0 = 594.158; R^2(ln S) = 0.9913",
       "explanation": "Gravity, small N: 100 equal particles (m = 1, R = 0.5) start at rest-frame T0 ~ 1 in a 40^3 corner of a 100^3 box; G = 0.5 gives an initial virial ratio 2KE/|U| ~ 2.4 and a free-fall time t_ff ~ 19; particles closer than r_i + r_j merge (mass and momentum conserved, constant density); velocity Verlet dt = 0.005; 5 runs, 300-frame 3-D movie of run 1.",
       "system_text": "The particles attract with Newtonian gravity (a direct sum over all pairs, no cutoff) and merge completely inelastically when they touch. G is a free parameter in the units of the input. A bound cloud can collapse, heat up (negative heat capacity) and leave one heavy body plus a few survivors. The totals fall with N; the internal energy of merged bodies is booked but is not counted as entropy.",
-      "updated": "2026-12-04 00:47 EST"
+      "updated": "2026-12-04 02:11 EST"
     },
     "ent_inelastic": {
       "key": "ent_inelastic",
@@ -957,6 +1073,10 @@
           "10x10x10"
         ],
         [
+          "Movie",
+          "300"
+        ],
+        [
           "Seed",
           "2026"
         ],
@@ -967,7 +1087,23 @@
       ],
       "entropy_chart": "entropy.jpg",
       "movie": null,
-      "movies": [],
+      "movies": [
+        {
+          "file": "N10000_movie.mp4",
+          "label": "N = 10000",
+          "source": "ent_inelastic_N10000_movie.mp4"
+        },
+        {
+          "file": "N1000_movie.mp4",
+          "label": "N = 1000",
+          "source": "ent_inelastic_N1000_movie.mp4"
+        },
+        {
+          "file": "N5000_movie.mp4",
+          "label": "N = 5000",
+          "source": "ent_inelastic_N5000_movie.mp4"
+        }
+      ],
       "charts": [
         {
           "file": "overview.jpg",
@@ -1027,7 +1163,7 @@
       "results": "ent.py -- series summary: particles in a 3-D box\nSummary: Series in N; half of the collisions are inelastic and each removes exactly 7.5% of the impact energy (EnergyChange = -0.075): the gas cools and S_total falls at late times.\n---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----\n---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = N ----",
       "explanation": "Series in N; half of the collisions are inelastic and each removes exactly 7.5% of the impact energy (EnergyChange = -0.075): the gas cools and S_total falls at late times.",
       "system_text": "This is a hard-sphere run with an inelastic, exothermic, merging or type-changing process. Kinetic energy can be removed or released in a collision; two particles may merge into one, and an A+A collision may turn both into B. The total entropy can fall, because S_pos and S_mom are totals proportional to N(t), and because a cooler momentum distribution has a smaller S_mom.",
-      "updated": "2026-12-04 00:47 EST"
+      "updated": "2026-12-04 02:11 EST"
     },
     "ent_lj_cold": {
       "key": "ent_lj_cold",
@@ -1132,7 +1268,7 @@
       "results": "Summary: Lennard-Jones condensation, small N: 150 particles start in a 6.5^3 corner (rho* = 0.55, liquid-like density) at T0 ~ 0.07, far below the triple point (T* ~ 0.69); they stay a droplet that heats up as potential energy is released, with a few evaporating; compare with ent_lj_small (hot dilute gas). 3 runs, 300-frame movie.\nmax |E(t) - E(0)|/KE0 = 1.60e-02 (= 6.59e-04 of |E(0)|; at the samples), linear drift -3.11e-06 KE0 per time unit;  T 0.066296 -> 0.55663;  wall reflections 1887;  pairs within r_c at the end 2056;  min pair distance 0.928 (= 0.8268 Rmin);  inside box True;  52.78 us per step (26.6 s)\nmax |E(t) - E(0)|/KE0 = 5.70e-03 (= 2.48e-04 of |E(0)|; at the samples), linear drift -2.45e-07 KE0 per time unit;  T 0.066983 -> 0.53412;  wall reflections 2096;  pairs within r_c at the end 1973;  min pair distance 0.9283 (= 0.827 Rmin);  inside box True;  49.62 us per step (25.0 s)\nmax |E(t) - E(0)|/KE0 = 2.10e-02 (= 8.48e-04 of |E(0)|; at the samples), linear drift +7.87e-06 KE0 per time unit;  T 0.062958 -> 0.5486;  wall reflections 2337;  pairs within r_c at the end 1998;  min pair distance 0.9295 (= 0.8281 Rmin);  inside box True;  50.74 us per step (25.5 s)\nS_total: -0.337946 -> 723.237  (-0.0023 -> 4.8216; change +4.8238)\nT      : 0.065412 -> 0.54645;  s_mom per particle -0.0023 -> 3.2196 (change +3.2219); Maxwell-Boltzmann s_eq 0.1657 -> 3.3501 (change +3.1844; 3/2 ln(T_end/T0) = +3.1841)\nS_total: S(0) = -0.337946, plateau = 724.868 +/- 28.3 (per initial particle -0.00225 -> 4.83245), first reach = 8, convergence time = 8  [noise-limited: stays-test used plateau - 4 sigma]\n(absolute criterion S >= 0.99 x plateau: S_pos n/a, S_total 996)\ndS_total/dt = +0.0041835 +/- 0.01 k_B per time unit  (per initial particle +2.789e-05; fit t = 200 .. 1000, 401 samples; error: run-to-run (3 runs)); relative rate (dS/dt)/S = +5.756e-06 per time unit\n---- long-term exponential growth rate of the total entropy (version 6.2) ----\nmodel S_total = S0 exp(a t), fitted as ln S vs t (weights S^2) over t = 200 .. 1000 (401 samples, same window as the slope above)\na     = +7.44684e-06 +/- 1.33e-05 per time unit  (error: run-to-run (3 runs)); S0 = 724.702; R^2(ln S) = 0.0029\n---- definitions (units of k_B; N0 = initial number of particles, N = N(t) = current number) ----\nS_mom  = N(t) s_mom;  S_total = S_pos + S_mom + S_mix  (totals; the columns S/N0 divide by the constant N0)",
       "explanation": "Lennard-Jones condensation, small N: 150 particles start in a 6.5^3 corner (rho* = 0.55, liquid-like density) at T0 ~ 0.07, far below the triple point (T* ~ 0.69); they stay a droplet that heats up as potential energy is released, with a few evaporating; compare with ent_lj_small (hot dilute gas). 3 runs, 300-frame movie.",
       "system_text": "The particles interact through a truncated-and-shifted Lennard-Jones potential and are integrated with velocity Verlet. There are no hard-sphere collisions. Expansion can turn kinetic energy into potential energy (the gas cools); a cold, dense start can condense and heat up. The coarse-grained entropy counts one-particle distributions only, so it is not the thermodynamic entropy of a clustered fluid.",
-      "updated": "2026-12-04 00:47 EST"
+      "updated": "2026-12-04 02:11 EST"
     },
     "ent_lj_eps_series": {
       "key": "ent_lj_eps_series",
@@ -1193,6 +1329,10 @@
           "3x3x3"
         ],
         [
+          "Movie",
+          "300"
+        ],
+        [
           "Seed",
           "12345"
         ],
@@ -1203,7 +1343,28 @@
       ],
       "entropy_chart": "entropy.jpg",
       "movie": null,
-      "movies": [],
+      "movies": [
+        {
+          "file": "eps0.5_movie.mp4",
+          "label": "\u03b5 = 0.5",
+          "source": "ent_lj_eps_series_eps0.5_movie.mp4"
+        },
+        {
+          "file": "eps0_movie.mp4",
+          "label": "\u03b5 = 0",
+          "source": "ent_lj_eps_series_eps0_movie.mp4"
+        },
+        {
+          "file": "eps1_movie.mp4",
+          "label": "\u03b5 = 1",
+          "source": "ent_lj_eps_series_eps1_movie.mp4"
+        },
+        {
+          "file": "eps2_movie.mp4",
+          "label": "\u03b5 = 2",
+          "source": "ent_lj_eps_series_eps2_movie.mp4"
+        }
+      ],
       "charts": [
         {
           "file": "overview.jpg",
@@ -1266,10 +1427,10 @@
           "title": "Final values"
         }
       ],
-      "results": "ent_lj.py (version 6.6) -- series summary: Lennard-Jones particles in a 3-D box\nSummary: Lennard-Jones well-depth series: the ent_lj_small set-up (150 particles, 8^3 corner start, 20^3 box, T0 ~ 1.5) for eps = 0 (ideal point gas with hard walls), 0.5, 1, 2; growth rate a of S_total vs eps, fitted through the origin (AFitModel = both). 4 runs per case.\n---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----\n---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = eps ----",
+      "results": "ent_lj.py (version 6.8.1) -- series summary: Lennard-Jones particles in a 3-D box\nSummary: Lennard-Jones well-depth series: the ent_lj_small set-up (150 particles, 8^3 corner start, 20^3 box, T0 ~ 1.5) for eps = 0 (ideal point gas with hard walls), 0.5, 1, 2; growth rate a of S_total vs eps, fitted through the origin (AFitModel = both). 4 runs per case.\n---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----\n---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = eps ----",
       "explanation": "Lennard-Jones well-depth series: the ent_lj_small set-up (150 particles, 8^3 corner start, 20^3 box, T0 ~ 1.5) for eps = 0 (ideal point gas with hard walls), 0.5, 1, 2; growth rate a of S_total vs eps, fitted through the origin (AFitModel = both). 4 runs per case.",
       "system_text": "The particles interact through a truncated-and-shifted Lennard-Jones potential and are integrated with velocity Verlet. There are no hard-sphere collisions. Expansion can turn kinetic energy into potential energy (the gas cools); a cold, dense start can condense and heat up. The coarse-grained entropy counts one-particle distributions only, so it is not the thermodynamic entropy of a clustered fluid.",
-      "updated": "2026-12-04 00:47 EST"
+      "updated": "2026-12-04 02:11 EST"
     },
     "ent_lj_rmin_series": {
       "key": "ent_lj_rmin_series",
@@ -1440,7 +1601,7 @@
       "results": "ent_lj.py (version 6.6) -- series summary: Lennard-Jones particles in a 3-D box\nSummary: LJRmin series: 150 Lennard-Jones particles (eps = 1, r_c = 2.25 Rmin, shifted) start in a 13^3 corner of a 25^3 box at T0 ~ 1.5, for Rmin = 0 (no interaction: ideal gas), 0.5, 1, 1.5, 2; all cases start from the same positions (R = 1 = largest Rmin/2); growth rate a of S_total vs Rmin fitted through the origin (AFitModel = both). 4 runs per case, 150-frame movie per case.\n---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----\n---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = Rmin ----",
       "explanation": "LJRmin series: 150 Lennard-Jones particles (eps = 1, r_c = 2.25 Rmin, shifted) start in a 13^3 corner of a 25^3 box at T0 ~ 1.5, for Rmin = 0 (no interaction: ideal gas), 0.5, 1, 1.5, 2; all cases start from the same positions (R = 1 = largest Rmin/2); growth rate a of S_total vs Rmin fitted through the origin (AFitModel = both). 4 runs per case, 150-frame movie per case.",
       "system_text": "The particles interact through a truncated-and-shifted Lennard-Jones potential and are integrated with velocity Verlet. There are no hard-sphere collisions. Expansion can turn kinetic energy into potential energy (the gas cools); a cold, dense start can condense and heat up. The coarse-grained entropy counts one-particle distributions only, so it is not the thermodynamic entropy of a clustered fluid.",
-      "updated": "2026-12-04 00:47 EST"
+      "updated": "2026-12-04 02:11 EST"
     },
     "ent_lj_small": {
       "key": "ent_lj_small",
@@ -1541,7 +1702,7 @@
       "results": "Summary: Lennard-Jones gas, small N: 150 particles start packed in an 8^3 corner (rho* = 0.29) at T0 ~ 1.5 and expand into a 20^3 box (rho* = 0.019); the attraction turns kinetic into potential energy, T falls to ~0.7 (below the LJ critical T* ~ 1.3, so small clusters form); velocity Verlet dt = 0.002, truncated-and-shifted LJ at r_c = 2.5 sigma (LJRmin = 2^(1/6), LJCutoff = 2.227); 5 runs, 300-frame movie of run 1.\nmax |E(t) - E(0)|/KE0 = 7.20e-04 (= 2.37e-03 of |E(0)|; at the samples), linear drift -9.35e-07 KE0 per time unit;  T 1.495 -> 0.63344;  wall reflections 12271;  pairs within r_c at the end 127;  min pair distance 0.9397 (= 0.8372 Rmin);  inside box True;  10.59 us per step (5.5 s)\nmax |E(t) - E(0)|/KE0 = 5.64e-04 (= 1.70e-03 of |E(0)|; at the samples), linear drift +8.90e-07 KE0 per time unit;  T 1.5259 -> 0.64545;  wall reflections 12923;  pairs within r_c at the end 109;  min pair distance 0.9372 (= 0.835 Rmin);  inside box True;  9.52 us per step (4.9 s)\nmax |E(t) - E(0)|/KE0 = 9.71e-04 (= 3.23e-03 of |E(0)|; at the samples), linear drift +1.23e-06 KE0 per time unit;  T 1.4642 -> 0.66141;  wall reflections 12061;  pairs within r_c at the end 165;  min pair distance 0.9386 (= 0.8362 Rmin);  inside box True;  10.25 us per step (5.2 s)\nmax |E(t) - E(0)|/KE0 = 7.19e-04 (= 2.22e-03 of |E(0)|; at the samples), linear drift +1.55e-07 KE0 per time unit;  T 1.4716 -> 0.67904;  wall reflections 12533;  pairs within r_c at the end 172;  min pair distance 0.9297 (= 0.8282 Rmin);  inside box True;  9.68 us per step (4.9 s)\nmax |E(t) - E(0)|/KE0 = 6.30e-04 (= 1.63e-03 of |E(0)|; at the samples), linear drift -3.34e-07 KE0 per time unit;  T 1.5221 -> 0.70823;  wall reflections 13940;  pairs within r_c at the end 138;  min pair distance 0.9287 (= 0.8274 Rmin);  inside box True;  10.20 us per step (5.2 s)\nS_total: 871.591 -> 1019.81  (5.8106 -> 6.7988; change +0.9882)\nT      : 1.4958 -> 0.66551;  s_mom per particle 4.5559 -> 3.6204 (change -0.9355); Maxwell-Boltzmann s_eq 4.8606 -> 3.6449 (change -1.2157; 3/2 ln(T_end/T0) = -1.2148)\nS_total: S(0) = 871.591, plateau = 1014.44 +/- 3.57 (per initial particle 5.81061 -> 6.76291), first reach = 12, convergence time = 12  [noise-limited: stays-test used plateau - 4 sigma]  [no steady plateau: S peaks, then falls; time to reach the late-time level only]\n(absolute criterion S >= 0.99 x plateau: S_pos 116, S_total 12)\ndS_total/dt = -0.0031809 +/- 0.0013 k_B per time unit  (per initial particle -2.121e-05; fit t = 200 .. 1000, 401 samples; error: run-to-run (5 runs)); relative rate (dS/dt)/S = -3.132e-06 per time unit\n---- long-term exponential growth rate of the total entropy (version 6.2) ----\nmodel S_total = S0 exp(a t), fitted as ln S vs t (weights S^2) over t = 200 .. 1000 (401 samples, same window as the slope above)\na     = -3.14208e-06 +/- 1.32e-06 per time unit  (error: run-to-run (5 runs)); S0 = 1017.46; R^2(ln S) = 0.0344\n---- definitions (units of k_B; N0 = initial number of particles, N = N(t) = current number) ----\nS_mom  = N(t) s_mom;  S_total = S_pos + S_mom + S_mix  (totals; the columns S/N0 divide by the constant N0)",
       "explanation": "Lennard-Jones gas, small N: 150 particles start packed in an 8^3 corner (rho* = 0.29) at T0 ~ 1.5 and expand into a 20^3 box (rho* = 0.019); the attraction turns kinetic into potential energy, T falls to ~0.7 (below the LJ critical T* ~ 1.3, so small clusters form); velocity Verlet dt = 0.002, truncated-and-shifted LJ at r_c = 2.5 sigma (LJRmin = 2^(1/6), LJCutoff = 2.227); 5 runs, 300-frame movie of run 1.",
       "system_text": "The particles interact through a truncated-and-shifted Lennard-Jones potential and are integrated with velocity Verlet. There are no hard-sphere collisions. Expansion can turn kinetic energy into potential energy (the gas cools); a cold, dense start can condense and heat up. The coarse-grained entropy counts one-particle distributions only, so it is not the thermodynamic entropy of a clustered fluid.",
-      "updated": "2026-12-04 00:47 EST"
+      "updated": "2026-12-04 02:11 EST"
     },
     "ent_merge": {
       "key": "ent_merge",
@@ -1610,6 +1771,10 @@
           "10x10x10"
         ],
         [
+          "Movie",
+          "300"
+        ],
+        [
           "Seed",
           "2026"
         ],
@@ -1620,7 +1785,23 @@
       ],
       "entropy_chart": "entropy.jpg",
       "movie": null,
-      "movies": [],
+      "movies": [
+        {
+          "file": "N10000_movie.mp4",
+          "label": "N = 10000",
+          "source": "ent_merge_N10000_movie.mp4"
+        },
+        {
+          "file": "N1000_movie.mp4",
+          "label": "N = 1000",
+          "source": "ent_merge_N1000_movie.mp4"
+        },
+        {
+          "file": "N5000_movie.mp4",
+          "label": "N = 5000",
+          "source": "ent_merge_N5000_movie.mp4"
+        }
+      ],
       "charts": [
         {
           "file": "overview.jpg",
@@ -1698,7 +1879,7 @@
       "results": "ent.py -- series summary: particles in a 3-D box\nSummary: Series in N; 5% of collisions merge the two particles (volume radius rule): N(t) falls and merged species M2, M3, ... appear (S_mix > 0); the total entropy peaks and then declines; the late-time slope measures the decline.\n---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----\n---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = N ----",
       "explanation": "Series in N; 5% of collisions merge the two particles (volume radius rule): N(t) falls and merged species M2, M3, ... appear (S_mix > 0); the total entropy peaks and then declines; the late-time slope measures the decline.",
       "system_text": "This is a hard-sphere run with an inelastic, exothermic, merging or type-changing process. Kinetic energy can be removed or released in a collision; two particles may merge into one, and an A+A collision may turn both into B. The total entropy can fall, because S_pos and S_mom are totals proportional to N(t), and because a cooler momentum distribution has a smaller S_mom.",
-      "updated": "2026-12-04 00:47 EST"
+      "updated": "2026-12-04 02:11 EST"
     },
     "ent_merge_series": {
       "key": "ent_merge_series",
@@ -1767,6 +1948,10 @@
           "10x10x10"
         ],
         [
+          "Movie",
+          "300"
+        ],
+        [
           "Seed",
           "2026"
         ],
@@ -1777,7 +1962,28 @@
       ],
       "entropy_chart": "entropy.jpg",
       "movie": null,
-      "movies": [],
+      "movies": [
+        {
+          "file": "pm0.02_movie.mp4",
+          "label": "p_merge = 0.02",
+          "source": "ent_merge_series_pm0.02_movie.mp4"
+        },
+        {
+          "file": "pm0.05_movie.mp4",
+          "label": "p_merge = 0.05",
+          "source": "ent_merge_series_pm0.05_movie.mp4"
+        },
+        {
+          "file": "pm0.1_movie.mp4",
+          "label": "p_merge = 0.1",
+          "source": "ent_merge_series_pm0.1_movie.mp4"
+        },
+        {
+          "file": "pm0_movie.mp4",
+          "label": "p_merge = 0",
+          "source": "ent_merge_series_pm0_movie.mp4"
+        }
+      ],
       "charts": [
         {
           "file": "overview.jpg",
@@ -1855,7 +2061,7 @@
       "results": "ent.py -- series summary: particles in a 3-D box\nSummary: MergeProbability series 0, 0.02, 0.05, 0.1 at N0 = 5000: how the merging rate controls N(t), the cooling, the species mix (S_mix) and the long-term decline (growth rate a < 0 of S_total = S0 exp(a t)) of the total entropy; a is regressed on MergeProbability.\n---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----\n---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = p_merge ----",
       "explanation": "MergeProbability series 0, 0.02, 0.05, 0.1 at N0 = 5000: how the merging rate controls N(t), the cooling, the species mix (S_mix) and the long-term decline (growth rate a < 0 of S_total = S0 exp(a t)) of the total entropy; a is regressed on MergeProbability.",
       "system_text": "This is a hard-sphere run with an inelastic, exothermic, merging or type-changing process. Kinetic energy can be removed or released in a collision; two particles may merge into one, and an A+A collision may turn both into B. The total entropy can fall, because S_pos and S_mom are totals proportional to N(t), and because a cooler momentum distribution has a smaller S_mom.",
-      "updated": "2026-12-04 00:47 EST"
+      "updated": "2026-12-04 02:11 EST"
     },
     "ent_merge_single": {
       "key": "ent_merge_single",
@@ -1924,6 +2130,10 @@
           "8x8x8"
         ],
         [
+          "Movie",
+          "300"
+        ],
+        [
           "Seed",
           "7"
         ],
@@ -1933,8 +2143,14 @@
         ]
       ],
       "entropy_chart": "entropy.jpg",
-      "movie": null,
-      "movies": [],
+      "movie": "movie.mp4",
+      "movies": [
+        {
+          "file": "movie.mp4",
+          "label": "Movie",
+          "source": "ent_merge_single_movie.mp4"
+        }
+      ],
       "charts": [
         {
           "file": "mix.jpg",
@@ -1952,7 +2168,7 @@
       "results": "Summary: Single case: 2000 particles, 10% of collisions merge; N falls to about a fifth; total entropy, its late-time slope, N(t) and the species counts M1..Mk with their mixing entropy.\n---- physics (N0 = 2000) ----\ntype changes                      = 0 A+A -> B+B reactive collisions (TypeChange = 1); 4882 merges (always a new species)  (all runs)\ncomplete-inelastic merges         = 4247  (+ 635 overlap merges; 21 wall push-backs)  (all runs)\nS_total: 15286.1 -> 5026.09  (7.6430 -> 2.5130; change -5.1300)\nT      : 0.99955 -> 0.74091;  s_mom per particle 3.9531 -> 5.5539 (change +1.6008); Maxwell-Boltzmann s_eq 4.2561 -> 5.5713 (change +1.3152; 3/2 ln(T_end/T0) = -0.4491)\nspecies at end (mean counts)      = A 103.3, M2 55, M3 46, M4 36.33, M5 20.67, M6 15.67, M7 15.33, M8 14, M9 9, M10 7.667, M11 6.667, M12 5.333, M13 3, M14 4.667, M15 4, M16 4.333, M17 4.667, M18 1.333, M19 2.333, M20 1.333, M21 0.6667, M22 1.333, M23 1.333, M24 0.3333, M25 0.6667, M26 0.6667, M27 0.3333, M28 0.3333, M29 1.333, M30 0.3333, M31 0.6667, M33 0.3333, M35 1, M37 0.3333, M43 0.3333, M46 0.6667, M50 0.3333, M55 0.3333, M62 0.3333, M63 0.3333\nS_total: S(0) = 15286.1, plateau = 5331.28 +/- 186 (per initial particle 7.64303 -> 2.66564), first reach = n/a, convergence time = n/a  [no clear rise]\n(absolute criterion S >= 0.99 x plateau: S_pos n/a, S_total n/a)\nnote: KE is not conserved here, so S_mom and S_total keep drifting; their 'plateau' is only nominal\ndS_total/dt = -4.6142 +/- 0.093 k_B per time unit  (per initial particle -0.002307; fit t = 500 .. 1000, 101 samples; error: run-to-run (3 runs)); relative rate (dS/dt)/S = -7.665e-04 per time unit\n---- long-term exponential growth rate of the total entropy (version 6.2) ----\nmodel S_total = S0 exp(a t), fitted as ln S vs t (weights S^2) over t = 500 .. 1000 (101 samples, same window as the slope above)\na     = -7.72400e-04 +/- 1.99e-05 per time unit  (error: run-to-run (3 runs)); S0 = 10677.3; R^2(ln S) = 0.9959\n---- definitions (units of k_B; N0 = initial number of particles, N = N(t) = current number) ----\nS_mom  = N(t) s_mom;  S_total = S_pos + S_mom + S_mix  (totals; the columns S/N0 divide by the constant N0)",
       "explanation": "Single case: 2000 particles, 10% of collisions merge; N falls to about a fifth; total entropy, its late-time slope, N(t) and the species counts M1..Mk with their mixing entropy.",
       "system_text": "This is a hard-sphere run with an inelastic, exothermic, merging or type-changing process. Kinetic energy can be removed or released in a collision; two particles may merge into one, and an A+A collision may turn both into B. The total entropy can fall, because S_pos and S_mom are totals proportional to N(t), and because a cooler momentum distribution has a smaller S_mom.",
-      "updated": "2026-12-04 00:47 EST"
+      "updated": "2026-12-04 02:11 EST"
     },
     "ent_multiN": {
       "key": "ent_multiN",
@@ -2009,6 +2225,10 @@
           "10x10x10"
         ],
         [
+          "Movie",
+          "300"
+        ],
+        [
           "Seed",
           "2026"
         ],
@@ -2019,7 +2239,23 @@
       ],
       "entropy_chart": "entropy.jpg",
       "movie": null,
-      "movies": [],
+      "movies": [
+        {
+          "file": "N10000_movie.mp4",
+          "label": "N = 10000",
+          "source": "ent_multiN_N10000_movie.mp4"
+        },
+        {
+          "file": "N1000_movie.mp4",
+          "label": "N = 1000",
+          "source": "ent_multiN_N1000_movie.mp4"
+        },
+        {
+          "file": "N5000_movie.mp4",
+          "label": "N = 5000",
+          "source": "ent_multiN_N5000_movie.mp4"
+        }
+      ],
       "charts": [
         {
           "file": "overview.jpg",
@@ -2079,7 +2315,7 @@
       "results": "ent.py -- series summary: particles in a 3-D box\nSummary: Series in N (1000, 5000, 10000), equal masses, initial KE uniform in [1, 2], elastic: how the convergence time depends on density; the long-term entropy slope should be ~0.\n---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----\n---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = N ----",
       "explanation": "Series in N (1000, 5000, 10000), equal masses, initial KE uniform in [1, 2], elastic: how the convergence time depends on density; the long-term entropy slope should be ~0.",
       "system_text": "This is an elastic hard-sphere gas: collisions conserve energy and momentum. The particles start packed in a corner and spread through the box, so the position entropy rises toward a finite-N plateau while the momentum entropy stays close to the Maxwell\u2013Boltzmann value once the directions have mixed.",
-      "updated": "2026-12-04 00:47 EST"
+      "updated": "2026-12-04 02:11 EST"
     },
     "ent_two_series": {
       "key": "ent_two_series",
@@ -2140,6 +2376,10 @@
           "10x10x10"
         ],
         [
+          "Movie",
+          "300"
+        ],
+        [
           "Seed",
           "2026"
         ],
@@ -2150,7 +2390,28 @@
       ],
       "entropy_chart": "entropy.jpg",
       "movie": null,
-      "movies": [],
+      "movies": [
+        {
+          "file": "dE+0.1_N1000_movie.mp4",
+          "label": "dE+0.1 N1000",
+          "source": "ent_two_series_dE+0.1_N1000_movie.mp4"
+        },
+        {
+          "file": "dE+0.1_N5000_movie.mp4",
+          "label": "dE+0.1 N5000",
+          "source": "ent_two_series_dE+0.1_N5000_movie.mp4"
+        },
+        {
+          "file": "dE-0.1_N1000_movie.mp4",
+          "label": "dE-0.1 N1000",
+          "source": "ent_two_series_dE-0.1_N1000_movie.mp4"
+        },
+        {
+          "file": "dE-0.1_N5000_movie.mp4",
+          "label": "dE-0.1 N5000",
+          "source": "ent_two_series_dE-0.1_N5000_movie.mp4"
+        }
+      ],
       "charts": [
         {
           "file": "dE+0.1_entropy_pos.jpg",
@@ -2270,7 +2531,7 @@
       "results": "ent.py -- series summary: particles in a 3-D box\nSummary: Two series: N = 1000, 5000 (curves) x EnergyChange = -0.1, +0.1 (one chart set each), 30% reactive collisions; exercises the multi-series chart rule.\n---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----\n---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = N [dE=-0.1] ----\n---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = N [dE=+0.1] ----",
       "explanation": "Two series: N = 1000, 5000 (curves) x EnergyChange = -0.1, +0.1 (one chart set each), 30% reactive collisions; exercises the multi-series chart rule.",
       "system_text": "This is a hard-sphere run with an inelastic, exothermic, merging or type-changing process. Kinetic energy can be removed or released in a collision; two particles may merge into one, and an A+A collision may turn both into B. The total entropy can fall, because S_pos and S_mom are totals proportional to N(t), and because a cooler momentum distribution has a smaller S_mom.",
-      "updated": "2026-12-04 00:47 EST"
+      "updated": "2026-12-04 02:11 EST"
     },
     "ent_typechange": {
       "key": "ent_typechange",
@@ -2339,6 +2600,10 @@
           "10x10x10"
         ],
         [
+          "Movie",
+          "300"
+        ],
+        [
           "Seed",
           "2026"
         ],
@@ -2349,7 +2614,23 @@
       ],
       "entropy_chart": "entropy.jpg",
       "movie": null,
-      "movies": [],
+      "movies": [
+        {
+          "file": "pin0.02_movie.mp4",
+          "label": "p_inel = 0.02",
+          "source": "ent_typechange_pin0.02_movie.mp4"
+        },
+        {
+          "file": "pin0.1_movie.mp4",
+          "label": "p_inel = 0.1",
+          "source": "ent_typechange_pin0.1_movie.mp4"
+        },
+        {
+          "file": "pin0.3_movie.mp4",
+          "label": "p_inel = 0.3",
+          "source": "ent_typechange_pin0.3_movie.mp4"
+        }
+      ],
       "charts": [
         {
           "file": "overview.jpg",
@@ -2421,7 +2702,7 @@
       "results": "ent.py -- series summary: particles in a 3-D box\nSummary: TypeChange = 1: InelasticProbability series 0.02, 0.1, 0.3 at N = 2000, an inelastic collision (EnergyChange = -0.05) is possible only between two A particles and turns both into B (A+A -> B+B, one way, v6.1); S_mix rises from 0 towards N ln 2 and falls again as A is depleted, faster for larger probability.\n---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----\n---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = p_inel ----",
       "explanation": "TypeChange = 1: InelasticProbability series 0.02, 0.1, 0.3 at N = 2000, an inelastic collision (EnergyChange = -0.05) is possible only between two A particles and turns both into B (A+A -> B+B, one way, v6.1); S_mix rises from 0 towards N ln 2 and falls again as A is depleted, faster for larger probability.",
       "system_text": "This is a hard-sphere run with an inelastic, exothermic, merging or type-changing process. Kinetic energy can be removed or released in a collision; two particles may merge into one, and an A+A collision may turn both into B. The total entropy can fall, because S_pos and S_mom are totals proportional to N(t), and because a cooler momentum distribution has a smaller S_mom.",
-      "updated": "2026-12-04 00:47 EST"
+      "updated": "2026-12-04 02:11 EST"
     },
     "ent_typechange_movie": {
       "key": "ent_typechange_movie",
@@ -2536,7 +2817,7 @@
       "results": "Summary: Movie example for the species colours (v6.6): 500 particles start as A in a 15^3 corner of a 40^3 box; 50 % of A+A collisions are inelastic (EnergyChange = -0.05) and turn both into B (TypeChange = 1); 0.5 % of collisions merge (Mk); 300-frame 3-D movie with a rotating camera, A blue, B red, merged green by mass.\n---- physics (N0 = 500) ----\ntype changes                      = 446 A+A -> B+B reactive collisions (TypeChange = 1); 58 merges (always a new species)  (all runs)\nmax |dKE_pair - f K_ref| / K_ref   = 9.47e-14  (per unclipped inelastic collision; f = EnergyChange = -0.05, K_ref = normal basis energy)\ncomplete-inelastic merges         = 51  (+ 7 overlap merges; 0 wall push-backs)  (all runs)\nS_total: 3020.72 -> 4459.03  (6.0414 -> 8.9181; change +2.8766)\nT      : 1.0007 -> 0.96096;  s_mom per particle 3.9723 -> 4.2434 (change +0.2711); Maxwell-Boltzmann s_eq 4.2579 -> 4.2555 (change -0.0023; 3/2 ln(T_end/T0) = -0.0608)\nspecies at end (mean counts)      = A 42, B 405.5, M2 19.5, M3 2.5, M4 1.5\nS_total: S(0) = 3020.72, plateau = 4468.89 +/- 12.4 (per initial particle 6.04144 -> 8.93778), first reach = 25, convergence time = 25  [noise-limited: stays-test used plateau - 4 sigma]  [no steady plateau: S peaks, then falls; time to reach the late-time level only]\n(absolute criterion S >= 0.99 x plateau: S_pos 17, S_total 24)\nnote: KE is not conserved here, so S_mom and S_total keep drifting; their 'plateau' is only nominal\ndS_total/dt = -0.89092 +/- 0.41 k_B per time unit  (per initial particle -0.001782; fit t = 100 .. 200, 101 samples; error: run-to-run (2 runs)); relative rate (dS/dt)/S = -1.981e-04 per time unit\n---- long-term exponential growth rate of the total entropy (version 6.2) ----\nmodel S_total = S0 exp(a t), fitted as ln S vs t (weights S^2) over t = 100 .. 200 (101 samples, same window as the slope above)\na     = -1.98082e-04 +/- 9.24e-05 per time unit  (error: run-to-run (2 runs)); S0 = 4632.06; R^2(ln S) = 0.9515\n---- definitions (units of k_B; N0 = initial number of particles, N = N(t) = current number) ----\nS_mom  = N(t) s_mom;  S_total = S_pos + S_mom + S_mix  (totals; the columns S/N0 divide by the constant N0)",
       "explanation": "Movie example for the species colours (v6.6): 500 particles start as A in a 15^3 corner of a 40^3 box; 50 % of A+A collisions are inelastic (EnergyChange = -0.05) and turn both into B (TypeChange = 1); 0.5 % of collisions merge (Mk); 300-frame 3-D movie with a rotating camera, A blue, B red, merged green by mass.",
       "system_text": "This is a hard-sphere run with an inelastic, exothermic, merging or type-changing process. Kinetic energy can be removed or released in a collision; two particles may merge into one, and an A+A collision may turn both into B. The total entropy can fall, because S_pos and S_mom are totals proportional to N(t), and because a cooler momentum distribution has a smaller S_mom.",
-      "updated": "2026-12-04 00:47 EST"
+      "updated": "2026-12-04 02:11 EST"
     },
     "g1": {
       "key": "g1",
@@ -2606,7 +2887,7 @@
         ],
         [
           "Movie",
-          "100"
+          "300"
         ],
         [
           "Seed",
@@ -2727,10 +3008,10 @@
           "title": "Final values"
         }
       ],
-      "results": "ent_g.py (version 6.7) -- series summary: self-gravitating, merging particles in a 3-D box\nSummary: Gravity series: the ent_g_small set-up (100 particles, R = 0.5, 40^3 corner of a 100^3 box, T0 ~ 1, merge on contact) for G = 0, 0.25, 0.5, 1 (initial virial ratio 2KE/|U| ~ inf, 4.8, 2.4, 1.2); G = 0 is the sticky free gas (merges by random contact only); 4 runs per G; regression of the growth rate a on G.\n---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----\nmerges column = 0 here (see the per-case files); per case: G=0: t_ff inf, merges/run 22.8, max|dE|/KE0 5.8e-16; G=0.25: t_ff 27.5, merges/run 27.8, max|dE|/KE0 1.1e-05; G=0.5: t_ff 19.4, merges/run 64.0, max|dE|/KE0 2.9e-05; G=1: t_ff 13.7, merges/run 93.5, max|dE|/KE0 1.8e-04\nG      N0  S_eq/N0 Spos_pl/N0 t_conv_pos  t_reach t_conv_tot    dSpos/dt       +/-    dStot/dt       +/- dStot/dt/N0        a_exp       +/-        a_lin       +/-    merges  KE_end/KE0    T_end    N_end E_int/KE0 Spos_end/N0 S_mom_end/N0 Smix_end/N0 Stot_end/N0       T0  wall_s\n---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = G ----",
+      "results": "ent_g.py (version 6.8.1) -- series summary: self-gravitating, merging particles in a 3-D box\nSummary: Gravity series: the ent_g_small set-up (100 particles, R = 0.5, 40^3 corner of a 100^3 box, T0 ~ 1, merge on contact) for G = 0, 0.25, 0.5, 1 (initial virial ratio 2KE/|U| ~ inf, 4.8, 2.4, 1.2); G = 0 is the sticky free gas (merges by random contact only); 4 runs per G; regression of the growth rate a on G.\n---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----\nmerges column = 0 here (see the per-case files); per case: G=0: t_ff inf, merges/run 22.8, max|dE|/KE0 5.8e-16; G=0.25: t_ff 27.5, merges/run 27.8, max|dE|/KE0 1.1e-05; G=0.5: t_ff 19.4, merges/run 64.0, max|dE|/KE0 2.9e-05; G=1: t_ff 13.7, merges/run 93.5, max|dE|/KE0 1.8e-04\nG      N0  S_eq/N0 Spos_pl/N0 t_conv_pos  t_reach t_conv_tot    dSpos/dt       +/-    dStot/dt       +/- dStot/dt/N0        a_exp       +/-        a_lin       +/-    merges  KE_end/KE0    T_end    N_end E_int/KE0 Spos_end/N0 S_mom_end/N0 Smix_end/N0 Stot_end/N0       T0  wall_s\n---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = G ----",
       "explanation": "Gravity series: the ent_g_small set-up (100 particles, R = 0.5, 40^3 corner of a 100^3 box, T0 ~ 1, merge on contact) for G = 0, 0.25, 0.5, 1 (initial virial ratio 2KE/|U| ~ inf, 4.8, 2.4, 1.2); G = 0 is the sticky free gas (merges by random contact only); 4 runs per G; regression of the growth rate a on G.",
       "system_text": "The particles attract with Newtonian gravity (a direct sum over all pairs, no cutoff) and merge completely inelastically when they touch. G is a free parameter in the units of the input. A bound cloud can collapse, heat up (negative heat capacity) and leave one heavy body plus a few survivors. The totals fall with N; the internal energy of merged bodies is booked but is not counted as entropy.",
-      "updated": "2026-12-04 00:47 EST"
+      "updated": "2026-12-04 02:11 EST"
     },
     "g2": {
       "key": "g2",
@@ -2800,7 +3081,7 @@
         ],
         [
           "Movie",
-          "100"
+          "300"
         ],
         [
           "Seed",
@@ -2921,10 +3202,10 @@
           "title": "Final values"
         }
       ],
-      "results": "ent_g.py (version 6.7.1) -- series summary: self-gravitating, merging particles in a 3-D box\nSummary: Gravity series: the ent_g_small set-up (100 particles, R = 0.5, 40^3 corner of a 100^3 box, T0 ~ 1, merge on contact) for G = 0, 0.25, 0.5, 1 (initial virial ratio 2KE/|U| ~ inf, 4.8, 2.4, 1.2); G = 0 is the sticky free gas (merges by random contact only); 4 runs per G; regression of the growth rate a on G.\n---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----\nmerges column = 0 here (see the per-case files); per case: G=0: t_ff inf, merges/run 152.2, max|dE|/KE0 1.5e-15; G=0.25: t_ff 12.3, merges/run 493.0, max|dE|/KE0 4.8e-05; G=0.5: t_ff 8.68, merges/run 497.2, max|dE|/KE0 1.8e-04; G=1: t_ff 6.14, merges/run 499.0, max|dE|/KE0 9.8e-04\nG      N0  S_eq/N0 Spos_pl/N0 t_conv_pos  t_reach t_conv_tot    dSpos/dt       +/-    dStot/dt       +/- dStot/dt/N0        a_exp       +/-        a_lin       +/-    merges  KE_end/KE0    T_end    N_end E_int/KE0 Spos_end/N0 S_mom_end/N0 Smix_end/N0 Stot_end/N0       T0  wall_s\n---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = G ----\nnote: 1 of 4 cases have S_total constant in the fit window (a = 0 exactly, no error): see the per-case files",
+      "results": "ent_g.py (version 6.8.1) -- series summary: self-gravitating, merging particles in a 3-D box\nSummary: Gravity series: the ent_g_small set-up (100 particles, R = 0.5, 40^3 corner of a 100^3 box, T0 ~ 1, merge on contact) for G = 0, 0.25, 0.5, 1 (initial virial ratio 2KE/|U| ~ inf, 4.8, 2.4, 1.2); G = 0 is the sticky free gas (merges by random contact only); 4 runs per G; regression of the growth rate a on G.\n---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----\nmerges column = 0 here (see the per-case files); per case: G=0: t_ff inf, merges/run 152.2, max|dE|/KE0 1.5e-15; G=0.25: t_ff 12.3, merges/run 493.0, max|dE|/KE0 4.8e-05; G=0.5: t_ff 8.68, merges/run 497.2, max|dE|/KE0 1.8e-04; G=1: t_ff 6.14, merges/run 499.0, max|dE|/KE0 9.8e-04\nG      N0  S_eq/N0 Spos_pl/N0 t_conv_pos  t_reach t_conv_tot    dSpos/dt       +/-    dStot/dt       +/- dStot/dt/N0        a_exp       +/-        a_lin       +/-    merges  KE_end/KE0    T_end    N_end E_int/KE0 Spos_end/N0 S_mom_end/N0 Smix_end/N0 Stot_end/N0       T0  wall_s\n---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = G ----\nnote: 1 of 4 cases have S_total constant in the fit window (a = 0 exactly, no error): see the per-case files",
       "explanation": "Gravity series: the ent_g_small set-up (100 particles, R = 0.5, 40^3 corner of a 100^3 box, T0 ~ 1, merge on contact) for G = 0, 0.25, 0.5, 1 (initial virial ratio 2KE/|U| ~ inf, 4.8, 2.4, 1.2); G = 0 is the sticky free gas (merges by random contact only); 4 runs per G; regression of the growth rate a on G.",
       "system_text": "The particles attract with Newtonian gravity (a direct sum over all pairs, no cutoff) and merge completely inelastically when they touch. G is a free parameter in the units of the input. A bound cloud can collapse, heat up (negative heat capacity) and leave one heavy body plus a few survivors. The totals fall with N; the internal energy of merged bodies is booked but is not counted as entropy.",
-      "updated": "2026-12-04 00:47 EST"
+      "updated": "2026-12-04 02:11 EST"
     },
     "inelastic1": {
       "key": "inelastic1",
@@ -2990,7 +3271,7 @@
         ],
         [
           "Movie",
-          "1000"
+          "300"
         ],
         [
           "Seed",
@@ -3106,7 +3387,7 @@
       "results": "ent.py -- series summary: particles in a 3-D box\nSummary: EnergyChange series +0.2, +0.1, 0, -0.1, -0.2, -0.3 at N = 5000 with 30% reactive collisions: heating vs cooling, and how the convergence time and the long-term entropy slope depend on the sign and size of the energy change.\n---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----\n---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = dE ----",
       "explanation": "EnergyChange series +0.2, +0.1, 0, -0.1, -0.2, -0.3 at N = 5000 with 30% reactive collisions: heating vs cooling, and how the convergence time and the long-term entropy slope depend on the sign and size of the energy change.",
       "system_text": "This is a hard-sphere run with an inelastic, exothermic, merging or type-changing process. Kinetic energy can be removed or released in a collision; two particles may merge into one, and an A+A collision may turn both into B. The total entropy can fall, because S_pos and S_mom are totals proportional to N(t), and because a cooler momentum distribution has a smaller S_mom.",
-      "updated": "2026-12-04 00:49 EST"
+      "updated": "2026-12-04 02:11 EST"
     },
     "inelastic2": {
       "key": "inelastic2",
@@ -3171,6 +3452,10 @@
           "10x10x10"
         ],
         [
+          "Movie",
+          "300"
+        ],
+        [
           "Seed",
           "2026"
         ],
@@ -3181,7 +3466,43 @@
       ],
       "entropy_chart": "entropy.jpg",
       "movie": null,
-      "movies": [],
+      "movies": [
+        {
+          "file": "dE+0.1_movie.mp4",
+          "label": "EnergyChange = +0.1",
+          "source": "inelastic2_dE+0.1_movie.mp4"
+        },
+        {
+          "file": "dE+0.2_movie.mp4",
+          "label": "EnergyChange = +0.2",
+          "source": "inelastic2_dE+0.2_movie.mp4"
+        },
+        {
+          "file": "dE-0.1_movie.mp4",
+          "label": "EnergyChange = -0.1",
+          "source": "inelastic2_dE-0.1_movie.mp4"
+        },
+        {
+          "file": "dE-0.2_movie.mp4",
+          "label": "EnergyChange = -0.2",
+          "source": "inelastic2_dE-0.2_movie.mp4"
+        },
+        {
+          "file": "dE-0.3_movie.mp4",
+          "label": "EnergyChange = -0.3",
+          "source": "inelastic2_dE-0.3_movie.mp4"
+        },
+        {
+          "file": "dE-0.4_movie.mp4",
+          "label": "EnergyChange = -0.4",
+          "source": "inelastic2_dE-0.4_movie.mp4"
+        },
+        {
+          "file": "dE0_movie.mp4",
+          "label": "EnergyChange = 0",
+          "source": "inelastic2_dE0_movie.mp4"
+        }
+      ],
       "charts": [
         {
           "file": "overview.jpg",
@@ -3253,7 +3574,7 @@
       "results": "ent.py -- series summary: particles in a 3-D box\nSummary: EnergyChange series +0.2 to -0.4 at N = 5000 with 30% reactive collisions: heating vs cooling, and how the convergence time and the long-term entropy slope depend on the sign and size of the energy change.\n---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----\n---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = dE ----",
       "explanation": "EnergyChange series +0.2 to -0.4 at N = 5000 with 30% reactive collisions: heating vs cooling, and how the convergence time and the long-term entropy slope depend on the sign and size of the energy change.",
       "system_text": "This is a hard-sphere run with an inelastic, exothermic, merging or type-changing process. Kinetic energy can be removed or released in a collision; two particles may merge into one, and an A+A collision may turn both into B. The total entropy can fall, because S_pos and S_mom are totals proportional to N(t), and because a cooler momentum distribution has a smaller S_mom.",
-      "updated": "2026-12-04 00:47 EST"
+      "updated": "2026-12-04 02:11 EST"
     },
     "lj_rmin1": {
       "key": "lj_rmin1",
@@ -3319,7 +3640,7 @@
         ],
         [
           "Movie",
-          "150"
+          "300"
         ],
         [
           "Seed",
@@ -3421,10 +3742,10 @@
           "title": "Final values"
         }
       ],
-      "results": "ent_lj.py (version 6.5) -- series summary: Lennard-Jones particles in a 3-D box\nSummary: LJRmin series: 150 Lennard-Jones particles (eps = 1, r_c = 2.25 Rmin, shifted) start in a 13^3 corner of a 25^3 box at T0 ~ 1.5, for Rmin = 0 (no interaction: ideal gas), 0.5, 1, 1.5, 2; all cases start from the same positions (R = 1 = largest Rmin/2); growth rate a of S_total vs Rmin fitted through the origin (AFitModel = both). 4 runs per case, 150-frame movie per case.\n---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----\n---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = Rmin ----",
+      "results": "ent_lj.py (version 6.8.1) -- series summary: Lennard-Jones particles in a 3-D box\nSummary: LJRmin series: 150 Lennard-Jones particles (eps = 1, r_c = 2.25 Rmin, shifted) start in a 13^3 corner of a 25^3 box at T0 ~ 1.5, for Rmin = 0 (no interaction: ideal gas), 0.5, 1, 1.5, 2; all cases start from the same positions (R = 1 = largest Rmin/2); growth rate a of S_total vs Rmin fitted through the origin (AFitModel = both). 4 runs per case, 150-frame movie per case.\n---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----\n---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = Rmin ----",
       "explanation": "LJRmin series: 150 Lennard-Jones particles (eps = 1, r_c = 2.25 Rmin, shifted) start in a 13^3 corner of a 25^3 box at T0 ~ 1.5, for Rmin = 0 (no interaction: ideal gas), 0.5, 1, 1.5, 2; all cases start from the same positions (R = 1 = largest Rmin/2); growth rate a of S_total vs Rmin fitted through the origin (AFitModel = both). 4 runs per case, 150-frame movie per case.",
       "system_text": "The particles interact through a truncated-and-shifted Lennard-Jones potential and are integrated with velocity Verlet. There are no hard-sphere collisions. Expansion can turn kinetic energy into potential energy (the gas cools); a cold, dense start can condense and heat up. The coarse-grained entropy counts one-particle distributions only, so it is not the thermodynamic entropy of a clustered fluid.",
-      "updated": "2026-12-04 00:47 EST"
+      "updated": "2026-12-04 02:11 EST"
     },
     "lj_rmin2": {
       "key": "lj_rmin2",
@@ -3498,8 +3819,14 @@
         ]
       ],
       "entropy_chart": "entropy.jpg",
-      "movie": null,
-      "movies": [],
+      "movie": "rmin1_movie.mp4",
+      "movies": [
+        {
+          "file": "rmin1_movie.mp4",
+          "label": "Rmin = 1",
+          "source": "lj_rmin2_rmin1_movie.mp4"
+        }
+      ],
       "charts": [
         {
           "file": "overview.jpg",
@@ -3565,7 +3892,7 @@
       "results": "ent_lj.py (version 6.6) -- series summary: Lennard-Jones particles in a 3-D box\nSummary: LJRmin series: 150 Lennard-Jones particles (eps = 1, r_c = 2.25 Rmin, shifted) start in a 13^3 corner of a 25^3 box at T0 ~ 1.5, for Rmin = 0 (no interaction: ideal gas), 0.5, 1, 1.5, 2; all cases start from the same positions (R = 1 = largest Rmin/2); growth rate a of S_total vs Rmin fitted through the origin (AFitModel = both). 4 runs per case, 150-frame movie per case.\n---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----\n---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = Rmin ----",
       "explanation": "LJRmin series: 150 Lennard-Jones particles (eps = 1, r_c = 2.25 Rmin, shifted) start in a 13^3 corner of a 25^3 box at T0 ~ 1.5, for Rmin = 0 (no interaction: ideal gas), 0.5, 1, 1.5, 2; all cases start from the same positions (R = 1 = largest Rmin/2); growth rate a of S_total vs Rmin fitted through the origin (AFitModel = both). 4 runs per case, 150-frame movie per case.",
       "system_text": "The particles interact through a truncated-and-shifted Lennard-Jones potential and are integrated with velocity Verlet. There are no hard-sphere collisions. Expansion can turn kinetic energy into potential energy (the gas cools); a cold, dense start can condense and heat up. The coarse-grained entropy counts one-particle distributions only, so it is not the thermodynamic entropy of a clustered fluid.",
-      "updated": "2026-12-04 00:47 EST"
+      "updated": "2026-12-04 02:11 EST"
     },
     "merge1": {
       "key": "merge1",
@@ -3634,6 +3961,10 @@
           "10x10x10"
         ],
         [
+          "Movie",
+          "300"
+        ],
+        [
           "Seed",
           "2026"
         ],
@@ -3644,7 +3975,43 @@
       ],
       "entropy_chart": "entropy.jpg",
       "movie": null,
-      "movies": [],
+      "movies": [
+        {
+          "file": "pm0.05_movie.mp4",
+          "label": "p_merge = 0.05",
+          "source": "merge1_pm0.05_movie.mp4"
+        },
+        {
+          "file": "pm0.15_movie.mp4",
+          "label": "p_merge = 0.15",
+          "source": "merge1_pm0.15_movie.mp4"
+        },
+        {
+          "file": "pm0.1_movie.mp4",
+          "label": "p_merge = 0.1",
+          "source": "merge1_pm0.1_movie.mp4"
+        },
+        {
+          "file": "pm0.25_movie.mp4",
+          "label": "p_merge = 0.25",
+          "source": "merge1_pm0.25_movie.mp4"
+        },
+        {
+          "file": "pm0.2_movie.mp4",
+          "label": "p_merge = 0.2",
+          "source": "merge1_pm0.2_movie.mp4"
+        },
+        {
+          "file": "pm0.3_movie.mp4",
+          "label": "p_merge = 0.3",
+          "source": "merge1_pm0.3_movie.mp4"
+        },
+        {
+          "file": "pm0_movie.mp4",
+          "label": "p_merge = 0",
+          "source": "merge1_pm0_movie.mp4"
+        }
+      ],
       "charts": [
         {
           "file": "overview.jpg",
@@ -3734,7 +4101,7 @@
       "results": "ent.py -- series summary: particles in a 3-D box\nSummary: MergeProbability series 0 to 0.3 at N0 = 5000: how the merging rate controls N(t), the cooling, and the long-term decline (slope) of the total entropy.\n---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----\n---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = p_merge ----",
       "explanation": "MergeProbability series 0 to 0.3 at N0 = 5000: how the merging rate controls N(t), the cooling, and the long-term decline (slope) of the total entropy.",
       "system_text": "This is a hard-sphere run with an inelastic, exothermic, merging or type-changing process. Kinetic energy can be removed or released in a collision; two particles may merge into one, and an A+A collision may turn both into B. The total entropy can fall, because S_pos and S_mom are totals proportional to N(t), and because a cooler momentum distribution has a smaller S_mom.",
-      "updated": "2026-12-04 00:47 EST"
+      "updated": "2026-12-04 02:11 EST"
     },
     "merge2": {
       "key": "merge2",
@@ -3803,6 +4170,10 @@
           "10x10x10"
         ],
         [
+          "Movie",
+          "300"
+        ],
+        [
           "Seed",
           "2026"
         ],
@@ -3813,7 +4184,53 @@
       ],
       "entropy_chart": "entropy.jpg",
       "movie": null,
-      "movies": [],
+      "movies": [
+        {
+          "file": "pm0.05_movie.mp4",
+          "label": "p_merge = 0.05",
+          "source": "merge2_pm0.05_movie.mp4"
+        },
+        {
+          "file": "pm0.15_movie.mp4",
+          "label": "p_merge = 0.15",
+          "source": "merge2_pm0.15_movie.mp4"
+        },
+        {
+          "file": "pm0.1_movie.mp4",
+          "label": "p_merge = 0.1",
+          "source": "merge2_pm0.1_movie.mp4"
+        },
+        {
+          "file": "pm0.25_movie.mp4",
+          "label": "p_merge = 0.25",
+          "source": "merge2_pm0.25_movie.mp4"
+        },
+        {
+          "file": "pm0.2_movie.mp4",
+          "label": "p_merge = 0.2",
+          "source": "merge2_pm0.2_movie.mp4"
+        },
+        {
+          "file": "pm0.35_movie.mp4",
+          "label": "p_merge = 0.35",
+          "source": "merge2_pm0.35_movie.mp4"
+        },
+        {
+          "file": "pm0.3_movie.mp4",
+          "label": "p_merge = 0.3",
+          "source": "merge2_pm0.3_movie.mp4"
+        },
+        {
+          "file": "pm0.4_movie.mp4",
+          "label": "p_merge = 0.4",
+          "source": "merge2_pm0.4_movie.mp4"
+        },
+        {
+          "file": "pm0_movie.mp4",
+          "label": "p_merge = 0",
+          "source": "merge2_pm0_movie.mp4"
+        }
+      ],
       "charts": [
         {
           "file": "overview.jpg",
@@ -3903,7 +4320,7 @@
       "results": "ent.py -- series summary: particles in a 3-D box\nSummary: MergeProbability series 0 to 0.4 at N0 = 5000: how the merging rate controls N(t), the cooling, and the long-term decline (slope) of the total entropy.\n---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----\n---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = p_merge ----",
       "explanation": "MergeProbability series 0 to 0.4 at N0 = 5000: how the merging rate controls N(t), the cooling, and the long-term decline (slope) of the total entropy.",
       "system_text": "This is a hard-sphere run with an inelastic, exothermic, merging or type-changing process. Kinetic energy can be removed or released in a collision; two particles may merge into one, and an A+A collision may turn both into B. The total entropy can fall, because S_pos and S_mom are totals proportional to N(t), and because a cooler momentum distribution has a smaller S_mom.",
-      "updated": "2026-12-04 00:47 EST"
+      "updated": "2026-12-04 02:11 EST"
     }
   }
 }

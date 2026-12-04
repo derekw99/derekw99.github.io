@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   // Bump ASSET_VER (and the ?v= query on script/css in index.html) on every asset edit.
-  var ASSET_VER = "20261204a";
+  var ASSET_VER = "20261204b";
   var SYSTEMS = [
     { id: "elastic",   name: "Elastic Collision" },
     { id: "inelastic", name: "Inelastic Collision" },
@@ -94,7 +94,9 @@
     if (!movies.length) {
       pick.hidden = true;
       vid.hidden = true;
+      vid.pause();
       vid.removeAttribute("src");
+      vid.removeAttribute("data-src");
       ph.hidden = false;
     } else {
       ph.hidden = true;
@@ -110,9 +112,18 @@
       }
       if (cur.movie < 0 || cur.movie >= movies.length) cur.movie = 0;
       var src = caseUrl(c, movies[cur.movie].file);
+      vid.muted = true;
+      vid.loop = true;
+      vid.autoplay = true;
+      vid.setAttribute("muted", "");
+      vid.setAttribute("loop", "");
+      vid.setAttribute("autoplay", "");
+      vid.setAttribute("playsinline", "");
       if (vid.getAttribute("data-src") !== src) {
         vid.setAttribute("data-src", src);
         vid.src = src;
+        var playp = vid.play();
+        if (playp && playp.catch) playp.catch(function () {});
       }
     }
 

@@ -31,6 +31,9 @@ VelocityRange = 8            # wide enough for the heating cases
 ConvergenceFraction = 0.99
 PlateauWindow = 0.2
 SlopeWindow   = 0.5          # slope fitted over t = 200 .. 400
+Movie        = 300           # 3-D rotating movie of run 1 (300 frames)
+MovieView    = 3d
+MovieRotate  = 360
 
 Seed         = 2026
 Runs         = 2

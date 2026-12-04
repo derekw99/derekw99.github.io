@@ -27,6 +27,9 @@ EntropyVariable = momentum   # momentum (default, p = m v) | velocity (mass-scal
 VelocityBins = 40            # histogram bins per momentum component
 VelocityRange = 5            # histogram spans +/- 5 sqrt(m kT0) (momentum) or 5 sqrt(kT0/m) (velocity)
 ConvergenceFraction = 0.99   # convergence time: reach and stay above 99% of the entropy rise
+Movie        = 300           # 3-D rotating movie of run 1 (300 frames)
+MovieView    = 3d
+MovieRotate  = 360
 
 Seed         = 12345
 Runs         = 10            # ensemble average over Runs seeds (Seed, Seed+1, ...)

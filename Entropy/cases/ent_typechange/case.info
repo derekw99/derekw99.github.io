@@ -1,6 +1,6 @@
 # ent.py -- series summary: particles in a 3-D box
 # input file: ent_typechange.inp
-# written: 2026-11-21 11:53:11 EST
+# written: 2026-12-04 01:11:59 EST
 # Summary: TypeChange = 1: InelasticProbability series 0.02, 0.1, 0.3 at N = 2000, an inelastic collision (EnergyChange = -0.05) is possible only between two A particles and turns both into B (A+A -> B+B, one way, v6.1); S_mix rises from 0 towards N ln 2 and falls again as A is depleted, faster for larger probability.
 #
 # ---- parameters ----
@@ -32,7 +32,7 @@
 #   AFitModel = both
 #   SlopeWindow = 0.5
 #   PlotBlock = 1
-#   Movie = 0
+#   Movie = 300
 #   MovieView = 3d
 #   MovieRotate = 360
 #   Seed = 2026
@@ -42,9 +42,10 @@
 #   Engine = auto
 #   NeighborCell = auto
 #   Debug = no
+#   Publish = no
 #   series: InelasticProbability = 0.02, 0.1, 0.3   (curves: InelasticProbability)
 #   engine = numba
-#   timing (version 6.5): host grok-bot-vm-447813250 (Linux x86_64, 8 logical CPUs; Python 3.13.5, numba 0.68.1, 8 threads available); engine numba (compiled), single-threaded; all cases 2026-11-21 11:53:04 EST -> 2026-11-21 11:53:07 EST, 2.9 s (column wall_s = per case; per-run details in the per-case files)
+#   timing (version 6.5): host grok-bot-vm-447813250 (Linux x86_64, 8 logical CPUs; Python 3.13.5, numba 0.68.1, 8 threads available); engine numba (compiled), single-threaded; all cases 2026-12-04 01:11:07 EST -> 2026-12-04 01:11:55 EST, 48.4 s (column wall_s = per case; per-run details in the per-case files)
 #
 # ---- per-case files (full header and time table) ----
 #   p_inel=0.02                   : ent_typechange_pin0.02.info
@@ -54,9 +55,9 @@
 # ---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----
 #   KE_end/KE0, T_end, N_end and the *_end/N0 entropies (S_mom: EntropyVariable = momentum) are ensemble means at t = TotalTime; wall_s is the wall-clock time for all runs of a case
 #    p_inel      N0  S_eq/N0 Spos_pl/N0 t_conv_pos  t_reach t_conv_tot    dSpos/dt       +/-    dStot/dt       +/- dStot/dt/N0        a_exp       +/-        a_lin       +/-  pair_coll KE_end/KE0    T_end    N_end E_int/KE0 Spos_end/N0 S_mom_end/N0 Smix_end/N0 Stot_end/N0       T0  wall_s
-       0.02    2000   6.6221     6.6261         62       58        258    +0.04051      0.05      +0.821     0.012  +0.0004105  +3.6253e-05  5.14e-07  +3.6268e-05  5.07e-07      11129    0.99739   1.0013   2000.0    0.0000      6.6278       4.2567      0.4736     11.3581   1.0039     1.0
-        0.1    2000   6.6221     6.6238         62       62        184  -0.0004394     0.019     +0.2167       0.1  +0.0001084  +9.3673e-06  4.42e-06  +9.3727e-06  4.42e-06      11250    0.99239   0.9963   2000.0    0.0000      6.6191       4.2515      0.6917     11.5623   1.0039     0.9
-        0.3    2000   6.6221     6.6250         64       62        134    -0.03331     0.026     -0.4798       0.1  -0.0002399  -2.0940e-05  4.41e-06  -2.0942e-05  4.41e-06      11243    0.98895   0.9928   2000.0    0.0000      6.6135       4.2485      0.5545     11.4165   1.0039     0.9
+       0.02    2000   6.6221     6.6261         62       58        258    +0.04051      0.05      +0.821     0.012  +0.0004105  +3.6253e-05  5.14e-07  +3.6268e-05  5.07e-07      11129    0.99739   1.0013   2000.0    0.0000      6.6278       4.2567      0.4736     11.3581   1.0039    16.4
+        0.1    2000   6.6221     6.6238         62       62        184  -0.0004394     0.019     +0.2167       0.1  +0.0001084  +9.3673e-06  4.42e-06  +9.3727e-06  4.42e-06      11250    0.99239   0.9963   2000.0    0.0000      6.6191       4.2515      0.6917     11.5623   1.0039    16.0
+        0.3    2000   6.6221     6.6250         64       62        134    -0.03331     0.026     -0.4798       0.1  -0.0002399  -2.0940e-05  4.41e-06  -2.0942e-05  4.41e-06      11243    0.98895   0.9928   2000.0    0.0000      6.6135       4.2485      0.5545     11.4165   1.0039    15.9
 #
 # ---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = p_inel ----
 #   models through the origin (version 6.3; no intercept, a ~ 0 at x = 0; AFitModel = both): (A) linear: a = c1 x; (B) quadratic: a = c1 x + c2 x^2

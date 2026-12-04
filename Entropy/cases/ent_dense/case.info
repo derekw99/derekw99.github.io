@@ -1,6 +1,6 @@
-# ent.py (version 6.6) -- coarse-grained entropy, temperature and KE vs time, particles in a 3-D box
+# ent.py (version 6.8) -- coarse-grained entropy, temperature and KE vs time, particles in a 3-D box
 # input file: ent_dense.inp
-# written: 2026-11-21 11:52:20 EST
+# written: 2026-12-04 01:10:41 EST
 # Summary: Dense gas (N = 1000, R = 1.5, mean free path ~25) where particle-particle collisions matter; all particles start with the same speed, so collisions must build the Maxwellian.
 #
 # ---- parameters ----
@@ -32,7 +32,7 @@
 #   AFitModel = both
 #   SlopeWindow = 0.5
 #   PlotBlock = 1
-#   Movie = 0
+#   Movie = 300
 #   MovieView = 3d
 #   MovieRotate = 360
 #   Seed = 2026
@@ -42,6 +42,8 @@
 #   Engine = auto
 #   NeighborCell = auto
 #   Debug = no
+#   Publish = no
+#   movie of run 1 (Movie = 300 frames, MovieView = 3d: 3-D perspective view, camera turns 360 deg): ent_dense_movie.mp4
 #
 # ---- physics (N0 = 1000) ----
 #   number density n = N/V            = 0.001
@@ -65,12 +67,12 @@
 #   momentum components outside the histogram range (max over samples) = 0.00e+00
 #   all particles inside box at end   = True
 #   |P| start, end (run 1)            = 4.292e-14, 5.506e+01  (walls exchange momentum with the gas)
-#   wall-clock time                   = 0.44 s
+#   wall-clock time                   = 12.67 s
 #
 # ---- timing (wall clock, local time; not part of the physics: differs from run to run) ----
 #   host grok-bot-vm-447813250 (Linux x86_64, 8 logical CPUs; Python 3.13.5, numba 0.68.1, 8 threads available); engine numba (compiled), single-threaded
-#   run 1: start 2026-11-21 11:52:20 EST, end 2026-11-21 11:52:20 EST, wall 0.44 s (of which 0.43 s in the time loop);  539116 events (42318 particle-particle collisions, 26560 wall, 466181 cell crossings): 0.795 us per event, 10.132 us per collision
-#   case total: 0.46 s (2026-11-21 11:52:20 EST -> 2026-11-21 11:52:20 EST): runs 0.44 s (mean 0.44 s per run), equilibrium sampling and analysis 0.02 s; charts are drawn afterwards and not included
+#   run 1: start 2026-12-04 01:10:28 EST, end 2026-12-04 01:10:29 EST, wall 0.48 s (of which 0.47 s in the time loop);  539116 events (42318 particle-particle collisions, 26560 wall, 466181 cell crossings): 0.874 us per event, 11.132 us per collision
+#   case total: 12.69 s (2026-12-04 01:10:28 EST -> 2026-12-04 01:10:41 EST): runs 0.48 s (mean 0.48 s per run), movie rendering 12.19 s, equilibrium sampling and analysis 0.02 s; charts are drawn afterwards and not included
 #
 # ---- entropies at the start and at the end (totals; in brackets per initial particle) ----
 #   S_pos  : 3870.89 -> 6368.36  (3.8709 -> 6.3684; change +2.4975)

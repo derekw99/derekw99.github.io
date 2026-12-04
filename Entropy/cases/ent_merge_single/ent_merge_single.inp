@@ -28,6 +28,9 @@ VelocityBins = 40
 VelocityRange = 5            # mass-scaled momentum w = p sqrt(m0/m): same width for every species
 TypeChange   = 1             # merging always makes a new species (Mk); stated here for clarity
 ConvergenceFraction = 0.99
+Movie        = 300           # 3-D rotating movie of run 1 (300 frames)
+MovieView    = 3d
+MovieRotate  = 360
 
 Seed         = 7
 Runs         = 3

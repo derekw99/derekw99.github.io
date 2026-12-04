@@ -32,6 +32,9 @@ ConvergenceFraction = 0.99
 PlateauWindow = 0.2
 SlopeWindow   = 0.5          # slope fitted over t = 200 .. 400
 
-Movie        = 1000
+Movie        = 300
+MovieView    = 3d
+MovieRotate  = 360
+
 Seed         = 2026
 Runs         = 2
