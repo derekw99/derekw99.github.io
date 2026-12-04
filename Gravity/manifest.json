@@ -1,0 +1,242 @@
+[
+ {
+  "folder": "Helium",
+  "title": "Helium",
+  "systems": [
+   {
+    "key": "Helium-helium1",
+    "name": "helium1",
+    "n": 3,
+    "years": 100.0
+   },
+   {
+    "key": "Helium-helium2",
+    "name": "helium2",
+    "n": 3,
+    "years": 100.0
+   },
+   {
+    "key": "Helium-helium3",
+    "name": "helium3",
+    "n": 3,
+    "years": 100.0
+   },
+   {
+    "key": "Helium-helium4",
+    "name": "helium4",
+    "n": 3,
+    "years": 100.0
+   },
+   {
+    "key": "Helium-helium5",
+    "name": "helium5",
+    "n": 3,
+    "years": 100.0
+   }
+  ]
+ },
+ {
+  "folder": "Helium2",
+  "title": "Helium2",
+  "systems": [
+   {
+    "key": "Helium2-helium1",
+    "name": "helium1",
+    "n": 3,
+    "years": 100.0
+   },
+   {
+    "key": "Helium2-helium2",
+    "name": "helium2",
+    "n": 3,
+    "years": 100.0
+   },
+   {
+    "key": "Helium2-helium3",
+    "name": "helium3",
+    "n": 3,
+    "years": 100.0
+   },
+   {
+    "key": "Helium2-helium4",
+    "name": "helium4",
+    "n": 3,
+    "years": 100.0
+   },
+   {
+    "key": "Helium2-helium5",
+    "name": "helium5",
+    "n": 3,
+    "years": 100.0
+   }
+  ]
+ },
+ {
+  "folder": "Helium3",
+  "title": "Helium3",
+  "systems": [
+   {
+    "key": "Helium3-helium1",
+    "name": "helium1",
+    "n": 3,
+    "years": 100.0
+   },
+   {
+    "key": "Helium3-helium2",
+    "name": "helium2",
+    "n": 3,
+    "years": 100.0
+   },
+   {
+    "key": "Helium3-helium3",
+    "name": "helium3",
+    "n": 3,
+    "years": 100.0
+   },
+   {
+    "key": "Helium3-helium4",
+    "name": "helium4",
+    "n": 3,
+    "years": 250.0
+   },
+   {
+    "key": "Helium3-helium5",
+    "name": "helium5",
+    "n": 3,
+    "years": 100.0
+   }
+  ]
+ },
+ {
+  "folder": "BinaryS",
+  "title": "BinaryS",
+  "systems": [
+   {
+    "key": "BinaryS-BinaryS1",
+    "name": "BinaryS1",
+    "n": 3,
+    "years": 500.0
+   },
+   {
+    "key": "BinaryS-BinaryS2",
+    "name": "BinaryS2",
+    "n": 4,
+    "years": 500.0
+   },
+   {
+    "key": "BinaryS-BinaryS3",
+    "name": "BinaryS3",
+    "n": 4,
+    "years": 500.0
+   }
+  ]
+ },
+ {
+  "folder": "BinaryP4",
+  "title": "BinaryP4",
+  "systems": [
+   {
+    "key": "BinaryP4-BinaryP4-1",
+    "name": "BinaryP4-1",
+    "n": 4,
+    "years": 500.0
+   },
+   {
+    "key": "BinaryP4-BinaryP4-2",
+    "name": "BinaryP4-2",
+    "n": 4,
+    "years": 500.0
+   },
+   {
+    "key": "BinaryP4-BinaryP4-3",
+    "name": "BinaryP4-3",
+    "n": 4,
+    "years": 10000.0
+   },
+   {
+    "key": "BinaryP4-BinaryP4-4",
+    "name": "BinaryP4-4",
+    "n": 4,
+    "years": 10000.0
+   },
+   {
+    "key": "BinaryP4-BinaryP4-5",
+    "name": "BinaryP4-5",
+    "n": 4,
+    "years": 10050.0
+   }
+  ]
+ },
+ {
+  "folder": "Solar-Inner",
+  "title": "Solar-Inner",
+  "systems": [
+   {
+    "key": "Solar-Inner-Solar-Inner10",
+    "name": "Solar-Inner10",
+    "n": 10,
+    "years": 1000.0
+   }
+  ]
+ },
+ {
+  "folder": "Solar-Invader",
+  "title": "Solar-Invader",
+  "systems": [
+   {
+    "key": "Solar-Invader-Solar-Invader10",
+    "name": "Solar-Invader10",
+    "n": 10,
+    "years": 1300.0
+   }
+  ]
+ },
+ {
+  "folder": "Solar2-Invader",
+  "title": "Solar2-Invader",
+  "systems": [
+   {
+    "key": "Solar2-Invader-Solar2-Invader",
+    "name": "Solar2-Invader",
+    "n": 4,
+    "years": 500.0
+   }
+  ]
+ },
+ {
+  "folder": "nibiru",
+  "title": "nibiru",
+  "systems": [
+   {
+    "key": "nibiru-nibiru1",
+    "name": "nibiru1",
+    "n": 10,
+    "years": 1000.0
+   },
+   {
+    "key": "nibiru-nibiru2",
+    "name": "nibiru2",
+    "n": 10,
+    "years": 3000.0
+   },
+   {
+    "key": "nibiru-nibiru3",
+    "name": "nibiru3",
+    "n": 10,
+    "years": 6000.0
+   }
+  ]
+ },
+ {
+  "folder": "rand50",
+  "title": "rand50",
+  "systems": [
+   {
+    "key": "rand50-rand50",
+    "name": "rand50",
+    "n": 50,
+    "years": 100.0
+   }
+  ]
+ }
+]

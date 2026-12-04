@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gravity</title>
+  <meta name="description" content="N-body gravity simulations by Huangxin (Derek) Wang: movies from four views, kinetic energy history and descriptions.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css?v=649bfe5fc0">
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div>
+        <h1><a href="./">Gravity</a></h1>
+        <p class="byline">Huangxin (Derek) Wang &middot; <a href="../">Home</a> &middot; <a href="./">All cases</a></p>
+      </div>
+      <p class="lede">N-body gravity in astronomical units: each case shows four movies, energy charts and a description.</p>
+    </div>
+  </header>
+
+<div class="layout">
+<details class="sidebar" open id="side"><summary>Cases studied</summary>
+<a class="home current" href="./">Overview</a>
+<h3>Helium</h3><ul>
+<li><a href="Helium-helium1.html">helium1 <small>N=3</small></a></li>
+<li><a href="Helium-helium2.html">helium2 <small>N=3</small></a></li>
+<li><a href="Helium-helium3.html">helium3 <small>N=3</small></a></li>
+<li><a href="Helium-helium4.html">helium4 <small>N=3</small></a></li>
+<li><a href="Helium-helium5.html">helium5 <small>N=3</small></a></li>
+</ul>
+<h3>Helium2</h3><ul>
+<li><a href="Helium2-helium1.html">helium1 <small>N=3</small></a></li>
+<li><a href="Helium2-helium2.html">helium2 <small>N=3</small></a></li>
+<li><a href="Helium2-helium3.html">helium3 <small>N=3</small></a></li>
+<li><a href="Helium2-helium4.html">helium4 <small>N=3</small></a></li>
+<li><a href="Helium2-helium5.html">helium5 <small>N=3</small></a></li>
+</ul>
+<h3>Helium3</h3><ul>
+<li><a href="Helium3-helium1.html">helium1 <small>N=3</small></a></li>
+<li><a href="Helium3-helium2.html">helium2 <small>N=3</small></a></li>
+<li><a href="Helium3-helium3.html">helium3 <small>N=3</small></a></li>
+<li><a href="Helium3-helium4.html">helium4 <small>N=3</small></a></li>
+<li><a href="Helium3-helium5.html">helium5 <small>N=3</small></a></li>
+</ul>
+<h3>BinaryS</h3><ul>
+<li><a href="BinaryS-BinaryS1.html">BinaryS1 <small>N=3</small></a></li>
+<li><a href="BinaryS-BinaryS2.html">BinaryS2 <small>N=4</small></a></li>
+<li><a href="BinaryS-BinaryS3.html">BinaryS3 <small>N=4</small></a></li>
+</ul>
+<h3>BinaryP4</h3><ul>
+<li><a href="BinaryP4-BinaryP4-1.html">BinaryP4-1 <small>N=4</small></a></li>
+<li><a href="BinaryP4-BinaryP4-2.html">BinaryP4-2 <small>N=4</small></a></li>
+<li><a href="BinaryP4-BinaryP4-3.html">BinaryP4-3 <small>N=4</small></a></li>
+<li><a href="BinaryP4-BinaryP4-4.html">BinaryP4-4 <small>N=4</small></a></li>
+<li><a href="BinaryP4-BinaryP4-5.html">BinaryP4-5 <small>N=4</small></a></li>
+</ul>
+<h3>Solar-Inner</h3><ul>
+<li><a href="Solar-Inner-Solar-Inner10.html">Solar-Inner10 <small>N=10</small></a></li>
+</ul>
+<h3>Solar-Invader</h3><ul>
+<li><a href="Solar-Invader-Solar-Invader10.html">Solar-Invader10 <small>N=10</small></a></li>
+</ul>
+<h3>Solar2-Invader</h3><ul>
+<li><a href="Solar2-Invader-Solar2-Invader.html">Solar2-Invader <small>N=4</small></a></li>
+</ul>
+<h3>nibiru</h3><ul>
+<li><a href="nibiru-nibiru1.html">nibiru1 <small>N=10</small></a></li>
+<li><a href="nibiru-nibiru2.html">nibiru2 <small>N=10</small></a></li>
+<li><a href="nibiru-nibiru3.html">nibiru3 <small>N=10</small></a></li>
+</ul>
+<h3>rand50</h3><ul>
+<li><a href="rand50-rand50.html">rand50 <small>N=50</small></a></li>
+</ul>
+</details>
+<script>if (window.matchMedia('(max-width: 900px)').matches) document.getElementById('side').removeAttribute('open');</script>
+<main class="content"><section class="panel"><h2>Gravity: N-body simulations</h2>
+<p>Each case is a small gravitational system - a &quot;helium atom&quot; made of a sun and two planets, binary stars with planets, the Solar System with an intruder, a random 50-body cluster - integrated with Newton&#x27;s law of gravity in astronomical units (distance in AU, time in years, mass in solar masses, so G = 39.49734 AU³ M☉⁻¹ yr⁻²).</p>
+<p>Every case page shows four movies that play and loop on their own - an oblique 3-D view and the views along the x, y and z axes - followed by the charts (the kinetic-energy history first, then the energy balance, the full trajectories and each body&#x27;s distance from the centre of mass) and a description of the setup and of what happens.</p>
+<p>Pick a case in the sidebar. The programs, inputs and a programming note are in the private <code>derekw99/Gravity</code> repository; <code>python3 run.py &lt;case&gt;</code> reruns a case and republishes its page.</p></section>
+<section class="panel"><h2>Helium</h2>
+<p>A gravitational analogue of the helium atom: a heavy &quot;nucleus&quot; (1 M☉) with two lighter &quot;electrons&quot; E1 and E2 that start on opposite sides on circular-speed orbits, E1 at 5 AU and E2 at 10 AU, both moving counter-clockwise in the x-y plane. Unlike the real atom the two electrons <i>attract</i> each other, so the question is how strongly the electron-electron coupling disturbs the two Kepler orbits as the electron mass grows from 0.1 to 0.5 M☉.</p>
+<div class="cards">
+<a class="card" href="Helium-helium1.html"><img src="media/Helium-helium1/helium1_1_ke.png?v=d46deace11" alt="" loading="lazy"><div><b>helium1</b><small>N = 3 &middot; 100 yr</small></div></a>
+<a class="card" href="Helium-helium2.html"><img src="media/Helium-helium2/helium2_1_ke.png?v=346624447c" alt="" loading="lazy"><div><b>helium2</b><small>N = 3 &middot; 100 yr</small></div></a>
+<a class="card" href="Helium-helium3.html"><img src="media/Helium-helium3/helium3_1_ke.png?v=58e568f8aa" alt="" loading="lazy"><div><b>helium3</b><small>N = 3 &middot; 100 yr</small></div></a>
+<a class="card" href="Helium-helium4.html"><img src="media/Helium-helium4/helium4_1_ke.png?v=19139c3793" alt="" loading="lazy"><div><b>helium4</b><small>N = 3 &middot; 100 yr</small></div></a>
+<a class="card" href="Helium-helium5.html"><img src="media/Helium-helium5/helium5_1_ke.png?v=05245fcc26" alt="" loading="lazy"><div><b>helium5</b><small>N = 3 &middot; 100 yr</small></div></a>
+</div></section>
+<section class="panel"><h2>Helium2</h2>
+<p>The Helium setup with the outer electron moved in: nucleus 1 M☉, E1 starts at 5 AU and E2 at 6 AU on the opposite side, both with circular speed for their distance, in the x-y plane. The electrons are now much closer, so their mutual attraction matters far more than in the Helium case. Electron masses again run from 0.1 to 0.5 M☉.</p>
+<div class="cards">
+<a class="card" href="Helium2-helium1.html"><img src="media/Helium2-helium1/helium1_1_ke.png?v=38903e475c" alt="" loading="lazy"><div><b>helium1</b><small>N = 3 &middot; 100 yr</small></div></a>
+<a class="card" href="Helium2-helium2.html"><img src="media/Helium2-helium2/helium2_1_ke.png?v=bd6e483a91" alt="" loading="lazy"><div><b>helium2</b><small>N = 3 &middot; 100 yr</small></div></a>
+<a class="card" href="Helium2-helium3.html"><img src="media/Helium2-helium3/helium3_1_ke.png?v=1cfd1e3a07" alt="" loading="lazy"><div><b>helium3</b><small>N = 3 &middot; 100 yr</small></div></a>
+<a class="card" href="Helium2-helium4.html"><img src="media/Helium2-helium4/helium4_1_ke.png?v=9b09303e46" alt="" loading="lazy"><div><b>helium4</b><small>N = 3 &middot; 100 yr</small></div></a>
+<a class="card" href="Helium2-helium5.html"><img src="media/Helium2-helium5/helium5_1_ke.png?v=0b86993ab9" alt="" loading="lazy"><div><b>helium5</b><small>N = 3 &middot; 100 yr</small></div></a>
+</div></section>
+<section class="panel"><h2>Helium3</h2>
+<p>A test of symmetry and stability. Nucleus 1 M☉ and two electrons of 0.5 M☉ each, started at the <i>same</i> distance (5 AU) on opposite sides with opposite velocities, so that the exact solution keeps them diametrically opposite on one circle. helium1 is the perfectly symmetric start; helium2-helium4 break the symmetry by a tiny amount (1 %, 0.1 % in speed, 0.1 % in position) to see whether the symmetric configuration is stable. helium5 is the 5 AU / 6 AU start of Helium2/helium5 for comparison.</p>
+<div class="cards">
+<a class="card" href="Helium3-helium1.html"><img src="media/Helium3-helium1/helium1_1_ke.png?v=b32578a8ed" alt="" loading="lazy"><div><b>helium1</b><small>N = 3 &middot; 100 yr</small></div></a>
+<a class="card" href="Helium3-helium2.html"><img src="media/Helium3-helium2/helium2_1_ke.png?v=df07c1c8db" alt="" loading="lazy"><div><b>helium2</b><small>N = 3 &middot; 100 yr</small></div></a>
+<a class="card" href="Helium3-helium3.html"><img src="media/Helium3-helium3/helium3_1_ke.png?v=c73bc6d207" alt="" loading="lazy"><div><b>helium3</b><small>N = 3 &middot; 100 yr</small></div></a>
+<a class="card" href="Helium3-helium4.html"><img src="media/Helium3-helium4/helium4_1_ke.png?v=b7ac6e70b9" alt="" loading="lazy"><div><b>helium4</b><small>N = 3 &middot; 250 yr</small></div></a>
+<a class="card" href="Helium3-helium5.html"><img src="media/Helium3-helium5/helium5_1_ke.png?v=285e922c16" alt="" loading="lazy"><div><b>helium5</b><small>N = 3 &middot; 100 yr</small></div></a>
+</div></section>
+<section class="panel"><h2>BinaryS</h2>
+<p>A binary star of two equal suns (1 M☉ each) 10 AU apart on a circular orbit around their common centre (period about 22 years), with one or two light planets. The goal is to find stable planet orbits of the two classic types:</p>
+<div class="cards">
+<a class="card" href="BinaryS-BinaryS1.html"><img src="media/BinaryS-BinaryS1/BinaryS1_1_ke.png?v=ccd26da8c4" alt="" loading="lazy"><div><b>BinaryS1</b><small>N = 3 &middot; 500 yr</small></div></a>
+<a class="card" href="BinaryS-BinaryS2.html"><img src="media/BinaryS-BinaryS2/BinaryS2_1_ke.png?v=d5602ceae4" alt="" loading="lazy"><div><b>BinaryS2</b><small>N = 4 &middot; 500 yr</small></div></a>
+<a class="card" href="BinaryS-BinaryS3.html"><img src="media/BinaryS-BinaryS3/BinaryS3_1_ke.png?v=bf44db7a6e" alt="" loading="lazy"><div><b>BinaryS3</b><small>N = 4 &middot; 500 yr</small></div></a>
+</div></section>
+<section class="panel"><h2>BinaryP4</h2>
+<p>A binary star (two 1 M☉ suns) with two planets on wide orbits around both stars (P-type), the two planetary orbits initially at 90° to each other: P1 (1e-4 M☉) in the binary plane and P2 (5e-5 M☉) on a polar orbit. The question posed in the folder notes: do the two planets end up in the same plane, and does angular momentum flow from the planets to the binary?</p>
+<div class="cards">
+<a class="card" href="BinaryP4-BinaryP4-1.html"><img src="media/BinaryP4-BinaryP4-1/BinaryP4-1_1_ke.png?v=f192d9b1f1" alt="" loading="lazy"><div><b>BinaryP4-1</b><small>N = 4 &middot; 500 yr</small></div></a>
+<a class="card" href="BinaryP4-BinaryP4-2.html"><img src="media/BinaryP4-BinaryP4-2/BinaryP4-2_1_ke.png?v=3129b88991" alt="" loading="lazy"><div><b>BinaryP4-2</b><small>N = 4 &middot; 500 yr</small></div></a>
+<a class="card" href="BinaryP4-BinaryP4-3.html"><img src="media/BinaryP4-BinaryP4-3/BinaryP4-3_1_ke.png?v=8565132b28" alt="" loading="lazy"><div><b>BinaryP4-3</b><small>N = 4 &middot; 10000 yr</small></div></a>
+<a class="card" href="BinaryP4-BinaryP4-4.html"><img src="media/BinaryP4-BinaryP4-4/BinaryP4-4_1_ke.png?v=fa8e5b2a1e" alt="" loading="lazy"><div><b>BinaryP4-4</b><small>N = 4 &middot; 10000 yr</small></div></a>
+<a class="card" href="BinaryP4-BinaryP4-5.html"><img src="media/BinaryP4-BinaryP4-5/BinaryP4-5_1_ke.png?v=dad12f3772" alt="" loading="lazy"><div><b>BinaryP4-5</b><small>N = 4 &middot; 10050 yr</small></div></a>
+</div></section>
+<section class="panel"><h2>Solar-Inner</h2>
+<p>The Sun and the eight planets on circular, coplanar orbits at their real distances and masses, plus an extra &quot;Planet X&quot; of 1e-5 M☉ (about three Earth masses) placed among the inner planets at 3 AU on an inclined, faster-than-circular orbit. Run for 1,000 years.</p>
+<div class="cards">
+<a class="card" href="Solar-Inner-Solar-Inner10.html"><img src="media/Solar-Inner-Solar-Inner10/Solar-Inner10_1_ke.png?v=464ba8351f" alt="" loading="lazy"><div><b>Solar-Inner10</b><small>N = 10 &middot; 1000 yr</small></div></a>
+</div></section>
+<section class="panel"><h2>Solar-Invader</h2>
+<p>The Solar System (Sun and eight planets on circular coplanar orbits) visited by an invader: Planet X of 3e-4 M☉ (about Saturn&#x27;s mass) starting at 100 AU, moving 1.2 times faster than a circular orbit there, with velocity components out of the plane. Run for 1,300 years.</p>
+<div class="cards">
+<a class="card" href="Solar-Invader-Solar-Invader10.html"><img src="media/Solar-Invader-Solar-Invader10/Solar-Invader10_1_ke.png?v=c5c5b224c0" alt="" loading="lazy"><div><b>Solar-Invader10</b><small>N = 10 &middot; 1300 yr</small></div></a>
+</div></section>
+<section class="panel"><h2>Solar2-Invader</h2>
+<p>A small inner system - the Sun, Mercury and Venus - invaded by a heavy Planet X of 8.46e-3 M☉ (about nine Jupiter masses) on an eccentric orbit from 3 AU, tilted out of the plane. Run for 500 years.</p>
+<div class="cards">
+<a class="card" href="Solar2-Invader-Solar2-Invader.html"><img src="media/Solar2-Invader-Solar2-Invader/Solar2-Invader_1_ke.png?v=1b25646d5e" alt="" loading="lazy"><div><b>Solar2-Invader</b><small>N = 4 &middot; 500 yr</small></div></a>
+</div></section>
+<section class="panel"><h2>nibiru</h2>
+<p>The Solar System (Sun and eight planets, circular coplanar orbits) with a bound &quot;Nibiru&quot;-like Planet X of 3e-4 M☉ (about Saturn&#x27;s mass) on a long, eccentric orbit that reaches in to the region of Uranus and Neptune. The three runs differ in Planet X&#x27;s starting velocity and height above the plane, and in length (1,000, 3,000 and 6,000 years).</p>
+<div class="cards">
+<a class="card" href="nibiru-nibiru1.html"><img src="media/nibiru-nibiru1/nibiru1_1_ke.png?v=a994bfc9ee" alt="" loading="lazy"><div><b>nibiru1</b><small>N = 10 &middot; 1000 yr</small></div></a>
+<a class="card" href="nibiru-nibiru2.html"><img src="media/nibiru-nibiru2/nibiru2_1_ke.png?v=5d882bcc07" alt="" loading="lazy"><div><b>nibiru2</b><small>N = 10 &middot; 3000 yr</small></div></a>
+<a class="card" href="nibiru-nibiru3.html"><img src="media/nibiru-nibiru3/nibiru3_1_ke.png?v=07b223ea8a" alt="" loading="lazy"><div><b>nibiru3</b><small>N = 10 &middot; 6000 yr</small></div></a>
+</div></section>
+<section class="panel"><h2>rand50</h2>
+<p>A cold, random cluster of 50 bodies with masses between 0.01 and 0.1 M☉ (2.9 M☉ in total), placed at random in a cube about 50 AU across and given small random velocities. There is no central star: this is the classic &quot;cold collapse&quot; of a self-gravitating cluster.</p>
+<div class="cards">
+<a class="card" href="rand50-rand50.html"><img src="media/rand50-rand50/rand50_1_ke.png?v=b5a2a4ac47" alt="" loading="lazy"><div><b>rand50</b><small>N = 50 &middot; 100 yr</small></div></a>
+</div></section>
+</main></div>
+</body>
+</html>
