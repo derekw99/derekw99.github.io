@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gravity - Solar2-Invader / Solar2-Invader</title>
-  <meta name="description" content="N-body gravity simulation Solar2-Invader / Solar2-Invader: movies, kinetic energy history and description.">
+  <meta name="description" content="N-body gravity simulation Solar2-Invader / Solar2-Invader: movies, kinetic energy history, spectrum and description.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css?v=649bfe5fc0">
 </head>
@@ -15,7 +15,7 @@
         <h1><a href="./">Gravity</a></h1>
         <p class="byline">Huangxin (Derek) Wang &middot; <a href="../">Home</a> &middot; <a href="./">All cases</a></p>
       </div>
-      <p class="lede">N-body gravity in astronomical units: each case shows four movies, energy charts and a description.</p>
+      <p class="lede">N-body gravity in astronomical units: each case shows four movies, energy charts (kinetic energy beside its spectrum) and a description.</p>
     </div>
   </header>
 
@@ -72,6 +72,9 @@
 <h3>rand50</h3><ul>
 <li><a href="rand50-rand50.html">rand50 <small>N=50</small></a></li>
 </ul>
+<h3>Rand100</h3><ul>
+<li><a href="Rand100-Rand100-100.html">Rand100-100 <small>N=100</small></a></li>
+</ul>
 </details>
 <script>if (window.matchMedia('(max-width: 900px)').matches) document.getElementById('side').removeAttribute('open');</script>
 <main class="content">
@@ -84,9 +87,16 @@
 </section>
 <section class="charts">
 <figure class=""><a href="media/Solar2-Invader-Solar2-Invader/Solar2-Invader_1_ke.png?v=1b25646d5e" target="_blank" rel="noopener"><img src="media/Solar2-Invader-Solar2-Invader/Solar2-Invader_1_ke.png?v=1b25646d5e" alt="Kinetic energy history" loading="lazy"></a><figcaption>Kinetic energy history</figcaption></figure>
+<figure class=""><a href="media/Solar2-Invader-Solar2-Invader/Solar2-Invader_1_spectrum.png?v=0b2417732b" target="_blank" rel="noopener"><img src="media/Solar2-Invader-Solar2-Invader/Solar2-Invader_1_spectrum.png?v=0b2417732b" alt="Kinetic energy spectrum" loading="lazy"></a><figcaption>Kinetic energy spectrum</figcaption></figure>
 <figure class=""><a href="media/Solar2-Invader-Solar2-Invader/Solar2-Invader_2_energy.png?v=9d842552e7" target="_blank" rel="noopener"><img src="media/Solar2-Invader-Solar2-Invader/Solar2-Invader_2_energy.png?v=9d842552e7" alt="Energy and energy error" loading="lazy"></a><figcaption>Energy and energy error</figcaption></figure>
 <figure class="wide"><a href="media/Solar2-Invader-Solar2-Invader/Solar2-Invader_3_orbits.png?v=7951bd8911" target="_blank" rel="noopener"><img src="media/Solar2-Invader-Solar2-Invader/Solar2-Invader_3_orbits.png?v=7951bd8911" alt="Trajectories in the three planes" loading="lazy"></a><figcaption>Trajectories in the three planes</figcaption></figure>
 <figure class=""><a href="media/Solar2-Invader-Solar2-Invader/Solar2-Invader_4_distance.png?v=fb6f3b0303" target="_blank" rel="noopener"><img src="media/Solar2-Invader-Solar2-Invader/Solar2-Invader_4_distance.png?v=fb6f3b0303" alt="Distance from the centre of mass" loading="lazy"></a><figcaption>Distance from the centre of mass</figcaption></figure>
+</section>
+<section class="panel" id="spectrum"><h2>Kinetic energy spectrum</h2>
+<p>The total kinetic energy of <b>Solar2-Invader / Solar2-Invader</b> was linearly detrended, Hann-windowed and transformed with a real FFT (25001 samples, Δt = 0.02 yr). Frequency is in 1/yr; the spectrum is plotted on log–log axes.</p>
+<p><b>Dominant peaks.</b> The strongest peak is at f = 0.312 /yr (period 3.21 yr), matching P of PlanetX around Sun. Further peaks: f = 0.624 /yr (period 1.6 yr), matching 2/P of PlanetX around Sun; f = 0.936 /yr (period 1.07 yr); f = 1.25 /yr (period 0.802 yr); f = 1.56 /yr (period 0.641 yr), matching P of Venus around Sun.</p>
+<p><b>Low-frequency shape.</b> Below 0.154 /yr the spectrum is falling, roughly 1/f-like (fitted slope α ≈ -1.63, P(f) ∝ f^α, r² = 0.40).</p>
+<p><b>High-frequency trend.</b> Not enough of a clean high-frequency band to fit a power law.</p>
 </section>
 <section class="panel"><h2>Description</h2>
 <p>The heavy invader dominates the planets&#x27; motion: their orbits are no longer recognisable after a few Planet X passages, but in 500 years neither planet collides with the Sun (the merge distance is about 0.003 AU) nor escapes. A useful stress test for the integrator: the relative energy error stays near 1e-5 despite the close encounters.</p>

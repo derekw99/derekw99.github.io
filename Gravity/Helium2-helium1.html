@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gravity - Helium2 / helium1</title>
-  <meta name="description" content="N-body gravity simulation Helium2 / helium1: movies, kinetic energy history and description.">
+  <meta name="description" content="N-body gravity simulation Helium2 / helium1: movies, kinetic energy history, spectrum and description.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css?v=649bfe5fc0">
 </head>
@@ -15,7 +15,7 @@
         <h1><a href="./">Gravity</a></h1>
         <p class="byline">Huangxin (Derek) Wang &middot; <a href="../">Home</a> &middot; <a href="./">All cases</a></p>
       </div>
-      <p class="lede">N-body gravity in astronomical units: each case shows four movies, energy charts and a description.</p>
+      <p class="lede">N-body gravity in astronomical units: each case shows four movies, energy charts (kinetic energy beside its spectrum) and a description.</p>
     </div>
   </header>
 
@@ -72,6 +72,9 @@
 <h3>rand50</h3><ul>
 <li><a href="rand50-rand50.html">rand50 <small>N=50</small></a></li>
 </ul>
+<h3>Rand100</h3><ul>
+<li><a href="Rand100-Rand100-100.html">Rand100-100 <small>N=100</small></a></li>
+</ul>
 </details>
 <script>if (window.matchMedia('(max-width: 900px)').matches) document.getElementById('side').removeAttribute('open');</script>
 <main class="content">
@@ -84,9 +87,16 @@
 </section>
 <section class="charts">
 <figure class=""><a href="media/Helium2-helium1/helium1_1_ke.png?v=38903e475c" target="_blank" rel="noopener"><img src="media/Helium2-helium1/helium1_1_ke.png?v=38903e475c" alt="Kinetic energy history" loading="lazy"></a><figcaption>Kinetic energy history</figcaption></figure>
+<figure class=""><a href="media/Helium2-helium1/helium1_1_spectrum.png?v=595acb1f0f" target="_blank" rel="noopener"><img src="media/Helium2-helium1/helium1_1_spectrum.png?v=595acb1f0f" alt="Kinetic energy spectrum" loading="lazy"></a><figcaption>Kinetic energy spectrum</figcaption></figure>
 <figure class=""><a href="media/Helium2-helium1/helium1_2_energy.png?v=aba867eccd" target="_blank" rel="noopener"><img src="media/Helium2-helium1/helium1_2_energy.png?v=aba867eccd" alt="Energy and energy error" loading="lazy"></a><figcaption>Energy and energy error</figcaption></figure>
 <figure class="wide"><a href="media/Helium2-helium1/helium1_3_orbits.png?v=31be782ac7" target="_blank" rel="noopener"><img src="media/Helium2-helium1/helium1_3_orbits.png?v=31be782ac7" alt="Trajectories in the three planes" loading="lazy"></a><figcaption>Trajectories in the three planes</figcaption></figure>
 <figure class=""><a href="media/Helium2-helium1/helium1_4_distance.png?v=6c513c2343" target="_blank" rel="noopener"><img src="media/Helium2-helium1/helium1_4_distance.png?v=6c513c2343" alt="Distance from the centre of mass" loading="lazy"></a><figcaption>Distance from the centre of mass</figcaption></figure>
+</section>
+<section class="panel" id="spectrum"><h2>Kinetic energy spectrum</h2>
+<p>The total kinetic energy of <b>Helium2 / helium1</b> was linearly detrended, Hann-windowed and transformed with a real FFT (5001 samples, Δt = 0.02 yr). Frequency is in 1/yr; the spectrum is plotted on log–log axes.</p>
+<p><b>Dominant peaks.</b> The strongest peak is at f = 0.139 /yr (period 7.18 yr), matching P of E1 around Nuclear. Further peaks: f = 0.277 /yr (period 3.61 yr), matching 2/P of E1 around Nuclear; f = 0.418 /yr (period 2.39 yr); f = 0.556 /yr (period 1.8 yr); f = 0.693 /yr (period 1.44 yr).</p>
+<p><b>Low-frequency shape.</b> Below 0.08 /yr the spectrum is rising toward higher frequency (fitted slope α ≈ +2.57, P(f) ∝ f^α, r² = 0.44).</p>
+<p><b>High-frequency trend.</b> Between 0.91 /yr and 11.2 /yr the spectrum follows a power law P(f) ∝ f^{-16.63} (r² = 0.96), toward the Nyquist frequency 25 /yr.</p>
 </section>
 <section class="panel"><h2>Description</h2>
 <p>Electrons of 0.1 M☉. Even at the lightest mass the two orbits interact strongly: E2 is pushed out to 17 AU while E1 is pulled in to 1.5 AU from the nucleus.</p>

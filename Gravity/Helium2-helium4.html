@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gravity - Helium2 / helium4</title>
-  <meta name="description" content="N-body gravity simulation Helium2 / helium4: movies, kinetic energy history and description.">
+  <meta name="description" content="N-body gravity simulation Helium2 / helium4: movies, kinetic energy history, spectrum and description.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css?v=649bfe5fc0">
 </head>
@@ -15,7 +15,7 @@
         <h1><a href="./">Gravity</a></h1>
         <p class="byline">Huangxin (Derek) Wang &middot; <a href="../">Home</a> &middot; <a href="./">All cases</a></p>
       </div>
-      <p class="lede">N-body gravity in astronomical units: each case shows four movies, energy charts and a description.</p>
+      <p class="lede">N-body gravity in astronomical units: each case shows four movies, energy charts (kinetic energy beside its spectrum) and a description.</p>
     </div>
   </header>
 
@@ -72,6 +72,9 @@
 <h3>rand50</h3><ul>
 <li><a href="rand50-rand50.html">rand50 <small>N=50</small></a></li>
 </ul>
+<h3>Rand100</h3><ul>
+<li><a href="Rand100-Rand100-100.html">Rand100-100 <small>N=100</small></a></li>
+</ul>
 </details>
 <script>if (window.matchMedia('(max-width: 900px)').matches) document.getElementById('side').removeAttribute('open');</script>
 <main class="content">
@@ -84,9 +87,16 @@
 </section>
 <section class="charts">
 <figure class=""><a href="media/Helium2-helium4/helium4_1_ke.png?v=9b09303e46" target="_blank" rel="noopener"><img src="media/Helium2-helium4/helium4_1_ke.png?v=9b09303e46" alt="Kinetic energy history" loading="lazy"></a><figcaption>Kinetic energy history</figcaption></figure>
+<figure class=""><a href="media/Helium2-helium4/helium4_1_spectrum.png?v=76675bb846" target="_blank" rel="noopener"><img src="media/Helium2-helium4/helium4_1_spectrum.png?v=76675bb846" alt="Kinetic energy spectrum" loading="lazy"></a><figcaption>Kinetic energy spectrum</figcaption></figure>
 <figure class=""><a href="media/Helium2-helium4/helium4_2_energy.png?v=3ef20a28e1" target="_blank" rel="noopener"><img src="media/Helium2-helium4/helium4_2_energy.png?v=3ef20a28e1" alt="Energy and energy error" loading="lazy"></a><figcaption>Energy and energy error</figcaption></figure>
 <figure class="wide"><a href="media/Helium2-helium4/helium4_3_orbits.png?v=bac869a8c3" target="_blank" rel="noopener"><img src="media/Helium2-helium4/helium4_3_orbits.png?v=bac869a8c3" alt="Trajectories in the three planes" loading="lazy"></a><figcaption>Trajectories in the three planes</figcaption></figure>
 <figure class=""><a href="media/Helium2-helium4/helium4_4_distance.png?v=4163a4e2f5" target="_blank" rel="noopener"><img src="media/Helium2-helium4/helium4_4_distance.png?v=4163a4e2f5" alt="Distance from the centre of mass" loading="lazy"></a><figcaption>Distance from the centre of mass</figcaption></figure>
+</section>
+<section class="panel" id="spectrum"><h2>Kinetic energy spectrum</h2>
+<p>The total kinetic energy of <b>Helium2 / helium4</b> was linearly detrended, Hann-windowed and transformed with a real FFT (5001 samples, Δt = 0.02 yr). Frequency is in 1/yr; the spectrum is plotted on log–log axes.</p>
+<p><b>Dominant peaks.</b> The strongest peak is at f = 0.183 /yr (period 5.46 yr). Further peaks: f = 0.438 /yr (period 2.28 yr), matching 2/P of E1 around Nuclear; f = 0.0336 /yr (period 29.7 yr), matching P of E2 around Nuclear; f = 0.666 /yr (period 1.5 yr); f = 0.861 /yr (period 1.16 yr).</p>
+<p><b>Low-frequency shape.</b> no simple power-law shape (the low-frequency continuum is irregular).</p>
+<p><b>High-frequency trend.</b> Between 1.12 /yr and 11.2 /yr the spectrum follows a power law P(f) ∝ f^{-7.65} (r² = 0.98), toward the Nyquist frequency 25 /yr.</p>
 </section>
 <section class="panel"><h2>Description</h2>
 <p>Electrons of 0.4 M☉. E1 comes within 0.7 AU of the nucleus at closest approach, the deepest dive of the series; the KE spikes mark these perihelion passages.</p>

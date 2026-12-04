@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gravity - Helium / helium1</title>
-  <meta name="description" content="N-body gravity simulation Helium / helium1: movies, kinetic energy history and description.">
+  <meta name="description" content="N-body gravity simulation Helium / helium1: movies, kinetic energy history, spectrum and description.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css?v=649bfe5fc0">
 </head>
@@ -15,7 +15,7 @@
         <h1><a href="./">Gravity</a></h1>
         <p class="byline">Huangxin (Derek) Wang &middot; <a href="../">Home</a> &middot; <a href="./">All cases</a></p>
       </div>
-      <p class="lede">N-body gravity in astronomical units: each case shows four movies, energy charts and a description.</p>
+      <p class="lede">N-body gravity in astronomical units: each case shows four movies, energy charts (kinetic energy beside its spectrum) and a description.</p>
     </div>
   </header>
 
@@ -72,6 +72,9 @@
 <h3>rand50</h3><ul>
 <li><a href="rand50-rand50.html">rand50 <small>N=50</small></a></li>
 </ul>
+<h3>Rand100</h3><ul>
+<li><a href="Rand100-Rand100-100.html">Rand100-100 <small>N=100</small></a></li>
+</ul>
 </details>
 <script>if (window.matchMedia('(max-width: 900px)').matches) document.getElementById('side').removeAttribute('open');</script>
 <main class="content">
@@ -84,9 +87,16 @@
 </section>
 <section class="charts">
 <figure class=""><a href="media/Helium-helium1/helium1_1_ke.png?v=d46deace11" target="_blank" rel="noopener"><img src="media/Helium-helium1/helium1_1_ke.png?v=d46deace11" alt="Kinetic energy history" loading="lazy"></a><figcaption>Kinetic energy history</figcaption></figure>
+<figure class=""><a href="media/Helium-helium1/helium1_1_spectrum.png?v=61429b96a6" target="_blank" rel="noopener"><img src="media/Helium-helium1/helium1_1_spectrum.png?v=61429b96a6" alt="Kinetic energy spectrum" loading="lazy"></a><figcaption>Kinetic energy spectrum</figcaption></figure>
 <figure class=""><a href="media/Helium-helium1/helium1_2_energy.png?v=7441a470e3" target="_blank" rel="noopener"><img src="media/Helium-helium1/helium1_2_energy.png?v=7441a470e3" alt="Energy and energy error" loading="lazy"></a><figcaption>Energy and energy error</figcaption></figure>
 <figure class="wide"><a href="media/Helium-helium1/helium1_3_orbits.png?v=9e5f27c735" target="_blank" rel="noopener"><img src="media/Helium-helium1/helium1_3_orbits.png?v=9e5f27c735" alt="Trajectories in the three planes" loading="lazy"></a><figcaption>Trajectories in the three planes</figcaption></figure>
 <figure class=""><a href="media/Helium-helium1/helium1_4_distance.png?v=a519119f4d" target="_blank" rel="noopener"><img src="media/Helium-helium1/helium1_4_distance.png?v=a519119f4d" alt="Distance from the centre of mass" loading="lazy"></a><figcaption>Distance from the centre of mass</figcaption></figure>
+</section>
+<section class="panel" id="spectrum"><h2>Kinetic energy spectrum</h2>
+<p>The total kinetic energy of <b>Helium / helium1</b> was linearly detrended, Hann-windowed and transformed with a real FFT (5001 samples, Δt = 0.02 yr). Frequency is in 1/yr; the spectrum is plotted on log–log axes.</p>
+<p><b>Dominant peaks.</b> The strongest peak is at f = 0.109 /yr (period 9.16 yr), matching P of E1 around Nuclear. Further peaks: f = 0.219 /yr (period 4.58 yr), matching 2/P of E1 around Nuclear; f = 0.329 /yr (period 3.04 yr); f = 0.583 /yr (period 1.71 yr); f = 0.695 /yr (period 1.44 yr).</p>
+<p><b>Low-frequency shape.</b> Below 0.08 /yr the spectrum is falling steeply, roughly as 1/f² or steeper (fitted slope α ≈ -3.47, P(f) ∝ f^α, r² = 0.79).</p>
+<p><b>High-frequency trend.</b> Between 0.91 /yr and 11.2 /yr the spectrum follows a power law P(f) ∝ f^{-6.18} (r² = 0.97), toward the Nyquist frequency 25 /yr.</p>
 </section>
 <section class="panel"><h2>Description</h2>
 <p>Electrons of 0.1 M☉. The weakest coupling: E1 stays between 3.7 and 5.2 AU from the nucleus and E2 between 10 and 14.5 AU over 100 years. Both orbits become slightly eccentric and precess; the total kinetic energy oscillates regularly with the orbital periods.</p>

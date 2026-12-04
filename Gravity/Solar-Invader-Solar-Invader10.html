@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gravity - Solar-Invader / Solar-Invader10</title>
-  <meta name="description" content="N-body gravity simulation Solar-Invader / Solar-Invader10: movies, kinetic energy history and description.">
+  <meta name="description" content="N-body gravity simulation Solar-Invader / Solar-Invader10: movies, kinetic energy history, spectrum and description.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css?v=649bfe5fc0">
 </head>
@@ -15,7 +15,7 @@
         <h1><a href="./">Gravity</a></h1>
         <p class="byline">Huangxin (Derek) Wang &middot; <a href="../">Home</a> &middot; <a href="./">All cases</a></p>
       </div>
-      <p class="lede">N-body gravity in astronomical units: each case shows four movies, energy charts and a description.</p>
+      <p class="lede">N-body gravity in astronomical units: each case shows four movies, energy charts (kinetic energy beside its spectrum) and a description.</p>
     </div>
   </header>
 
@@ -72,6 +72,9 @@
 <h3>rand50</h3><ul>
 <li><a href="rand50-rand50.html">rand50 <small>N=50</small></a></li>
 </ul>
+<h3>Rand100</h3><ul>
+<li><a href="Rand100-Rand100-100.html">Rand100-100 <small>N=100</small></a></li>
+</ul>
 </details>
 <script>if (window.matchMedia('(max-width: 900px)').matches) document.getElementById('side').removeAttribute('open');</script>
 <main class="content">
@@ -84,9 +87,16 @@
 </section>
 <section class="charts">
 <figure class=""><a href="media/Solar-Invader-Solar-Invader10/Solar-Invader10_1_ke.png?v=c5c5b224c0" target="_blank" rel="noopener"><img src="media/Solar-Invader-Solar-Invader10/Solar-Invader10_1_ke.png?v=c5c5b224c0" alt="Kinetic energy history" loading="lazy"></a><figcaption>Kinetic energy history</figcaption></figure>
+<figure class=""><a href="media/Solar-Invader-Solar-Invader10/Solar-Invader10_1_spectrum.png?v=5cd64d4a03" target="_blank" rel="noopener"><img src="media/Solar-Invader-Solar-Invader10/Solar-Invader10_1_spectrum.png?v=5cd64d4a03" alt="Kinetic energy spectrum" loading="lazy"></a><figcaption>Kinetic energy spectrum</figcaption></figure>
 <figure class=""><a href="media/Solar-Invader-Solar-Invader10/Solar-Invader10_2_energy.png?v=3775bb29ba" target="_blank" rel="noopener"><img src="media/Solar-Invader-Solar-Invader10/Solar-Invader10_2_energy.png?v=3775bb29ba" alt="Energy and energy error" loading="lazy"></a><figcaption>Energy and energy error</figcaption></figure>
 <figure class="wide"><a href="media/Solar-Invader-Solar-Invader10/Solar-Invader10_3_orbits.png?v=3e99a1c547" target="_blank" rel="noopener"><img src="media/Solar-Invader-Solar-Invader10/Solar-Invader10_3_orbits.png?v=3e99a1c547" alt="Trajectories in the three planes" loading="lazy"></a><figcaption>Trajectories in the three planes</figcaption></figure>
 <figure class=""><a href="media/Solar-Invader-Solar-Invader10/Solar-Invader10_4_distance.png?v=935d39ec06" target="_blank" rel="noopener"><img src="media/Solar-Invader-Solar-Invader10/Solar-Invader10_4_distance.png?v=935d39ec06" alt="Distance from the centre of mass" loading="lazy"></a><figcaption>Distance from the centre of mass</figcaption></figure>
+</section>
+<section class="panel" id="spectrum"><h2>Kinetic energy spectrum</h2>
+<p>The total kinetic energy of <b>Solar-Invader / Solar-Invader10</b> was linearly detrended, Hann-windowed and transformed with a real FFT (65001 samples, Δt = 0.02 yr). Frequency is in 1/yr; the spectrum is plotted on log–log axes.</p>
+<p><b>Dominant peaks.</b> The strongest peak is at f = 0.0786 /yr (period 12.7 yr), matching P of Jupiter around Sun. Further peaks: f = 0.19 /yr (period 5.27 yr); f = 1.61 /yr (period 0.62 yr), matching P of Venus around Sun; f = 1 /yr (period 0.999 yr), matching P of Earth around Sun; f = 0.332 /yr (period 3.01 yr).</p>
+<p><b>Low-frequency shape.</b> no simple power-law shape (the low-frequency continuum is irregular).</p>
+<p><b>High-frequency trend.</b> Not enough of a clean high-frequency band to fit a power law.</p>
 </section>
 <section class="panel"><h2>Description</h2>
 <p>At 100 AU the escape speed is √2 ≈ 1.41 times the circular speed, so 1.2 times circular keeps Planet X bound, on an orbit tilted by the out-of-plane start; it is 270 AU out at 1,300 years and would return after roughly 2,500 years. The inner planets&#x27; orbits are unchanged to the plotting accuracy, and the total energy is conserved to 2e-5 relative.</p>

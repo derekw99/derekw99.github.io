@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gravity - nibiru / nibiru1</title>
-  <meta name="description" content="N-body gravity simulation nibiru / nibiru1: movies, kinetic energy history and description.">
+  <meta name="description" content="N-body gravity simulation nibiru / nibiru1: movies, kinetic energy history, spectrum and description.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css?v=649bfe5fc0">
 </head>
@@ -15,7 +15,7 @@
         <h1><a href="./">Gravity</a></h1>
         <p class="byline">Huangxin (Derek) Wang &middot; <a href="../">Home</a> &middot; <a href="./">All cases</a></p>
       </div>
-      <p class="lede">N-body gravity in astronomical units: each case shows four movies, energy charts and a description.</p>
+      <p class="lede">N-body gravity in astronomical units: each case shows four movies, energy charts (kinetic energy beside its spectrum) and a description.</p>
     </div>
   </header>
 
@@ -72,6 +72,9 @@
 <h3>rand50</h3><ul>
 <li><a href="rand50-rand50.html">rand50 <small>N=50</small></a></li>
 </ul>
+<h3>Rand100</h3><ul>
+<li><a href="Rand100-Rand100-100.html">Rand100-100 <small>N=100</small></a></li>
+</ul>
 </details>
 <script>if (window.matchMedia('(max-width: 900px)').matches) document.getElementById('side').removeAttribute('open');</script>
 <main class="content">
@@ -84,9 +87,16 @@
 </section>
 <section class="charts">
 <figure class=""><a href="media/nibiru-nibiru1/nibiru1_1_ke.png?v=a994bfc9ee" target="_blank" rel="noopener"><img src="media/nibiru-nibiru1/nibiru1_1_ke.png?v=a994bfc9ee" alt="Kinetic energy history" loading="lazy"></a><figcaption>Kinetic energy history</figcaption></figure>
+<figure class=""><a href="media/nibiru-nibiru1/nibiru1_1_spectrum.png?v=2c2685d3ef" target="_blank" rel="noopener"><img src="media/nibiru-nibiru1/nibiru1_1_spectrum.png?v=2c2685d3ef" alt="Kinetic energy spectrum" loading="lazy"></a><figcaption>Kinetic energy spectrum</figcaption></figure>
 <figure class=""><a href="media/nibiru-nibiru1/nibiru1_2_energy.png?v=e3666e6880" target="_blank" rel="noopener"><img src="media/nibiru-nibiru1/nibiru1_2_energy.png?v=e3666e6880" alt="Energy and energy error" loading="lazy"></a><figcaption>Energy and energy error</figcaption></figure>
 <figure class="wide"><a href="media/nibiru-nibiru1/nibiru1_3_orbits.png?v=c530d59cc5" target="_blank" rel="noopener"><img src="media/nibiru-nibiru1/nibiru1_3_orbits.png?v=c530d59cc5" alt="Trajectories in the three planes" loading="lazy"></a><figcaption>Trajectories in the three planes</figcaption></figure>
 <figure class=""><a href="media/nibiru-nibiru1/nibiru1_4_distance.png?v=434e878e17" target="_blank" rel="noopener"><img src="media/nibiru-nibiru1/nibiru1_4_distance.png?v=434e878e17" alt="Distance from the centre of mass" loading="lazy"></a><figcaption>Distance from the centre of mass</figcaption></figure>
+</section>
+<section class="panel" id="spectrum"><h2>Kinetic energy spectrum</h2>
+<p>The total kinetic energy of <b>nibiru / nibiru1</b> was linearly detrended, Hann-windowed and transformed with a real FFT (50001 samples, Δt = 0.02 yr). Frequency is in 1/yr; the spectrum is plotted on log–log axes.</p>
+<p><b>Dominant peaks.</b> The strongest peak is at f = 0.00411 /yr (period 244 yr), matching P of PlanetX around Sun. Further peaks: f = 0.142 /yr (period 7.04 yr); f = 1 /yr (period 0.999 yr), matching P of Earth around Sun; f = 1.61 /yr (period 0.621 yr), matching P of Venus around Sun; f = 0.284 /yr (period 3.52 yr).</p>
+<p><b>Low-frequency shape.</b> no simple power-law shape (the low-frequency continuum is irregular).</p>
+<p><b>High-frequency trend.</b> Not enough of a clean high-frequency band to fit a power law.</p>
 </section>
 <section class="panel"><h2>Description</h2>
 <p>Planet X starts 6 AU above the plane and falls in to about 13 AU (inside Uranus&#x27; orbit) on a tilted orbit. In 1,000 years the planets are only slightly disturbed: Saturn&#x27;s distance varies by about 0.1 AU, Uranus and Neptune by a few tenths.</p>

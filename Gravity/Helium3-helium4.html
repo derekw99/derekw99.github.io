@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gravity - Helium3 / helium4</title>
-  <meta name="description" content="N-body gravity simulation Helium3 / helium4: movies, kinetic energy history and description.">
+  <meta name="description" content="N-body gravity simulation Helium3 / helium4: movies, kinetic energy history, spectrum and description.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css?v=649bfe5fc0">
 </head>
@@ -15,7 +15,7 @@
         <h1><a href="./">Gravity</a></h1>
         <p class="byline">Huangxin (Derek) Wang &middot; <a href="../">Home</a> &middot; <a href="./">All cases</a></p>
       </div>
-      <p class="lede">N-body gravity in astronomical units: each case shows four movies, energy charts and a description.</p>
+      <p class="lede">N-body gravity in astronomical units: each case shows four movies, energy charts (kinetic energy beside its spectrum) and a description.</p>
     </div>
   </header>
 
@@ -72,6 +72,9 @@
 <h3>rand50</h3><ul>
 <li><a href="rand50-rand50.html">rand50 <small>N=50</small></a></li>
 </ul>
+<h3>Rand100</h3><ul>
+<li><a href="Rand100-Rand100-100.html">Rand100-100 <small>N=100</small></a></li>
+</ul>
 </details>
 <script>if (window.matchMedia('(max-width: 900px)').matches) document.getElementById('side').removeAttribute('open');</script>
 <main class="content">
@@ -84,9 +87,16 @@
 </section>
 <section class="charts">
 <figure class=""><a href="media/Helium3-helium4/helium4_1_ke.png?v=b7ac6e70b9" target="_blank" rel="noopener"><img src="media/Helium3-helium4/helium4_1_ke.png?v=b7ac6e70b9" alt="Kinetic energy history" loading="lazy"></a><figcaption>Kinetic energy history</figcaption></figure>
+<figure class=""><a href="media/Helium3-helium4/helium4_1_spectrum.png?v=9d13a97ae3" target="_blank" rel="noopener"><img src="media/Helium3-helium4/helium4_1_spectrum.png?v=9d13a97ae3" alt="Kinetic energy spectrum" loading="lazy"></a><figcaption>Kinetic energy spectrum</figcaption></figure>
 <figure class=""><a href="media/Helium3-helium4/helium4_2_energy.png?v=30ef21d8e4" target="_blank" rel="noopener"><img src="media/Helium3-helium4/helium4_2_energy.png?v=30ef21d8e4" alt="Energy and energy error" loading="lazy"></a><figcaption>Energy and energy error</figcaption></figure>
 <figure class="wide"><a href="media/Helium3-helium4/helium4_3_orbits.png?v=3241524b25" target="_blank" rel="noopener"><img src="media/Helium3-helium4/helium4_3_orbits.png?v=3241524b25" alt="Trajectories in the three planes" loading="lazy"></a><figcaption>Trajectories in the three planes</figcaption></figure>
 <figure class=""><a href="media/Helium3-helium4/helium4_4_distance.png?v=948c3b9021" target="_blank" rel="noopener"><img src="media/Helium3-helium4/helium4_4_distance.png?v=948c3b9021" alt="Distance from the centre of mass" loading="lazy"></a><figcaption>Distance from the centre of mass</figcaption></figure>
+</section>
+<section class="panel" id="spectrum"><h2>Kinetic energy spectrum</h2>
+<p>The total kinetic energy of <b>Helium3 / helium4</b> was linearly detrended, Hann-windowed and transformed with a real FFT (12501 samples, Δt = 0.02 yr). Frequency is in 1/yr; the spectrum is plotted on log–log axes.</p>
+<p><b>Dominant peaks.</b> The strongest peak is at f = 0.346 /yr (period 2.89 yr), matching P of E1 around Nuclear. Further peaks: f = 0.0329 /yr (period 30.4 yr); f = 0.472 /yr (period 2.12 yr); f = 0.692 /yr (period 1.45 yr), matching 2/P of E1 around Nuclear; f = 0.944 /yr (period 1.06 yr).</p>
+<p><b>Low-frequency shape.</b> Below 0.172 /yr the spectrum is falling, roughly 1/f-like (fitted slope α ≈ -1.73, P(f) ∝ f^α, r² = 0.58).</p>
+<p><b>High-frequency trend.</b> Between 1.23 /yr and 11.2 /yr the spectrum follows a power law P(f) ∝ f^{-6.31} (r² = 0.78), toward the Nyquist frequency 25 /yr.</p>
 </section>
 <section class="panel"><h2>Description</h2>
 <p>0.1 % farther E2, run for 250 years. The symmetry breaks within about 8 years; after a series of close passes E2 is thrown out on an unbound path (positive energy relative to the other two) and is 120 AU away at 250 years, while E1 settles into a tight orbit around the nucleus.</p>

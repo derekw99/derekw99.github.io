@@ -238,5 +238,17 @@
     "years": 100.0
    }
   ]
+ },
+ {
+  "folder": "Rand100",
+  "title": "Rand100",
+  "systems": [
+   {
+    "key": "Rand100-Rand100-100",
+    "name": "Rand100-100",
+    "n": 100,
+    "years": 100.0
+   }
+  ]
  }
 ]

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gravity - Helium2 / helium2</title>
-  <meta name="description" content="N-body gravity simulation Helium2 / helium2: movies, kinetic energy history and description.">
+  <meta name="description" content="N-body gravity simulation Helium2 / helium2: movies, kinetic energy history, spectrum and description.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css?v=649bfe5fc0">
 </head>
@@ -15,7 +15,7 @@
         <h1><a href="./">Gravity</a></h1>
         <p class="byline">Huangxin (Derek) Wang &middot; <a href="../">Home</a> &middot; <a href="./">All cases</a></p>
       </div>
-      <p class="lede">N-body gravity in astronomical units: each case shows four movies, energy charts and a description.</p>
+      <p class="lede">N-body gravity in astronomical units: each case shows four movies, energy charts (kinetic energy beside its spectrum) and a description.</p>
     </div>
   </header>
 
@@ -72,6 +72,9 @@
 <h3>rand50</h3><ul>
 <li><a href="rand50-rand50.html">rand50 <small>N=50</small></a></li>
 </ul>
+<h3>Rand100</h3><ul>
+<li><a href="Rand100-Rand100-100.html">Rand100-100 <small>N=100</small></a></li>
+</ul>
 </details>
 <script>if (window.matchMedia('(max-width: 900px)').matches) document.getElementById('side').removeAttribute('open');</script>
 <main class="content">
@@ -84,9 +87,16 @@
 </section>
 <section class="charts">
 <figure class=""><a href="media/Helium2-helium2/helium2_1_ke.png?v=bd6e483a91" target="_blank" rel="noopener"><img src="media/Helium2-helium2/helium2_1_ke.png?v=bd6e483a91" alt="Kinetic energy history" loading="lazy"></a><figcaption>Kinetic energy history</figcaption></figure>
+<figure class=""><a href="media/Helium2-helium2/helium2_1_spectrum.png?v=d1c27e3197" target="_blank" rel="noopener"><img src="media/Helium2-helium2/helium2_1_spectrum.png?v=d1c27e3197" alt="Kinetic energy spectrum" loading="lazy"></a><figcaption>Kinetic energy spectrum</figcaption></figure>
 <figure class=""><a href="media/Helium2-helium2/helium2_2_energy.png?v=a256d615bc" target="_blank" rel="noopener"><img src="media/Helium2-helium2/helium2_2_energy.png?v=a256d615bc" alt="Energy and energy error" loading="lazy"></a><figcaption>Energy and energy error</figcaption></figure>
 <figure class="wide"><a href="media/Helium2-helium2/helium2_3_orbits.png?v=868fe0640d" target="_blank" rel="noopener"><img src="media/Helium2-helium2/helium2_3_orbits.png?v=868fe0640d" alt="Trajectories in the three planes" loading="lazy"></a><figcaption>Trajectories in the three planes</figcaption></figure>
 <figure class=""><a href="media/Helium2-helium2/helium2_4_distance.png?v=085be60c41" target="_blank" rel="noopener"><img src="media/Helium2-helium2/helium2_4_distance.png?v=085be60c41" alt="Distance from the centre of mass" loading="lazy"></a><figcaption>Distance from the centre of mass</figcaption></figure>
+</section>
+<section class="panel" id="spectrum"><h2>Kinetic energy spectrum</h2>
+<p>The total kinetic energy of <b>Helium2 / helium2</b> was linearly detrended, Hann-windowed and transformed with a real FFT (5001 samples, Δt = 0.02 yr). Frequency is in 1/yr; the spectrum is plotted on log–log axes.</p>
+<p><b>Dominant peaks.</b> The strongest peak is at f = 0.169 /yr (period 5.93 yr). Further peaks: f = 0.307 /yr (period 3.26 yr), matching 2/P of E1 around Nuclear; f = 0.0521 /yr (period 19.2 yr), matching P of E2 around Nuclear; f = 0.57 /yr (period 1.75 yr); f = 0.882 /yr (period 1.13 yr).</p>
+<p><b>Low-frequency shape.</b> no simple power-law shape (the low-frequency continuum is irregular).</p>
+<p><b>High-frequency trend.</b> Between 1.15 /yr and 11.2 /yr the spectrum follows a power law P(f) ∝ f^{-1.14} (r² = 0.65), toward the Nyquist frequency 25 /yr.</p>
 </section>
 <section class="panel"><h2>Description</h2>
 <p>Electrons of 0.2 M☉. A three-body ejection: after a close encounter at about 65 years E1 is flung out on a (just) unbound path - 50 AU away at 100 years - while E2 drops into a tight orbit about 1-2 AU from the nucleus. The kinetic-energy chart shows the moment of the exchange: E2 gains, E1 loses.</p>

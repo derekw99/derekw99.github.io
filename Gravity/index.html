@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gravity</title>
-  <meta name="description" content="N-body gravity simulations by Huangxin (Derek) Wang: movies from four views, kinetic energy history and descriptions.">
+  <meta name="description" content="N-body gravity simulations by Huangxin (Derek) Wang: movies from four views, kinetic energy history, spectrum and descriptions.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css?v=649bfe5fc0">
 </head>
@@ -15,7 +15,7 @@
         <h1><a href="./">Gravity</a></h1>
         <p class="byline">Huangxin (Derek) Wang &middot; <a href="../">Home</a> &middot; <a href="./">All cases</a></p>
       </div>
-      <p class="lede">N-body gravity in astronomical units: each case shows four movies, energy charts and a description.</p>
+      <p class="lede">N-body gravity in astronomical units: each case shows four movies, energy charts (kinetic energy beside its spectrum) and a description.</p>
     </div>
   </header>
 
@@ -72,11 +72,14 @@
 <h3>rand50</h3><ul>
 <li><a href="rand50-rand50.html">rand50 <small>N=50</small></a></li>
 </ul>
+<h3>Rand100</h3><ul>
+<li><a href="Rand100-Rand100-100.html">Rand100-100 <small>N=100</small></a></li>
+</ul>
 </details>
 <script>if (window.matchMedia('(max-width: 900px)').matches) document.getElementById('side').removeAttribute('open');</script>
 <main class="content"><section class="panel"><h2>Gravity: N-body simulations</h2>
-<p>Each case is a small gravitational system - a &quot;helium atom&quot; made of a sun and two planets, binary stars with planets, the Solar System with an intruder, a random 50-body cluster - integrated with Newton&#x27;s law of gravity in astronomical units (distance in AU, time in years, mass in solar masses, so G = 39.49734 AU³ M☉⁻¹ yr⁻²).</p>
-<p>Every case page shows four movies that play and loop on their own - an oblique 3-D view and the views along the x, y and z axes - followed by the charts (the kinetic-energy history first, then the energy balance, the full trajectories and each body&#x27;s distance from the centre of mass) and a description of the setup and of what happens.</p>
+<p>Each case is a small gravitational system - a &quot;helium atom&quot; made of a sun and two planets, binary stars with planets, the Solar System with an intruder, random 50- and 100-body clusters - integrated with Newton&#x27;s law of gravity in astronomical units (distance in AU, time in years, mass in solar masses, so G = 39.49734 AU³ M☉⁻¹ yr⁻²).</p>
+<p>Every case page shows four movies that play and loop on their own - an oblique 3-D view and the views along the x, y and z axes - followed by the charts (the kinetic-energy history first, with its Fourier spectrum beside it, then the energy balance, the full trajectories and each body&#x27;s distance from the centre of mass) and a description of the setup and of what happens.</p>
 <p>Pick a case in the sidebar. The programs, inputs and a programming note are in the private <code>derekw99/Gravity</code> repository; <code>python3 run.py &lt;case&gt;</code> reruns a case and republishes its page.</p></section>
 <section class="panel"><h2>Helium</h2>
 <p>A gravitational analogue of the helium atom: a heavy &quot;nucleus&quot; (1 M☉) with two lighter &quot;electrons&quot; E1 and E2 that start on opposite sides on circular-speed orbits, E1 at 5 AU and E2 at 10 AU, both moving counter-clockwise in the x-y plane. Unlike the real atom the two electrons <i>attract</i> each other, so the question is how strongly the electron-electron coupling disturbs the two Kepler orbits as the electron mass grows from 0.1 to 0.5 M☉.</p>
@@ -147,6 +150,11 @@
 <p>A cold, random cluster of 50 bodies with masses between 0.01 and 0.1 M☉ (2.9 M☉ in total), placed at random in a cube about 50 AU across and given small random velocities. There is no central star: this is the classic &quot;cold collapse&quot; of a self-gravitating cluster.</p>
 <div class="cards">
 <a class="card" href="rand50-rand50.html"><img src="media/rand50-rand50/rand50_1_ke.png?v=b5a2a4ac47" alt="" loading="lazy"><div><b>rand50</b><small>N = 50 &middot; 100 yr</small></div></a>
+</div></section>
+<section class="panel"><h2>Rand100</h2>
+<p>A cold, random cluster of 100 bodies, generated with the same approach as rand50: masses drawn uniformly between 0.01 and 0.1 M☉, positions drawn uniformly in a 50 AU cube, and each velocity component drawn uniformly from [−0.9, −0.09] AU/yr. After the centre-of-mass motion is removed the peculiar speeds are sub-virial, so the cluster undergoes a cold collapse. The initial state is reproducible (<code>Rand100/gen_rand100.py</code>, seed 20261204). There is no central star.</p>
+<div class="cards">
+<a class="card" href="Rand100-Rand100-100.html"><img src="media/Rand100-Rand100-100/Rand100-100_1_ke.png?v=dd6478b518" alt="" loading="lazy"><div><b>Rand100-100</b><small>N = 100 &middot; 100 yr</small></div></a>
 </div></section>
 </main></div>
 </body>
