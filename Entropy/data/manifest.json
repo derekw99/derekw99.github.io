@@ -1,6 +1,6 @@
 {
   "version": "6.8",
-  "generated": "2026-12-04 02:11 EST",
+  "generated": "2026-12-05 00:50 EST",
   "systems": [
     {
       "id": "elastic",
@@ -39,7 +39,8 @@
       "inelastic1",
       "inelastic2",
       "merge1",
-      "merge2"
+      "merge2",
+      "merge3"
     ],
     "lj": [
       "ent_lj_small",
@@ -4321,6 +4322,213 @@
       "explanation": "MergeProbability series 0 to 0.4 at N0 = 5000: how the merging rate controls N(t), the cooling, and the long-term decline (slope) of the total entropy.",
       "system_text": "This is a hard-sphere run with an inelastic, exothermic, merging or type-changing process. Kinetic energy can be removed or released in a collision; two particles may merge into one, and an A+A collision may turn both into B. The total entropy can fall, because S_pos and S_mom are totals proportional to N(t), and because a cooler momentum distribution has a smaller S_mom.",
       "updated": "2026-12-04 02:11 EST"
+    },
+    "merge3": {
+      "key": "merge3",
+      "system": "inelastic",
+      "program": "ent.py",
+      "summary": "MergeProbability series 0 to 0.4 at N0 = 5000: how the merging rate controls N(t), the cooling, and the long-term decline (slope) of the total entropy.",
+      "params": [
+        [
+          "N",
+          "20000"
+        ],
+        [
+          "R",
+          "0.1"
+        ],
+        [
+          "Mass",
+          "1.0"
+        ],
+        [
+          "Box",
+          "100x100x100"
+        ],
+        [
+          "InitRegion",
+          "30x30x30"
+        ],
+        [
+          "InitCorner",
+          "0,0,0"
+        ],
+        [
+          "KEMin",
+          "1.0"
+        ],
+        [
+          "KEMax",
+          "2.0"
+        ],
+        [
+          "InelasticProbability",
+          "0"
+        ],
+        [
+          "MergeProbability",
+          "0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4"
+        ],
+        [
+          "MergeRadiusRule",
+          "volume"
+        ],
+        [
+          "TypeChange",
+          "1"
+        ],
+        [
+          "TotalTime",
+          "1000"
+        ],
+        [
+          "OutputInterval",
+          "4"
+        ],
+        [
+          "Cells",
+          "10x10x10"
+        ],
+        [
+          "Movie",
+          "300"
+        ],
+        [
+          "Seed",
+          "2026"
+        ],
+        [
+          "Runs",
+          "2"
+        ]
+      ],
+      "entropy_chart": "entropy.jpg",
+      "movie": null,
+      "movies": [
+        {
+          "file": "pm0.05_movie.mp4",
+          "label": "p_merge = 0.05",
+          "source": "merge3_pm0.05_movie.mp4"
+        },
+        {
+          "file": "pm0.15_movie.mp4",
+          "label": "p_merge = 0.15",
+          "source": "merge3_pm0.15_movie.mp4"
+        },
+        {
+          "file": "pm0.1_movie.mp4",
+          "label": "p_merge = 0.1",
+          "source": "merge3_pm0.1_movie.mp4"
+        },
+        {
+          "file": "pm0.25_movie.mp4",
+          "label": "p_merge = 0.25",
+          "source": "merge3_pm0.25_movie.mp4"
+        },
+        {
+          "file": "pm0.2_movie.mp4",
+          "label": "p_merge = 0.2",
+          "source": "merge3_pm0.2_movie.mp4"
+        },
+        {
+          "file": "pm0.35_movie.mp4",
+          "label": "p_merge = 0.35",
+          "source": "merge3_pm0.35_movie.mp4"
+        },
+        {
+          "file": "pm0.3_movie.mp4",
+          "label": "p_merge = 0.3",
+          "source": "merge3_pm0.3_movie.mp4"
+        },
+        {
+          "file": "pm0.4_movie.mp4",
+          "label": "p_merge = 0.4",
+          "source": "merge3_pm0.4_movie.mp4"
+        },
+        {
+          "file": "pm0_movie.mp4",
+          "label": "p_merge = 0",
+          "source": "merge3_pm0_movie.mp4"
+        }
+      ],
+      "charts": [
+        {
+          "file": "overview.jpg",
+          "kind": "overview",
+          "caption": "Overview of every panel for this run or series.",
+          "title": "All panels"
+        },
+        {
+          "file": "entropy_pos.jpg",
+          "kind": "entropy_pos",
+          "caption": "Configurational entropy S_pos from the cell-grid occupation, as a total and per particle.",
+          "title": "Position entropy"
+        },
+        {
+          "file": "entropy_kin.jpg",
+          "kind": "entropy_kin",
+          "caption": "Kinetic (momentum) entropy S_mom, compared with the Maxwell\u2013Boltzmann value at the current T.",
+          "title": "Momentum entropy"
+        },
+        {
+          "file": "entropy_dkin.jpg",
+          "kind": "entropy_dkin",
+          "caption": "How the kinetic entropy departs from its starting or equilibrium value.",
+          "title": "Kinetic entropy change"
+        },
+        {
+          "file": "temperature.jpg",
+          "kind": "temperature",
+          "caption": "Kinetic temperature T = 2 KE / (3 N(t) k_B) versus time.",
+          "title": "Temperature"
+        },
+        {
+          "file": "ke.jpg",
+          "kind": "ke",
+          "caption": "Total kinetic energy of the live particles.",
+          "title": "Kinetic energy"
+        },
+        {
+          "file": "a_fit.jpg",
+          "kind": "a_fit",
+          "caption": "The late-time growth rate a of S_total = S0 exp(a t), plotted against the series variable, with the fit through the origin.",
+          "title": "Growth rate a"
+        },
+        {
+          "file": "convergence.jpg",
+          "kind": "convergence",
+          "caption": "Time for S_pos and S_total to reach a chosen fraction of the late-time level.",
+          "title": "Convergence time"
+        },
+        {
+          "file": "particles.jpg",
+          "kind": "particles",
+          "caption": "N(t) as particles merge.",
+          "title": "Number of particles"
+        },
+        {
+          "file": "mix.jpg",
+          "kind": "mix",
+          "caption": "Ideal Gibbs mixing entropy of the particle species.",
+          "title": "Mixing entropy"
+        },
+        {
+          "file": "types.jpg",
+          "kind": "types",
+          "caption": "How many particles of each type (A, B, M2, \u2026) are present versus time.",
+          "title": "Species counts"
+        },
+        {
+          "file": "final.jpg",
+          "kind": "final",
+          "caption": "Entropies and temperature at the end of each case of the series.",
+          "title": "Final values"
+        }
+      ],
+      "results": "ent.py -- series summary: particles in a 3-D box\nSummary: MergeProbability series 0 to 0.4 at N0 = 5000: how the merging rate controls N(t), the cooling, and the long-term decline (slope) of the total entropy.\n---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----\n---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = p_merge ----",
+      "explanation": "MergeProbability series 0 to 0.4 at N0 = 5000: how the merging rate controls N(t), the cooling, and the long-term decline (slope) of the total entropy.",
+      "system_text": "This is a hard-sphere run with an inelastic, exothermic, merging or type-changing process. Kinetic energy can be removed or released in a collision; two particles may merge into one, and an A+A collision may turn both into B. The total entropy can fall, because S_pos and S_mom are totals proportional to N(t), and because a cooler momentum distribution has a smaller S_mom.",
+      "updated": "2026-12-05 00:47 EST"
     }
   }
 }

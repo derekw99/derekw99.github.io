@@ -1,0 +1,100 @@
+# ent.py -- series summary: particles in a 3-D box
+# input file: merge3.inp
+# written: 2026-12-05 00:47:27 EST
+# Summary: MergeProbability series 0 to 0.4 at N0 = 5000: how the merging rate controls N(t), the cooling, and the long-term decline (slope) of the total entropy.
+#
+# ---- parameters ----
+#   N = 20000
+#   R = 0.1
+#   Mass = 1.0
+#   Box = 100x100x100
+#   InitRegion = 30x30x30
+#   InitCorner = 0,0,0
+#   KEMin = 1.0
+#   KEMax = 2.0
+#   ZeroMomentum = yes
+#   Restitution = 1.0
+#   InelasticProbability = 0
+#   EnergyChange = -0.075
+#   EnergyChangeBasis = normal
+#   MergeProbability = 0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4
+#   MergeRadiusRule = volume
+#   TotalTime = 1000
+#   OutputInterval = 4
+#   Cells = 10x10x10
+#   EntropyVariable = momentum
+#   VelocityBins = 40
+#   TypeChange = 1
+#   VelocityRange = 5
+#   ConvergenceFraction = 0.99
+#   PlateauWindow = 0.2
+#   ConvergenceSmoothing = 5
+#   AFitModel = both
+#   SlopeWindow = 0.5
+#   PlotBlock = 1
+#   Movie = 300
+#   MovieView = 3d
+#   MovieRotate = 360
+#   Seed = 2026
+#   Runs = 2
+#   EqSamples = 200
+#   OverlapCheck = yes
+#   Engine = auto
+#   NeighborCell = auto
+#   Debug = no
+#   Publish = no
+#   series: MergeProbability = 0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4   (curves: MergeProbability)
+#   engine = numba
+#   timing (version 6.5): host MBP1.local (Darwin x86_64, 16 logical CPUs; Python 3.11.11, numba 0.63.1, 16 threads available); engine numba (compiled), single-threaded; all cases 2026-12-05 00:00:11 EST -> 2026-12-05 00:47:09 EST, 2817.3 s (column wall_s = per case; per-run details in the per-case files)
+#
+# ---- per-case files (full header and time table) ----
+#   p_merge=0                     : merge3_pm0.info
+#   p_merge=0.05                  : merge3_pm0.05.info
+#   p_merge=0.1                   : merge3_pm0.1.info
+#   p_merge=0.15                  : merge3_pm0.15.info
+#   p_merge=0.2                   : merge3_pm0.2.info
+#   p_merge=0.25                  : merge3_pm0.25.info
+#   p_merge=0.3                   : merge3_pm0.3.info
+#   p_merge=0.35                  : merge3_pm0.35.info
+#   p_merge=0.4                   : merge3_pm0.4.info
+#
+# ---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----
+#   KE_end/KE0, T_end, N_end and the *_end/N0 entropies (S_mom: EntropyVariable = momentum) are ensemble means at t = TotalTime; wall_s is the wall-clock time for all runs of a case
+#   p_merge      N0  S_eq/N0 Spos_pl/N0 t_conv_pos  t_reach t_conv_tot    dSpos/dt       +/-    dStot/dt       +/- dStot/dt/N0        a_exp       +/-        a_lin       +/-  pair_coll KE_end/KE0    T_end    N_end E_int/KE0 Spos_end/N0 S_mom_end/N0 Smix_end/N0 Stot_end/N0       T0  wall_s
+          0   20000   6.8826     6.8823         64       60        320   -0.003041     0.013    +0.06267     0.054  +3.134e-06  +2.8103e-07  2.43e-07  +2.8113e-07  2.43e-07      79022    1.00000   1.0002  20000.0    0.0000      6.8821       4.2638      0.0000     11.1459   1.0002   464.5
+       0.05   20000   6.8826     5.7880         36       36         72      -14.94      0.42      -19.12      0.49  -0.0009558  -9.4992e-05  2.60e-06  -9.4991e-05  2.61e-06      66704    0.79779   0.9598  16627.5    0.2022      5.7185       3.6536      0.4533      9.8254   1.0002   399.5
+        0.1   20000   6.8826     5.0001         28       28         40      -23.09      0.13      -32.02      0.17   -0.001601  -1.7594e-04  5.79e-07  -1.7590e-04  6.42e-07      57353    0.66418   0.9337  14230.0    0.3358      4.8907       3.2141      0.5997      8.7045   1.0002   351.3
+       0.15   20000   6.8826     4.3898         24       24         24      -27.43      0.61      -40.26       1.1   -0.002013  -2.4297e-04  6.81e-06  -2.4291e-04  6.91e-06      50611    0.56447   0.9087  12426.0    0.4355      4.2661       2.8693      0.6611      7.7965   1.0002   318.2
+        0.2   20000   6.8826     3.8891         16       16        n/a      -29.84      0.14      -45.22      0.23   -0.002261  -2.9898e-04  1.26e-06  -2.9863e-04  1.19e-06      45422    0.48569   0.8866  10959.0    0.5143      3.7597       2.5858      0.6862      7.0317   1.0002   293.7
+       0.25   20000   6.8826     3.4874        n/a      n/a        n/a      -31.09     0.068      -48.48      0.12   -0.002424  -3.4783e-04  4.72e-07  -3.4738e-04  6.46e-07      40904    0.42692   0.8724   9789.0    0.5731      3.3554       2.3566      0.6901      6.4021   1.0002   272.1
+        0.3   20000   6.8826     3.1462        n/a      n/a        n/a      -32.29      0.44      -51.57      0.47   -0.002578  -3.9961e-04  1.91e-06  -3.9905e-04  2.05e-06      37302    0.37858   0.8609   8797.0    0.6214      3.0122       2.1595      0.6827      5.8543   1.0002   253.9
+       0.35   20000   6.8826     2.8831        n/a      n/a        n/a      -31.24      0.37      -50.79      0.58    -0.00254  -4.2292e-04  4.30e-06  -4.2189e-04  4.32e-06      34152    0.34055   0.8464   8049.0    0.6595      2.7555       2.0035      0.6697      5.4287   1.0002   231.8
+        0.4   20000   6.8826     2.6251        n/a      n/a        n/a      -31.57      0.42      -52.13      0.57   -0.002606  -4.6553e-04  3.64e-06  -4.6441e-04  3.69e-06      31702    0.30731   0.8411   7309.0    0.6927      2.4991       1.8551      0.6522      5.0064   1.0002   220.7
+#
+# ---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = p_merge ----
+#   models through the origin (version 6.3; no intercept, a ~ 0 at x = 0; AFitModel = both): (A) linear: a = c1 x; (B) quadratic: a = c1 x + c2 x^2
+#   p_merge             a        +/-         a_lin        +/-   a_lin/a     res_line    /err     res_quad    /err
+          0  +2.81031e-07   2.43e-07  +2.81134e-07   2.43e-07    1.0004  +2.8103e-07   +1.16  +2.8103e-07   +1.16
+       0.05  -9.49919e-05   2.60e-06  -9.49912e-05   2.61e-06    1.0000  -2.4315e-05   -9.34  -4.0103e-06   -1.54
+        0.1  -1.75939e-04   5.79e-07  -1.75900e-04   6.42e-07    0.9998  -3.4585e-05  -59.69  -4.4222e-06   -7.63
+       0.15  -2.42975e-04   6.81e-06  -2.42913e-04   6.91e-06    0.9997  -3.0945e-05   -4.55  -1.3704e-06   -0.20
+        0.2  -2.98983e-04   1.26e-06  -2.98633e-04   1.19e-06    0.9988  -1.6276e-05  -12.88  +2.2630e-06   +1.79
+       0.25  -3.47827e-04   4.72e-07  -3.47376e-04   6.46e-07    0.9987  +5.5568e-06  +11.78  +2.6138e-06   +5.54
+        0.3  -3.99607e-04   1.91e-06  -3.99054e-04   2.05e-06    0.9986  +2.4454e-05  +12.78  -1.0418e-05   -5.44
+       0.35  -4.22923e-04   4.30e-06  -4.21889e-04   4.32e-06    0.9976  +7.1814e-05  +16.69  -5.4337e-06   -1.26
+        0.4  -4.65533e-04   3.64e-06  -4.64410e-04   3.69e-06    0.9976  +9.9880e-05  +27.45  -3.0189e-05   -8.30
+#   (A) linear model a = c1 x (weighted by 1/err(a)^2; 9 points, 1 parameter):
+#     weighted  : c1 = -1.41353e-03 +/- 4.13e-05;  R^2 (uncentred) = 0.9932;  reduced chi^2 = 647;  chi^2 = 5172, AIC = 5174
+#       (reduced chi^2 > 1: errors scaled by sqrt(chi2_red); the model misses some points by more than err(a), or err(a) from few runs is underestimated)
+#     unweighted: c1 = -1.29345e-03 +/- 5.29e-05;  R^2 (uncentred) = 0.9868
+#     same fit for a_lin (cross-check): c1 = -1.41840e-03 +/- 4.78e-05;  R^2 (uncentred) = 0.9910;  reduced chi^2 = 556
+#   (B) quadratic model a = c1 x + c2 x^2 (weighted by 1/err(a)^2; 9 points, 2 parameters):
+#     weighted  : c1 = -1.92410e-03 +/- 3.92e-05, c2 = +2.08935e-03 +/- 1.57e-04, cov(c1,c2) = -6.002e-09 (correlation -0.976);  R^2 (uncentred) = 0.9997;  reduced chi^2 = 28;  chi^2 = 196, AIC = 200
+#       (reduced chi^2 > 1: errors scaled by sqrt(chi2_red); the model misses some points by more than err(a), or err(a) from few runs is underestimated)
+#     unweighted: c1 = -1.87089e-03 +/- 3.67e-05, c2 = +1.81785e-03 +/- 1.12e-04, cov(c1,c2) = -3.970e-09 (correlation -0.969);  R^2 (uncentred) = 0.9997
+#     same fit for a_lin (cross-check): c1 = -1.91949e-03 +/- 3.81e-05, c2 = +2.06128e-03 +/- 1.52e-04, cov(c1,c2) = -5.581e-09 (correlation -0.967);  R^2 (uncentred) = 0.9997;  reduced chi^2 = 23.1
+#   model comparison (A vs B): dchi^2 = chi^2_A - chi^2_B = 4976, dAIC = AIC_A - AIC_B = 4974, dAICc = 4973 (unweighted dAIC = 30.92):  c2 justified (AIC_lin - AIC_quad > 2): the quadratic model is preferred
+#   x = 0 point: a = +2.810e-07 +/- 2.43e-07; every model gives 0 there, so this residual (+1.16 err) tests the forced zero (drift of the reference case)
+#   for comparison, the v6.2 straight line with intercept a = c0 + c1 x: c1 = -1.39648e-03, c0 = -3.83590e-06, R^2 (centred) = 0.9907, reduced chi^2 = 701
+#   note: 1 of 9 cases have S ~ saturated (a ~ 0): there a measures only the residual drift of a nearly stationary entropy
+#   note: for p_merge=0.05; p_merge=0.1; p_merge=0.15; p_merge=0.2 an entropy peaks and then falls (no steady plateau); the convergence time there is only the time to first reach the late-time level
