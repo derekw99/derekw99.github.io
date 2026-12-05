@@ -1,7 +1,7 @@
-# ent_g.py (version 6.7) -- coarse-grained entropy, temperature and energies vs time, self-gravitating particles that merge on contact, in a 3-D box
+# ent_g.py (version 6.9) -- coarse-grained entropy, temperature and energies vs time, self-gravitating particles that merge on contact, in a 3-D box
 # input file: ent_g_small.inp
-# written: 2026-11-21 12:04:23 EST
-# Summary: Gravity, small N: 100 equal particles (m = 1, R = 0.5) start at rest-frame T0 ~ 1 in a 40^3 corner of a 100^3 box; G = 0.5 gives an initial virial ratio 2KE/|U| ~ 2.4 and a free-fall time t_ff ~ 19; particles closer than r_i + r_j merge (mass and momentum conserved, constant density); velocity Verlet dt = 0.005; 5 runs, 300-frame 3-D movie of run 1.
+# written: 2026-12-05 11:36:04 EST
+# Summary: Gravity, small N: 100 equal particles (m = 1, R = 0.5) start at rest-frame T0 ~ 1 in a 40^3 corner of a 100^3 box; G = 0.5 gives an initial virial ratio 2KE/|U| ~ 2.4 and a free-fall time t_ff ~ 19; particles closer than r_i + r_j merge (mass and momentum conserved, constant density); velocity Verlet dt = 0.005; 5 runs, automatic 3-D movie of run 1.
 #
 # ---- parameters ----
 #   N = 100
@@ -29,7 +29,10 @@
 #   AFitModel = both
 #   SlopeWindow = 0.8
 #   PlotBlock = 5
-#   Movie = 300
+#   Movie = auto
+#   MovieMaxMB = 8
+#   MovieMaxFrames = 2000
+#   MovieMinDt = 0
 #   MovieView = 3d
 #   MovieRotate = 360
 #   Seed = 2026
@@ -37,9 +40,10 @@
 #   EqSamples = 200
 #   Engine = auto
 #   Debug = no
-#   movie of run 1 (Movie = 300 frames, MovieView = 3d: 3-D perspective view, camera turns 360 deg): ent_g_small_movie.mp4
+#   Publish = no
+#   movie of run 1 (Movie = auto -> 400 frames, dt = 1.50376, fps = 30, estimated 1.22 MB, actual 0.85 MB, MovieView = 3d: 3-D perspective view, camera turns 360 deg): ent_g_small_movie.mp4
 #
-# ---- gravity physics (N0 = 100; ent_g.py version 6.7) ----
+# ---- gravity physics (N0 = 100; ent_g.py version 6.9) ----
 #   interaction                       = Newtonian gravity F = G m_i m_j / r^2 (attractive), U = -sum G m_i m_j / r_ij; direct sum over all pairs, no cutoff, no softening
 #   G, m0, R                          = 0.5, 1, 0.5
 #   merging                           = on: r_ij < r_i + r_j -> complete inelastic merge (mass, momentum conserved; centre of mass; radius rule volume: R (m/m0)^(1/3))
@@ -54,29 +58,29 @@
 # ---- run statistics (per run: 5 runs, seeds 2026..2030) ----
 #   run 1: KE 147.949 -> 40.3229;  U -123.031 -> -47.8894;  E_int 32.4865;  E = KE + U 24.918688 -> -7.5665216;  E + E_int -> 24.920008
 #          merges 67 (at most 1 in one step), N 100 -> 33; KE dissipated by merges 326.664, U change by merges +294.177 (E_int = dissipated - U change); mass spectrum at the end: M50 x1, M8 x1, M6 x1, M2 x6, A x24
-#          max |E + E_int - E(0)|/KE0 = 2.03e-05 (merge losses excluded; at the samples), linear drift -6.06e-09 KE0 per time unit;  T 0.98633 -> 0.8146;  |P_end - P0| = 2.7e+01;  |L_end - L0| = 1.41e+03 (walls exchange angular momentum);  mass error 0.0e+00;  wall reflections 402;  min r/(r_i+r_j) 0.9905;  inside box True;  14.13 us per step (1.8 s)
+#          max |E + E_int - E(0)|/KE0 = 2.03e-05 (merge losses excluded; at the samples), linear drift -6.06e-09 KE0 per time unit;  T 0.98633 -> 0.8146;  |P_end - P0| = 2.7e+01;  |L_end - L0| = 1.41e+03 (walls exchange angular momentum);  mass error 0.0e+00;  wall reflections 402;  min r/(r_i+r_j) 0.9905;  inside box True;  16.72 us per step (2.2 s)
 #   run 2: KE 151.434 -> 49.768;  U -116.587 -> -55.6241;  E_int 40.7066;  E = KE + U 34.847032 -> -5.8560354;  E + E_int -> 34.850518
 #          merges 59 (at most 1 in one step), N 100 -> 41; KE dissipated by merges 292.184, U change by merges +251.478 (E_int = dissipated - U change); mass spectrum at the end: M45 x1, M4 x1, M3 x4, M2 x4, A x31
-#          max |E + E_int - E(0)|/KE0 = 2.94e-05 (merge losses excluded; at the samples), linear drift +2.96e-08 KE0 per time unit;  T 1.0096 -> 0.80924;  |P_end - P0| = 2.4e+01;  |L_end - L0| = 468 (walls exchange angular momentum);  mass error 0.0e+00;  wall reflections 418;  min r/(r_i+r_j) 0.9856;  inside box True;  14.55 us per step (1.8 s)
+#          max |E + E_int - E(0)|/KE0 = 2.94e-05 (merge losses excluded; at the samples), linear drift +2.96e-08 KE0 per time unit;  T 1.0096 -> 0.80924;  |P_end - P0| = 2.4e+01;  |L_end - L0| = 468 (walls exchange angular momentum);  mass error 0.0e+00;  wall reflections 418;  min r/(r_i+r_j) 0.9856;  inside box True;  15.84 us per step (2.0 s)
 #   run 3: KE 149.925 -> 57.1507;  U -116.807 -> -53.8491;  E_int 29.8175;  E = KE + U 33.117483 -> 3.3015925;  E + E_int -> 33.119102
 #          merges 63 (at most 1 in one step), N 100 -> 37; KE dissipated by merges 282.302, U change by merges +252.484 (E_int = dissipated - U change); mass spectrum at the end: M44 x1, M8 x2, M3 x1, M2 x4, A x29
-#          max |E + E_int - E(0)|/KE0 = 2.39e-05 (merge losses excluded; at the samples), linear drift -2.87e-09 KE0 per time unit;  T 0.9995 -> 1.0297;  |P_end - P0| = 1.1e+01;  |L_end - L0| = 1.11e+03 (walls exchange angular momentum);  mass error 0.0e+00;  wall reflections 472;  min r/(r_i+r_j) 0.9892;  inside box True;  12.11 us per step (1.5 s)
+#          max |E + E_int - E(0)|/KE0 = 2.39e-05 (merge losses excluded; at the samples), linear drift -2.87e-09 KE0 per time unit;  T 0.9995 -> 1.0297;  |P_end - P0| = 1.1e+01;  |L_end - L0| = 1.11e+03 (walls exchange angular momentum);  mass error 0.0e+00;  wall reflections 472;  min r/(r_i+r_j) 0.9892;  inside box True;  13.35 us per step (1.7 s)
 #   run 4: KE 149.284 -> 52.7099;  U -125.437 -> -48.3768;  E_int 19.5138;  E = KE + U 23.846401 -> 4.333163;  E + E_int -> 23.846934
 #          merges 67 (at most 1 in one step), N 100 -> 33; KE dissipated by merges 396.4, U change by merges +376.887 (E_int = dissipated - U change); mass spectrum at the end: M58 x1, M4 x1, M3 x2, M2 x3, A x26
-#          max |E + E_int - E(0)|/KE0 = 1.21e-05 (merge losses excluded; at the samples), linear drift +3.95e-09 KE0 per time unit;  T 0.99522 -> 1.0648;  |P_end - P0| = 9.8e+00;  |L_end - L0| = 848 (walls exchange angular momentum);  mass error 0.0e+00;  wall reflections 390;  min r/(r_i+r_j) 0.9907;  inside box True;  10.81 us per step (1.4 s)
+#          max |E + E_int - E(0)|/KE0 = 1.21e-05 (merge losses excluded; at the samples), linear drift +3.95e-09 KE0 per time unit;  T 0.99522 -> 1.0648;  |P_end - P0| = 9.8e+00;  |L_end - L0| = 848 (walls exchange angular momentum);  mass error 0.0e+00;  wall reflections 390;  min r/(r_i+r_j) 0.9907;  inside box True;  11.52 us per step (1.5 s)
 #   run 5: KE 149.392 -> 45.4751;  U -126.991 -> -45.253;  E_int 22.1777;  E = KE + U 22.401753 -> 0.22210059;  E + E_int -> 22.399812
 #          merges 69 (at most 1 in one step), N 100 -> 31; KE dissipated by merges 371.606, U change by merges +349.428 (E_int = dissipated - U change); mass spectrum at the end: M56 x1, M4 x1, M3 x3, M2 x5, A x21
-#          max |E + E_int - E(0)|/KE0 = 1.51e-05 (merge losses excluded; at the samples), linear drift -2.22e-08 KE0 per time unit;  T 0.99595 -> 0.97796;  |P_end - P0| = 2.1e+01;  |L_end - L0| = 379 (walls exchange angular momentum);  mass error 0.0e+00;  wall reflections 381;  min r/(r_i+r_j) 0.984;  inside box True;  13.18 us per step (1.6 s)
+#          max |E + E_int - E(0)|/KE0 = 1.51e-05 (merge losses excluded; at the samples), linear drift -2.22e-08 KE0 per time unit;  T 0.99595 -> 0.97796;  |P_end - P0| = 2.1e+01;  |L_end - L0| = 379 (walls exchange angular momentum);  mass error 0.0e+00;  wall reflections 381;  min r/(r_i+r_j) 0.984;  inside box True;  13.66 us per step (1.7 s)
 #   all runs: 325 merges; max fraction of momentum components outside the histogram range = 9.01e-03
 #
 # ---- timing (wall clock, local time; not part of the physics: differs from run to run) ----
 #   host grok-bot-vm-447813250 (Linux x86_64, 8 logical CPUs; Python 3.13.5, numba 0.68.1, 8 threads available); engine numba (compiled), single-threaded
-#   run 1: start 2026-11-21 12:04:04 EST, end 2026-11-21 12:04:06 EST, wall 1.79 s (of which 1.79 s in the time loop);  120000 time steps, 14.13 us per step (integration only), 14.93 us per step incl. sampling
-#   run 2: start 2026-11-21 12:04:16 EST, end 2026-11-21 12:04:18 EST, wall 1.80 s (of which 1.80 s in the time loop);  120000 time steps, 14.55 us per step (integration only), 15.01 us per step incl. sampling
-#   run 3: start 2026-11-21 12:04:18 EST, end 2026-11-21 12:04:20 EST, wall 1.51 s (of which 1.51 s in the time loop);  120000 time steps, 12.11 us per step (integration only), 12.60 us per step incl. sampling
-#   run 4: start 2026-11-21 12:04:20 EST, end 2026-11-21 12:04:21 EST, wall 1.36 s (of which 1.36 s in the time loop);  120000 time steps, 10.81 us per step (integration only), 11.31 us per step incl. sampling
-#   run 5: start 2026-11-21 12:04:21 EST, end 2026-11-21 12:04:23 EST, wall 1.65 s (of which 1.65 s in the time loop);  120000 time steps, 13.18 us per step (integration only), 13.72 us per step incl. sampling
-#   case total: 18.60 s (2026-11-21 12:04:04 EST -> 2026-11-21 12:04:23 EST): runs 8.12 s (mean 1.62 s per run), movie rendering 10.47 s, equilibrium sampling and analysis 0.02 s; charts are drawn afterwards and not included
+#   run 1: start 2026-12-05 11:35:39 EST, end 2026-12-05 11:35:41 EST, wall 2.15 s (of which 2.15 s in the time loop);  120000 time steps, 16.72 us per step (integration only), 17.94 us per step incl. sampling
+#   run 2: start 2026-12-05 11:35:57 EST, end 2026-12-05 11:35:59 EST, wall 1.97 s (of which 1.97 s in the time loop);  120000 time steps, 15.84 us per step (integration only), 16.44 us per step incl. sampling
+#   run 3: start 2026-12-05 11:35:59 EST, end 2026-12-05 11:36:00 EST, wall 1.68 s (of which 1.68 s in the time loop);  120000 time steps, 13.35 us per step (integration only), 14.02 us per step incl. sampling
+#   run 4: start 2026-12-05 11:36:00 EST, end 2026-12-05 11:36:02 EST, wall 1.45 s (of which 1.45 s in the time loop);  120000 time steps, 11.52 us per step (integration only), 12.09 us per step incl. sampling
+#   run 5: start 2026-12-05 11:36:02 EST, end 2026-12-05 11:36:04 EST, wall 1.71 s (of which 1.70 s in the time loop);  120000 time steps, 13.66 us per step (integration only), 14.20 us per step incl. sampling
+#   case total: 25.02 s (2026-12-05 11:35:39 EST -> 2026-12-05 11:36:04 EST): runs 8.97 s (mean 1.79 s per run), movie rendering 16.03 s, equilibrium sampling and analysis 0.02 s; charts are drawn afterwards and not included
 #
 # ---- entropies at the start and at the end (totals; in brackets per initial particle) ----
 #   S_pos  : 118.997 -> 98.1706  (1.1900 -> 0.9817; change -0.2083)

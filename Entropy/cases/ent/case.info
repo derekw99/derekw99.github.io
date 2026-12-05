@@ -1,6 +1,6 @@
-# ent.py (version 6.8) -- coarse-grained entropy, temperature and KE vs time, particles in a 3-D box
+# ent.py (version 6.9) -- coarse-grained entropy, temperature and KE vs time, particles in a 3-D box
 # input file: ent.inp
-# written: 2026-12-04 01:10:22 EST
+# written: 2026-12-05 11:35:55 EST
 # Summary: Original Project-2 baseline: dilute gas of 100 equal-mass particles, elastic collisions; the total entropy rises from a corner start to its finite-N plateau (10-run ensemble).
 #
 # ---- parameters ----
@@ -32,7 +32,10 @@
 #   AFitModel = both
 #   SlopeWindow = 0.5
 #   PlotBlock = 1
-#   Movie = 300
+#   Movie = auto
+#   MovieMaxMB = 8
+#   MovieMaxFrames = 2000
+#   MovieMinDt = 0
 #   MovieView = 3d
 #   MovieRotate = 360
 #   Seed = 12345
@@ -43,7 +46,7 @@
 #   NeighborCell = auto
 #   Debug = no
 #   Publish = no
-#   movie of run 1 (Movie = 300 frames, MovieView = 3d: 3-D perspective view, camera turns 360 deg): ent_movie.mp4
+#   movie of run 1 (Movie = auto -> 400 frames, dt = 2.50627, fps = 30, estimated 1.22 MB, actual 0.86 MB, MovieView = 3d: 3-D perspective view, camera turns 360 deg): ent_movie.mp4
 #
 # ---- physics (N0 = 100) ----
 #   number density n = N/V            = 0.0001
@@ -67,21 +70,21 @@
 #   momentum components outside the histogram range (max over samples) = 0.00e+00
 #   all particles inside box at end   = True
 #   |P| start, end (run 1)            = 4.649e-15, 2.248e+01  (walls exchange momentum with the gas)
-#   wall-clock time                   = 8.08 s
+#   wall-clock time                   = 11.68 s
 #
 # ---- timing (wall clock, local time; not part of the physics: differs from run to run) ----
 #   host grok-bot-vm-447813250 (Linux x86_64, 8 logical CPUs; Python 3.13.5, numba 0.68.1, 8 threads available); engine numba (compiled), single-threaded
-#   run 1: start 2026-12-04 01:10:14 EST, end 2026-12-04 01:10:14 EST, wall 0.09 s (of which 0.09 s in the time loop);  22858 events (5 particle-particle collisions, 2540 wall, 20313 cell crossings): 3.771 us per event, 17239.285 us per collision
-#   run 2: start 2026-12-04 01:10:22 EST, end 2026-12-04 01:10:22 EST, wall 0.05 s (of which 0.05 s in the time loop);  22621 events (4 particle-particle collisions, 2525 wall, 20092 cell crossings): 2.134 us per event, 12067.020 us per collision
-#   run 3: start 2026-12-04 01:10:22 EST, end 2026-12-04 01:10:22 EST, wall 0.05 s (of which 0.05 s in the time loop);  23172 events (7 particle-particle collisions, 2573 wall, 20592 cell crossings): 2.063 us per event, 6828.751 us per collision
-#   run 4: start 2026-12-04 01:10:22 EST, end 2026-12-04 01:10:22 EST, wall 0.06 s (of which 0.06 s in the time loop);  23296 events (9 particle-particle collisions, 2578 wall, 20709 cell crossings): 2.465 us per event, 6380.505 us per collision
-#   run 5: start 2026-12-04 01:10:22 EST, end 2026-12-04 01:10:22 EST, wall 0.05 s (of which 0.05 s in the time loop);  23230 events (5 particle-particle collisions, 2583 wall, 20642 cell crossings): 1.957 us per event, 9093.666 us per collision
-#   run 6: start 2026-12-04 01:10:22 EST, end 2026-12-04 01:10:22 EST, wall 0.05 s (of which 0.05 s in the time loop);  23488 events (10 particle-particle collisions, 2615 wall, 20862 cell crossings): 1.979 us per event, 4647.684 us per collision
-#   run 7: start 2026-12-04 01:10:22 EST, end 2026-12-04 01:10:22 EST, wall 0.05 s (of which 0.05 s in the time loop);  23517 events (5 particle-particle collisions, 2619 wall, 20893 cell crossings): 1.947 us per event, 9159.756 us per collision
-#   run 8: start 2026-12-04 01:10:22 EST, end 2026-12-04 01:10:22 EST, wall 0.05 s (of which 0.05 s in the time loop);  23393 events (5 particle-particle collisions, 2593 wall, 20795 cell crossings): 1.962 us per event, 9179.974 us per collision
-#   run 9: start 2026-12-04 01:10:22 EST, end 2026-12-04 01:10:22 EST, wall 0.05 s (of which 0.05 s in the time loop);  23040 events (7 particle-particle collisions, 2571 wall, 20462 cell crossings): 2.078 us per event, 6840.093 us per collision
-#   run 10: start 2026-12-04 01:10:22 EST, end 2026-12-04 01:10:22 EST, wall 0.05 s (of which 0.05 s in the time loop);  22751 events (6 particle-particle collisions, 2533 wall, 20212 cell crossings): 1.987 us per event, 7533.431 us per collision
-#   case total: 8.09 s (2026-12-04 01:10:14 EST -> 2026-12-04 01:10:22 EST): runs 0.52 s (mean 0.05 s per run), movie rendering 7.56 s, equilibrium sampling and analysis 0.01 s; charts are drawn afterwards and not included
+#   run 1: start 2026-12-05 11:35:43 EST, end 2026-12-05 11:35:43 EST, wall 0.10 s (of which 0.10 s in the time loop);  22858 events (5 particle-particle collisions, 2540 wall, 20313 cell crossings): 4.499 us per event, 20566.416 us per collision
+#   run 2: start 2026-12-05 11:35:54 EST, end 2026-12-05 11:35:54 EST, wall 0.05 s (of which 0.05 s in the time loop);  22621 events (4 particle-particle collisions, 2525 wall, 20092 cell crossings): 2.315 us per event, 13089.657 us per collision
+#   run 3: start 2026-12-05 11:35:54 EST, end 2026-12-05 11:35:54 EST, wall 0.05 s (of which 0.05 s in the time loop);  23172 events (7 particle-particle collisions, 2573 wall, 20592 cell crossings): 2.328 us per event, 7706.881 us per collision
+#   run 4: start 2026-12-05 11:35:54 EST, end 2026-12-05 11:35:54 EST, wall 0.05 s (of which 0.05 s in the time loop);  23296 events (9 particle-particle collisions, 2578 wall, 20709 cell crossings): 2.147 us per event, 5557.564 us per collision
+#   run 5: start 2026-12-05 11:35:54 EST, end 2026-12-05 11:35:54 EST, wall 0.05 s (of which 0.05 s in the time loop);  23230 events (5 particle-particle collisions, 2583 wall, 20642 cell crossings): 2.308 us per event, 10725.117 us per collision
+#   run 6: start 2026-12-05 11:35:54 EST, end 2026-12-05 11:35:54 EST, wall 0.05 s (of which 0.05 s in the time loop);  23488 events (10 particle-particle collisions, 2615 wall, 20862 cell crossings): 2.173 us per event, 5105.019 us per collision
+#   run 7: start 2026-12-05 11:35:54 EST, end 2026-12-05 11:35:54 EST, wall 0.05 s (of which 0.05 s in the time loop);  23517 events (5 particle-particle collisions, 2619 wall, 20893 cell crossings): 2.193 us per event, 10316.372 us per collision
+#   run 8: start 2026-12-05 11:35:54 EST, end 2026-12-05 11:35:54 EST, wall 0.05 s (of which 0.05 s in the time loop);  23393 events (5 particle-particle collisions, 2593 wall, 20795 cell crossings): 2.309 us per event, 10801.983 us per collision
+#   run 9: start 2026-12-05 11:35:54 EST, end 2026-12-05 11:35:55 EST, wall 0.06 s (of which 0.06 s in the time loop);  23040 events (7 particle-particle collisions, 2571 wall, 20462 cell crossings): 2.504 us per event, 8240.938 us per collision
+#   run 10: start 2026-12-05 11:35:55 EST, end 2026-12-05 11:35:55 EST, wall 0.05 s (of which 0.05 s in the time loop);  22751 events (6 particle-particle collisions, 2533 wall, 20212 cell crossings): 2.367 us per event, 8975.307 us per collision
+#   case total: 11.69 s (2026-12-05 11:35:43 EST -> 2026-12-05 11:35:55 EST): runs 0.59 s (mean 0.06 s per run), movie rendering 11.09 s, equilibrium sampling and analysis 0.01 s; charts are drawn afterwards and not included
 #
 # ---- entropies at the start and at the end (totals; in brackets per initial particle) ----
 #   S_pos  : 0 -> 415.476  (0.0000 -> 4.1548; change +4.1548)
