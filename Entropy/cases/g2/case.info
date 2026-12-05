@@ -1,14 +1,14 @@
-# ent_g.py (version 6.8.1) -- series summary: self-gravitating, merging particles in a 3-D box
+# ent_g.py (version 6.9) -- series summary: self-gravitating, merging particles in a 3-D box
 # input file: g2.inp
-# written: 2026-12-04 01:50:09 EST
-# Summary: Gravity series: the ent_g_small set-up (100 particles, R = 0.5, 40^3 corner of a 100^3 box, T0 ~ 1, merge on contact) for G = 0, 0.25, 0.5, 1 (initial virial ratio 2KE/|U| ~ inf, 4.8, 2.4, 1.2); G = 0 is the sticky free gas (merges by random contact only); 4 runs per G; regression of the growth rate a on G.
+# written: 2026-12-05 14:03:39 EST
+# Summary: Gravity series: 500 particles, R = 0.5, 100^3 corner of a 100^3 box, T0 ~ 1, merge on contact) for G = 0, 0.25, 0.5, 1 (initial virial ratio 2KE/|U| ~ inf, 4.8, 2.4, 1.2); G = 0 is the sticky free gas (merges by random contact only); 4 runs per G; regression of the growth rate a on G.
 #
 # ---- parameters ----
 #   N = 500
 #   R = 0.5
 #   Mass = 1.0
 #   Box = 500x500x500
-#   InitRegion = 40x40x40
+#   InitRegion = 100x100x100
 #   InitCorner = 0,0,0
 #   KEMin = 1
 #   KEMax = 2
@@ -17,7 +17,7 @@
 #   TimeStep = 0.005
 #   Merge = yes
 #   MergeRadiusRule = volume
-#   TotalTime = 1000
+#   TotalTime = 5000
 #   OutputInterval = 2
 #   Cells = 3x3x3
 #   EntropyVariable = momentum
@@ -29,9 +29,12 @@
 #   AFitModel = both
 #   SlopeWindow = 0.8
 #   PlotBlock = 5
-#   Movie = 300
+#   Movie = 5000
+#   MovieMaxMB = 8
+#   MovieMaxFrames = 2000
+#   MovieMinDt = 0
 #   MovieView = 3d
-#   MovieRotate = 360
+#   MovieRotate = 0
 #   Seed = 2026
 #   Runs = 4
 #   EqSamples = 200
@@ -40,7 +43,7 @@
 #   Publish = no
 #   series: G = 0, 0.25, 0.5, 1   (curves: G)
 #   engine = numba
-#   timing (version 6.5): host grok-bot-vm-447813250 (Linux x86_64, 8 logical CPUs; Python 3.13.5, numba 0.68.1, 8 threads available); engine numba (compiled), single-threaded; all cases 2026-12-04 01:46:34 EST -> 2026-12-04 01:50:05 EST, 210.3 s (column wall_s = per case; per-run details in the per-case files)
+#   timing (version 6.5): host MBP1.local (Darwin x86_64, 16 logical CPUs; Python 3.11.11, numba 0.63.1, 16 threads available); engine numba (compiled), single-threaded; all cases 2026-12-05 12:27:00 EST -> 2026-12-05 14:03:29 EST, 5789.1 s (column wall_s = per case; per-run details in the per-case files)
 #
 # ---- per-case files (full header and time table) ----
 #   G=0                           : g2_G0.info
@@ -50,33 +53,31 @@
 #
 # ---- summary (entropies are totals; S/N0 = per initial particle; convergence = reach and stay above 0.99 of the rise S(0) -> plateau; slope = least-squares dS/dt over the late window; a_exp = growth rate from ln S_total = ln S0 + a t, a_lin = (dS_total/dt)/<S_total>, same window) ----
 #   KE_end/KE0, T_end, N_end and the *_end/N0 entropies (S_mom: EntropyVariable = momentum) are ensemble means at t = TotalTime; wall_s is the wall-clock time for all runs of a case
-#   merges column = 0 here (see the per-case files); per case: G=0: t_ff inf, merges/run 152.2, max|dE|/KE0 1.5e-15; G=0.25: t_ff 12.3, merges/run 493.0, max|dE|/KE0 4.8e-05; G=0.5: t_ff 8.68, merges/run 497.2, max|dE|/KE0 1.8e-04; G=1: t_ff 6.14, merges/run 499.0, max|dE|/KE0 9.8e-04
+#   merges column = 0 here (see the per-case files); per case: G=0: t_ff inf, merges/run 58.8, max|dE|/KE0 7.6e-16; G=0.25: t_ff 48.5, merges/run 259.2, max|dE|/KE0 8.4e-06; G=0.5: t_ff 34.3, merges/run 475.0, max|dE|/KE0 9.9e-05; G=1: t_ff 24.3, merges/run 491.2, max|dE|/KE0 5.2e-04
 #         G      N0  S_eq/N0 Spos_pl/N0 t_conv_pos  t_reach t_conv_tot    dSpos/dt       +/-    dStot/dt       +/- dStot/dt/N0        a_exp       +/-        a_lin       +/-    merges  KE_end/KE0    T_end    N_end E_int/KE0 Spos_end/N0 S_mom_end/N0 Smix_end/N0 Stot_end/N0       T0  wall_s
-          0     500   3.2685     2.2624        480      374        880   +0.001906    0.0079     +0.4582    0.0038  +0.0009165  +1.7339e-04  2.11e-06  +1.7356e-04  2.15e-06          0    0.69963   1.0018    347.8    0.3004      2.2555       2.6294      0.6035      5.4883   0.9955   156.1
-       0.25     500   3.2685     0.0000        n/a      n/a        n/a          +0         0    -0.05349      0.02   -0.000107  -9.4705e-04  5.10e-04  -8.8283e-04  4.58e-04          0    0.03647   2.6350      7.0   -0.9888      0.0000       0.0759      0.0104      0.0863   0.9955    21.6
-        0.5     500   3.2685     0.0000        n/a      n/a        n/a          +0         0    -0.01212    0.0046  -2.424e-05  -7.1946e-04  3.89e-04  -6.2098e-04  3.20e-04          0    0.01803   2.8210      2.8   -3.0041      0.0000       0.0326      0.0036      0.0362   0.9955    17.7
-          1     500   3.2685     0.0000        n/a      n/a        n/a          +0         0  -1.518e-19   1.2e-18  -3.036e-22  +0.0000e+00       nan  +0.0000e+00       nan          0    0.00037   0.1820      1.0   -7.0683      0.0000       0.0140      0.0000      0.0140   0.9955    14.8
+          0     500   3.2685     2.9026        308      308       2144     -0.0178    0.0015    +0.05523    0.0014  +0.0001105  +1.5669e-05  3.78e-07  +1.6216e-05  4.07e-07          0    0.86477   0.9744    441.2    0.1352      2.8829       3.5799      0.3592      6.8220   0.9944  2329.1
+       0.25     500   3.2685     1.5393       2246      194        n/a    -0.02135    0.0046    -0.07098     0.011   -0.000142  -3.9508e-05  5.63e-06  -3.9434e-05  5.63e-06          0    0.27480   0.5685    240.8    0.1362      1.5242       1.7038      0.2511      3.4792   0.9944  2871.4
+        0.5     500   3.2685     0.0969        276      276        n/a   -0.008317    0.0016    -0.08144    0.0069  -0.0001629  -2.9458e-04  3.11e-05  -2.7475e-04  2.61e-05          0    0.13796   2.6458     25.0   -0.5106      0.0902       0.2570      0.0258      0.3730   0.9944   428.4
+          1     500   3.2685     0.0153        778      778        n/a   -0.004121   0.00089    -0.02205     0.003  -4.409e-05  -2.3736e-04  6.40e-05  -2.2759e-04  6.12e-05          0    0.13190   6.7727      8.8   -2.0765      0.0106       0.1041      0.0122      0.1268   0.9944   159.8
 #
 # ---- end-of-run regression of the entropy growth rate a (S_total = S0 exp(a t)) vs x = G ----
 #   models through the origin (version 6.3; no intercept, a ~ 0 at x = 0; AFitModel = both): (A) linear: a = c1 x; (B) quadratic: a = c1 x + c2 x^2
 #         G             a        +/-         a_lin        +/-   a_lin/a     res_line    /err     res_quad    /err
-          0  +1.73388e-04   2.11e-06  +1.73556e-04   2.15e-06    1.0010  +1.7339e-04  +82.06  +1.7339e-04  +82.06
-       0.25  -9.47051e-04   5.10e-04  -8.82830e-04   4.58e-04    0.9322  -5.1260e-04   -1.01  -2.4937e-18   -0.00
-        0.5  -7.19457e-04   3.89e-04  -6.20975e-04   3.20e-04    0.8631  +1.4945e-04   +0.38  -5.8547e-18   -0.00
-          1  +0.00000e+00        nan  +0.00000e+00        nan       nan  +1.7378e-03    +nan  -3.2597e-03    +nan
-#   (A) linear model a = c1 x (weighted by 1/err(a)^2; 3 points, 1 parameter):
-#     weighted  : c1 = -1.73782e-03 +/- 4.22e-02;  R^2 (uncentred) = 0.0008;  reduced chi^2 = 3.37e+03;  chi^2 = 6735, AIC = 6737
+          0  +1.56694e-05   3.78e-07  +1.62155e-05   4.07e-07    1.0349  +1.5669e-05  +41.43  +1.5669e-05  +41.43
+       0.25  -3.95079e-05   5.63e-06  -3.94343e-05   5.63e-06    0.9981  +1.3172e-05   +2.34  +7.4904e-06   +1.33
+        0.5  -2.94581e-04   3.11e-05  -2.74752e-04   2.61e-05    0.9327  -1.8922e-04   -6.08  -1.7219e-04   -5.53
+          1  -2.37358e-04   6.40e-05  -2.27587e-04   6.12e-05    0.9588  -2.6640e-05   -0.42  +1.2099e-04   +1.89
+#   (A) linear model a = c1 x (weighted by 1/err(a)^2; 4 points, 1 parameter):
+#     weighted  : c1 = -2.10718e-04 +/- 4.87e-04;  R^2 (uncentred) = 0.0588;  reduced chi^2 = 586;  chi^2 = 1759, AIC = 1761
 #       (reduced chi^2 > 1: errors scaled by sqrt(chi2_red); the model misses some points by more than err(a), or err(a) from few runs is underestimated)
-#     unweighted: c1 = -4.54469e-04 +/- 5.46e-04;  R^2 (uncentred) = 0.1877
-#     same fit for a_lin (cross-check): c1 = -1.49051e-03 +/- 3.44e-02;  R^2 (uncentred) = 0.0009;  reduced chi^2 = 3.25e+03
-#   (B) quadratic model a = c1 x + c2 x^2 (weighted by 1/err(a)^2; 3 points, 2 parameters):
-#     weighted  : c1 = -6.13750e-03 +/- 3.41e-01, c2 = +9.39717e-03 +/- 7.17e-01, cov(c1,c2) = -2.405e-01 (correlation -0.985);  R^2 (uncentred) = 0.0010;  reduced chi^2 = 6.73e+03;  chi^2 = 6733, AIC = 6737
+#     unweighted: c1 = -3.00591e-04 +/- 8.18e-05;  R^2 (uncentred) = 0.8183
+#     same fit for a_lin (cross-check): c1 = -2.19944e-04 +/- 4.58e-04;  R^2 (uncentred) = 0.0714;  reduced chi^2 = 546
+#   (B) quadratic model a = c1 x + c2 x^2 (weighted by 1/err(a)^2; 4 points, 2 parameters):
+#     weighted  : c1 = -1.31209e-04 +/- 1.09e-03, c2 = -2.27139e-04 +/- 2.61e-03, cov(c1,c2) = -2.380e-06 (correlation -0.838);  R^2 (uncentred) = 0.0624;  reduced chi^2 = 876;  chi^2 = 1752, AIC = 1756
 #       (reduced chi^2 > 1: errors scaled by sqrt(chi2_red); the model misses some points by more than err(a), or err(a) from few runs is underestimated)
-#     unweighted: c1 = -3.68468e-03 +/- 8.55e-04, c2 = +3.71695e-03 +/- 9.49e-04, cov(c1,c2) = -7.821e-07 (correlation -0.964);  R^2 (uncentred) = 0.9064
-#     same fit for a_lin (cross-check): c1 = -5.82069e-03 +/- 3.00e-01, c2 = +9.15748e-03 +/- 6.26e-01, cov(c1,c2) = -1.851e-01 (correlation -0.987);  R^2 (uncentred) = 0.0012;  reduced chi^2 = 6.5e+03
-#   model comparison (A vs B): dchi^2 = chi^2_A - chi^2_B = 1.157, dAIC = AIC_A - AIC_B = -0.8425, dAICc n/a (unweighted dAIC = 6.642):  c2 marginal (|dAIC| <= 2): the data hardly distinguish the two models
-#   x = 0 point: a = +1.734e-04 +/- 2.11e-06; every model gives 0 there, so this residual (+82.06 err) tests the forced zero (drift of the reference case)
-#   for comparison, the v6.2 straight line with intercept a = c0 + c1 x: c1 = -2.12871e-03, c0 = +1.73383e-04, R^2 (centred) = 0.8488, reduced chi^2 = 1.52
-#   WARNING: weighted fits leave out x = 1 (a = +0, err = nan, S constant in the window): no usable error of a (the unweighted fits keep them)
-#   note: 1 of 4 cases have S_total constant in the fit window (a = 0 exactly, no error): see the per-case files
-#   note: 2 of 4 cases have S ~ saturated (a ~ 0): there a measures only the residual drift of a nearly stationary entropy
+#     unweighted: c1 = -6.40454e-04 +/- 2.83e-04, c2 = +3.91075e-04 +/- 3.14e-04, cov(c1,c2) = -8.580e-08 (correlation -0.964);  R^2 (uncentred) = 0.8976
+#     same fit for a_lin (cross-check): c1 = -1.38275e-04 +/- 1.04e-03, c2 = -2.25569e-04 +/- 2.41e-03, cov(c1,c2) = -2.102e-06 (correlation -0.842);  R^2 (uncentred) = 0.0755;  reduced chi^2 = 816
+#   model comparison (A vs B): dchi^2 = chi^2_A - chi^2_B = 6.648, dAIC = AIC_A - AIC_B = 4.648, dAICc = -5.352 (unweighted dAIC = 0.2941):  c2 justified (AIC_lin - AIC_quad > 2): the quadratic model is preferred
+#   x = 0 point: a = +1.567e-05 +/- 3.78e-07; every model gives 0 there, so this residual (+41.43 err) tests the forced zero (drift of the reference case)
+#   for comparison, the v6.2 straight line with intercept a = c0 + c1 x: c1 = -2.65581e-04, c0 = +1.56943e-05, R^2 (centred) = 0.8267, reduced chi^2 = 18.2
+#   note: for G=0; G=0.25; G=0.5; G=1 an entropy peaks and then falls (no steady plateau); the convergence time there is only the time to first reach the late-time level
