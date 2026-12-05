@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   // Bump ASSET_VER (and the ?v= query on script/css in index.html) on every asset edit.
-  var ASSET_VER = "20261204b";
+  var ASSET_VER = "20261205a";
   var SYSTEMS = [
     { id: "elastic",   name: "Elastic Collision" },
     { id: "inelastic", name: "Inelastic Collision" },
@@ -19,6 +19,75 @@
     return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
     });
+  }
+
+  function paramOf(c, name) {
+    var rows = c && c.params ? c.params : [];
+    for (var i = 0; i < rows.length; i++) {
+      if (rows[i][0] === name) return String(rows[i][1]);
+    }
+    return null;
+  }
+
+  function caseSubtitle(c) {
+    // N, plus the parameter that varies in a series (or G / energy / merge when set).
+    var bits = [];
+    var n = paramOf(c, "N");
+    if (n) bits.push("N = " + n);
+    var fields = [
+      ["EnergyChange", "ΔE"],
+      ["MergeProbability", "p_merge"],
+      ["InelasticProbability", "p_inel"],
+      ["G", "G"],
+      ["LJEpsilon", "ε"],
+      ["LJRmin", "Rmin"]
+    ];
+    for (var i = 0; i < fields.length; i++) {
+      var val = paramOf(c, fields[i][0]);
+      if (val == null) continue;
+      var series = val.indexOf(",") >= 0;
+      var key = fields[i][0];
+      if (key === "InelasticProbability" && !series && (val === "0" || val === "0.0")) continue;
+      if (key === "LJEpsilon" && !series && (val === "1" || val === "1.0")) continue;
+      if (key === "LJRmin" && !series) continue;
+      if (series || key === "G" || key === "EnergyChange" || key === "MergeProbability"
+          || key === "InelasticProbability") {
+        bits.push(fields[i][1] + " = " + val);
+      }
+    }
+    return bits.join(" · ");
+  }
+
+  function closeSidebarMobile() {
+    document.body.classList.remove("sidebar-open");
+    var btn = $("sidebar-toggle");
+    if (btn) btn.setAttribute("aria-expanded", "false");
+  }
+
+  function renderSidebar() {
+    var list = casesOf(cur.system);
+    var title = (SYS[cur.system] ? SYS[cur.system].name : cur.system) + " (" + list.length + ")";
+    var head = $("sidebar-title");
+    var btn = $("sidebar-toggle");
+    if (head) head.textContent = title;
+    if (btn) btn.textContent = title;
+    var nav = $("case-list");
+    if (!nav) return;
+    nav.innerHTML = list.map(function (c, i) {
+      var sub = caseSubtitle(c);
+      var href = "#" + cur.system + "/" + encodeURIComponent(c.key);
+      return "<a class='case-item" + (i === cur.i ? " is-current" : "") + "' href='" + href
+        + "' data-i='" + i + "'>"
+        + "<span class='case-num'>" + (i + 1) + "</span>"
+        + "<span class='case-text'><span class='case-key'>" + esc(c.key) + "</span>"
+        + (sub ? "<span class='case-sub'>" + esc(sub) + "</span>" : "")
+        + "</span></a>";
+    }).join("") || "<p class='case-empty'>No cases in this system.</p>";
+    var active = nav.querySelector(".is-current");
+    if (active && active.scrollIntoView) {
+      try { active.scrollIntoView({ block: "nearest", inline: "nearest" }); }
+      catch (e) { active.scrollIntoView(false); }
+    }
   }
 
   function casesOf(sys) {
@@ -82,7 +151,7 @@
       : "No cases";
     $("prev").disabled = !list.length;
     $("next").disabled = !list.length;
-    if (!c) return;
+    if (!c) { renderSidebar(); return; }
 
     var ent = $("entropy");
     ent.src = caseUrl(c, c.entropy_chart);
@@ -159,6 +228,7 @@
       return "<p class='sys-blurb'>" + esc(para).replace(/\n/g, "<br>") + "</p>";
     }).join("") + "<p class='more'><a href='about.html#" + esc(c.system) + "'>More about "
       + esc((SYS[c.system] || {}).name || "this system") + "</a></p>";
+    renderSidebar();
   }
 
   function go(delta, replace) {
@@ -198,6 +268,23 @@
       cur.movie = 0;
       setHash(false);
       render();
+    });
+    $("case-list").addEventListener("click", function (e) {
+      var a = e.target.closest ? e.target.closest("a.case-item") : null;
+      if (!a) return;
+      e.preventDefault();
+      var i = parseInt(a.getAttribute("data-i"), 10);
+      if (isFinite(i) && i !== cur.i) {
+        cur.i = i;
+        cur.movie = 0;
+        setHash(false);
+        render();
+      }
+      closeSidebarMobile();
+    });
+    $("sidebar-toggle").addEventListener("click", function () {
+      var open = document.body.classList.toggle("sidebar-open");
+      this.setAttribute("aria-expanded", open ? "true" : "false");
     });
     $("movie-sel").addEventListener("change", function () {
       cur.movie = parseInt($("movie-sel").value, 10) || 0;
