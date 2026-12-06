@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   // Bump ASSET_VER (and the ?v= query on script/css in index.html) on every asset edit.
-  var ASSET_VER = "20261203155106";
+  var ASSET_VER = "20261205a";
   var TYPES = {
     newton:     { name: "Newton",     anchor: "newton" },
     mandelbrot: { name: "Mandelbrot", anchor: "mandelbrot" },
@@ -23,7 +23,7 @@
   var cache = {};
   var cur = { type: "newton", func: "any", i: 0 };
   var $ = function (id) { return document.getElementById(id); };
-  var img = $("img"), desc = $("desc"), counter = $("counter");
+  var img = $("img"), desc = $("desc"), counter = $("counter"), topFile = $("top-filename");
   var sel = $("type"), funcSel = $("func"), go = $("goto");
   var openDetails = false;
 
@@ -223,12 +223,25 @@
     setPlaying(!playing);
   }
 
-  function renderEmpty() {
+  function setTopFile(name) {
+    if (!topFile) return;
+    topFile.textContent = name || "";
+    if (name) topFile.setAttribute("title", name);
+    else topFile.removeAttribute("title");
+  }
+
+  function syncHeaderVar() {
+    var h = document.querySelector(".gallery-top");
+    if (h) document.documentElement.style.setProperty("--header-h", h.offsetHeight + "px");
+  }
+
+    function renderEmpty() {
     $("stage").classList.add("is-empty");
     img.removeAttribute("src");
     img.alt = "No maps";
     var T = TYPES[cur.type], f = funcMeta(cur.func);
     counter.textContent = T.name + " · 0 / 0";
+    setTopFile("");
     go.value = ""; go.max = 0;
     $("full").removeAttribute("href");
     desc.innerHTML = '<p class="err">No maps for this combination' +
@@ -236,6 +249,7 @@
     setControlsEnabled(false);
     clearTimer();
     setHash();
+    syncHeaderVar();
   }
 
   var keep = [];
@@ -257,6 +271,7 @@
     img.src = e.img;
     img.alt = T.name + " map " + (cur.i + 1) + ": " + e.id;
     counter.textContent = T.name + " \u00b7 " + (cur.i + 1) + " / " + list.length;
+    setTopFile(e.id);
     go.max = list.length; go.value = cur.i + 1;
     $("full").href = e.img;
     setHash();
@@ -280,6 +295,7 @@
     $("det").addEventListener("toggle", function (ev) { openDetails = ev.target.open; });
     preload(list);
     bumpTimer();
+    syncHeaderVar();
   }
 
   function show(i) {
@@ -312,6 +328,7 @@
     };
     if (cache[type]) return apply();
     counter.textContent = "Loading\u2026";
+    setTopFile("");
     fetch("data/" + type + ".json?v=" + ASSET_VER).then(function (r) {
       if (!r.ok) throw new Error(r.status);
       return r.json();
@@ -389,9 +406,12 @@
     if (h.type !== cur.type || h.func !== cur.func || h.i !== cur.i) load(h.type, h.func, h.i);
   });
 
+  window.addEventListener("resize", syncHeaderVar);
+
   function start() {
     if (start.done) return;
     start.done = true;
+    syncHeaderVar();
     var h = fromHash();
     load(h.type, h.func, h.i);
   }

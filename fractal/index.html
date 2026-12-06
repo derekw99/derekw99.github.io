@@ -7,12 +7,12 @@
   <meta name="description" content="Gallery of Newton, Mandelbrot and Julia Fractal Maps generated from one family of complex functions.">
   <link rel="icon" href="data:,">
   <!-- Bump ?v= here and ASSET_VER in gallery.js whenever these assets change. -->
-  <link rel="stylesheet" href="style.css?v=20261203155106">
+  <link rel="stylesheet" href="style.css?v=20261205a">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="gallery.js?v=20261203155106"></script>
+  <script defer src="gallery.js?v=20261205a"></script>
 </head>
-<body>
+<body class="gallery-page">
   <header class="top gallery-top">
     <div class="top-bar">
       <div class="brand">
@@ -39,24 +39,21 @@
         <label class="field"><span>Go to #</span>
           <input id="goto" type="number" min="1" value="1" inputmode="numeric">
         </label>
-        <div class="field">
-          <span>&nbsp;</span>
-          <span class="goto-row">
-            <button type="button" class="btn-random" id="rand" title="Random map (R)">Random</button>
-            <button type="button" class="btn-random btn-slide" id="slide" title="Slideshow (Space)" aria-pressed="false">▶ Slideshow</button>
-            <select id="slide-secs" aria-label="Seconds between maps" title="Seconds between maps">
-              <option value="3">3s</option>
-              <option value="5">5s</option>
-              <option value="10" selected>10s</option>
-              <option value="20">20s</option>
-              <option value="30">30s</option>
-              <option value="60">60s</option>
-            </select>
-          </span>
+        <div class="goto-row">
+          <button type="button" class="btn-random" id="rand" title="Random map (R)">Random</button>
+          <button type="button" class="btn-random btn-slide" id="slide" title="Slideshow (Space)" aria-pressed="false">▶ Slideshow</button>
+          <select id="slide-secs" aria-label="Seconds between maps" title="Seconds between maps">
+            <option value="3">3s</option>
+            <option value="5">5s</option>
+            <option value="10" selected>10s</option>
+            <option value="20">20s</option>
+            <option value="30">30s</option>
+            <option value="60">60s</option>
+          </select>
         </div>
-                <div class="field counter-wrap">
-          <span>&nbsp;</span>
-          <div class="counter" id="counter" aria-live="polite">&nbsp;</div>
+        <div class="status" aria-live="polite">
+          <span class="top-filename" id="top-filename"></span>
+          <div class="counter" id="counter">&nbsp;</div>
         </div>
       </div>
     </div>
