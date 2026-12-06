@@ -23,6 +23,13 @@ and its zooms (same name, neighbouring numbers) sit next to each other. gallery.
 the same way, so the order never depends on where a list came from.
 
 The runner (run.py in the Fractal repo) calls this with --new-only --refresh <names> --bump-version.
+
+Analysis text: when the Fractal checkout has Maps_<Type>/analysis/<name>.md (written by
+what_fractal.py), its text (without the version comment and the title line) goes into the
+list entry as "analysis", and gallery.js shows it at the bottom of the description box.
+This is refreshed for every listed map on every run, also with --new-only; the line
+"ANALYSIS_CHANGED <n>" tells the runner whether anything changed. --analysis-only skips
+the image work and only refreshes that text.
 """
 import argparse, datetime, json, os, re, sys
 from concurrent.futures import ProcessPoolExecutor
@@ -92,6 +99,44 @@ def entry_for(j, folder, quality):
     return t, e
 
 
+ANALYSIS_DIR = "analysis"
+
+
+def analysis_text(repo, folder, name):
+    f = repo / folder / ANALYSIS_DIR / (name + ".md")
+    if not f.exists():
+        return None
+    lines = f.read_text(encoding="utf-8").splitlines()
+    version = None
+    out = []
+    for ln in lines:
+        m = re.match(r"^<!--\s*what_fractal\s+(\S+)", ln)
+        if m:
+            version = m.group(1)
+            continue
+        if ln.startswith("# ") and not out:
+            continue
+        out.append(ln)
+    text = "\n".join(out).strip()
+    return {"v": version, "md": text} if text else None
+
+
+def attach_analysis(entries, repo):
+    """Put each map's analysis .md into its list entry. Returns how many entries changed."""
+    changed = 0
+    for t, d in entries.items():
+        for name, e in d.items():
+            new = analysis_text(repo, e.get("source", ""), name)
+            if new is None:
+                if "analysis" in e:
+                    del e["analysis"]
+                    changed += 1
+            elif e.get("analysis") != new:
+                e["analysis"] = new
+                changed += 1
+    return changed
+
+
 def bump_version():
     """Change the ?v= / ASSET_VER cache-buster everywhere it is written."""
     new = datetime.datetime.now().strftime("%Y%m%d%H%M%S")
@@ -130,10 +175,14 @@ def main():
     ap.add_argument("--refresh", nargs="*", default=[], metavar="NAME",
                     help="with --new-only: also redo these maps (they were re-rendered)")
     ap.add_argument("--bump-version", action="store_true", help="change the ?v= cache-buster")
+    ap.add_argument("--analysis-only", action="store_true",
+                    help="only refresh the analysis text of the listed maps (no images)")
     ap.add_argument("--allow-shrink", action="store_true",
                     help="allow a full rebuild to list fewer maps than the current lists")
     a = ap.parse_args()
 
+    if a.analysis_only:
+        a.new_only = True
     refresh = set(a.refresh)
     if a.refresh and not a.new_only:
         ap.error("--refresh needs --new-only")
@@ -142,7 +191,7 @@ def main():
     entries = {t: ({e["id"]: e for e in old[t]} if a.new_only else {}) for t in TYPES.values()}
     jobs = []
     added = []
-    for folder in FOLDERS:
+    for folder in ([] if a.analysis_only else FOLDERS):
         for jf in sorted((a.repo / folder).glob("*.json")):
             if a.new_only and jf.stem in known and jf.stem not in refresh:
                 continue  # already listed (and, in a partial checkout, its PNG may be absent)
@@ -174,6 +223,9 @@ def main():
             sys.exit(f"refusing to shrink the lists from {before} to {after} maps "
                      f"(is this a partial checkout?). Use --new-only, or --allow-shrink.")
 
+    n_analysis = attach_analysis(entries, a.repo)
+    print("ANALYSIS_CHANGED", n_analysis)
+
     (OUT / "data").mkdir(parents=True, exist_ok=True)
     for t, d in entries.items():
         lst = sorted(d.values(), key=lambda e: natural(e["id"]))
@@ -181,7 +233,7 @@ def main():
         print(t, len(lst), "maps")
     for name in added:
         print("ADDED", name)
-    if a.bump_version and added:
+    if a.bump_version and (added or n_analysis):
         bump_version()
 
 

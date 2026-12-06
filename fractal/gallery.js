@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   // Bump ASSET_VER (and the ?v= query on script/css in index.html) on every asset edit.
-  var ASSET_VER = "20261205a";
+  var ASSET_VER = "20261205214348";
   var TYPES = {
     newton:     { name: "Newton",     anchor: "newton" },
     mandelbrot: { name: "Mandelbrot", anchor: "mandelbrot" },
@@ -261,6 +261,55 @@
     });
   }
 
+  // Small Markdown subset for the what_fractal analysis: "## " headings, "- " bullets,
+  // pipe tables, **bold**, `code`. Everything is escaped first.
+  function inlineMd(s) {
+    return esc(s).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>");
+  }
+  function mdHtml(src) {
+    var out = [], list = false, table = null;
+    function flush() {
+      if (list) { out.push("</ul>"); list = false; }
+      if (table) {
+        var h = '<table class="params ana-table"><tr>' + table[0].map(function (c) { return "<th>" + inlineMd(c) + "</th>"; }).join("") + "</tr>";
+        table.slice(1).forEach(function (r) { h += "<tr>" + r.map(function (c) { return "<td>" + inlineMd(c) + "</td>"; }).join("") + "</tr>"; });
+        out.push(h + "</table>"); table = null;
+      }
+    }
+    String(src).split("\n").forEach(function (ln) {
+      var t = ln.trim();
+      if (/^\|/.test(t)) {
+        if (list) { out.push("</ul>"); list = false; }
+        var cells = t.replace(/^\||\|$/g, "").split("|").map(function (c) { return c.trim(); });
+        if (cells.every(function (c) { return /^:?-+:?$/.test(c); })) return;
+        (table = table || []).push(cells); return;
+      }
+      if (table) flush();
+      if (/^- /.test(t)) {
+        if (!list) { out.push("<ul>"); list = true; }
+        out.push("<li>" + inlineMd(t.slice(2)) + "</li>"); return;
+      }
+      flush();
+      if (/^#{2,4} /.test(t)) { out.push('<p class="ana-h">' + inlineMd(t.replace(/^#+ /, "")) + "</p>"); return; }
+      if (t) out.push("<p>" + inlineMd(t) + "</p>");
+    });
+    flush();
+    return out.join("");
+  }
+  var openAnalysis = false;
+  function analysisHtml(a) {
+    if (!a || !a.md) return "";
+    var parts = a.md.split(/^## Details\s*$/m);
+    var summary = parts[0].replace(/^## Summary\s*$/m, "");
+    var html = '<div class="analysis"><span class="label">What fractal' +
+      (a.v ? ' <span class="ana-v">what_fractal ' + esc(a.v) + "</span>" : "") + "</span>" + mdHtml(summary);
+    if (parts[1]) {
+      html += '<details id="ana-det"' + (openAnalysis ? " open" : "") + "><summary>Analysis details</summary>" +
+        mdHtml(parts[1]) + "</details>";
+    }
+    return html + "</div>";
+  }
+
   function render() {
     var list = filtered(), T = TYPES[cur.type];
     if (!list.length) { renderEmpty(); return; }
@@ -288,11 +337,13 @@
     }
     html += '<details id="det"' + (openDetails ? " open" : "") + '><summary>Show parameters</summary>' +
       paramsHtml(cur.type, e) + "</details>";
+    html += analysisHtml(e.analysis);
     desc.innerHTML = html;
     tex($("m-f"), funcTex(e) + ",\\quad " + defsTex(e));
     tex($("m-it"), iterTex(cur.type));
     if (cur.type === "mandelbrot") tex($("m-map"), mapTex(e.mapping));
     $("det").addEventListener("toggle", function (ev) { openDetails = ev.target.open; });
+    if ($("ana-det")) $("ana-det").addEventListener("toggle", function (ev) { openAnalysis = ev.target.open; });
     preload(list);
     bumpTimer();
     syncHeaderVar();

@@ -189,3 +189,13 @@ article td, article th { border: 1px solid var(--line); padding: 5px 12px; text-
 .figs figcaption { font-size: 13px; color: var(--muted); margin-top: 4px; }
 @media (max-width: 600px) { h1 { font-size: 26px; }
   .counter { margin-left: 0; } article { padding: 4px 16px 18px; } }
+
+/* what_fractal analysis at the bottom of the description box */
+.analysis { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 14px; }
+.analysis ul { margin: 4px 0 6px; padding-left: 20px; }
+.analysis li { margin: 2px 0; }
+.analysis p { margin: 4px 0; }
+.analysis .ana-h { font-weight: 600; color: var(--muted); margin-top: 8px; }
+.analysis .ana-v { text-transform: none; letter-spacing: 0; font-size: 11px; margin-left: 6px; opacity: .8; }
+table.ana-table { font-size: 13px; }
+table.ana-table th { width: auto; }
