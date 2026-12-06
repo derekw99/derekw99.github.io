@@ -1,0 +1,18 @@
+# FreeSoc, thin market. Run: python3 socsim.py cases/freesoc/free_sparse.inp
+
+Scenario: FreeSoc
+Description: The same closed society, but only 10% of people give $1 each transaction, for 60,000 transactions. Asks whether a thinner market still grows the same inequality, just more slowly.
+
+N: 100
+InitW: 100
+PercentInTxn: 10
+TotalTxn: 60000
+
+Income: 0
+IncomePeriod: 0
+WelfareAmt: 0
+TaxThres: 150
+TaxRate: 0
+TaxPeriod: 0
+
+Seed: 42

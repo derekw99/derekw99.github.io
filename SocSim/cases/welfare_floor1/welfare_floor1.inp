@@ -1,0 +1,18 @@
+# WelfareSoc, $1 floor. Run: python3 socsim.py cases/welfaresoc/welfare_floor1.inp
+
+Scenario: WelfareSoc
+Description: The closed exchange, plus $1 from the government whenever someone lands on $0. There is no tax, so the purse pays the whole floor and can run a deficit. Asks whether a minimal safety net stops inequality from growing.
+
+N: 100
+InitW: 100
+PercentInTxn: 100
+TotalTxn: 20000
+
+Income: 0
+IncomePeriod: 0
+WelfareAmt: 1
+TaxThres: 150
+TaxRate: 0
+TaxPeriod: 0
+
+Seed: 42

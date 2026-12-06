@@ -1,0 +1,18 @@
+# WelfareSoc, thinner market. Run: python3 socsim.py cases/welfaresoc/welfare_sparse.inp
+
+Scenario: WelfareSoc
+Description: The $1 floor when only 20% of people transact each step, for 40,000 transactions. Fewer people hit $0, so the purse is used less. Asks whether the floor's effect depends on how fast wealth is churned.
+
+N: 100
+InitW: 100
+PercentInTxn: 20
+TotalTxn: 40000
+
+Income: 0
+IncomePeriod: 0
+WelfareAmt: 1
+TaxThres: 150
+TaxRate: 0
+TaxPeriod: 0
+
+Seed: 42

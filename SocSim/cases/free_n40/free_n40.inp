@@ -1,0 +1,18 @@
+# FreeSoc, smaller society. Run: python3 socsim.py cases/freesoc/free_n40.inp
+
+Scenario: FreeSoc
+Description: A closed society of 40 people instead of 100, each giving $1 every transaction for 16,000 steps. Asks whether the stdev curve is only a large-population effect.
+
+N: 40
+InitW: 100
+PercentInTxn: 100
+TotalTxn: 16000
+
+Income: 0
+IncomePeriod: 0
+WelfareAmt: 0
+TaxThres: 150
+TaxRate: 0
+TaxPeriod: 0
+
+Seed: 42

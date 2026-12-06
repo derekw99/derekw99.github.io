@@ -1,0 +1,19 @@
+# FreeSoc reference. Run: python3 socsim.py cases/freesoc/free_closed.inp
+# Closed exchange: the same dollars are only rearranged.
+
+Scenario: FreeSoc
+Description: 100 people start with $100 and each gives $1 every transaction. No income, welfare, or tax, so the same money is only rearranged. The reference for whether normalized stdev levels off near the exponential benchmark of 100.
+
+N: 100
+InitW: 100
+PercentInTxn: 100
+TotalTxn: 20000
+
+Income: 0
+IncomePeriod: 0
+WelfareAmt: 0
+TaxThres: 150
+TaxRate: 0
+TaxPeriod: 0
+
+Seed: 42

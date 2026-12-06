@@ -1,0 +1,18 @@
+# WelfareSoc, $10 floor. Run: python3 socsim.py cases/welfaresoc/welfare_floor10.inp
+
+Scenario: WelfareSoc
+Description: The same floor, but a broke person receives $10 instead of $1. A higher floor cuts off more of the bottom. Asks whether a more generous grant changes the shape of the stdev curve or only its level.
+
+N: 100
+InitW: 100
+PercentInTxn: 100
+TotalTxn: 20000
+
+Income: 0
+IncomePeriod: 0
+WelfareAmt: 10
+TaxThres: 150
+TaxRate: 0
+TaxPeriod: 0
+
+Seed: 42

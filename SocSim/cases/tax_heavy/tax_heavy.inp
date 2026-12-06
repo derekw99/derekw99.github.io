@@ -1,0 +1,18 @@
+# Welfare&Tax, heavy tax. Run: python3 socsim.py cases/welfaretax/tax_heavy.inp
+
+Scenario: Welfare&Tax
+Description: The $1 floor, and every 200 transactions 40% of wealth above $120 is collected. The threshold is only a little above an equal share, so many people pay. Asks whether strong redistribution caps the spread.
+
+N: 100
+InitW: 100
+PercentInTxn: 100
+TotalTxn: 20000
+
+Income: 0
+IncomePeriod: 0
+WelfareAmt: 1
+TaxThres: 120
+TaxRate: 40
+TaxPeriod: 200
+
+Seed: 42

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare stdev curves — Social Simulation</title>
+  <meta name="description" content="Normalized wealth stdev for every FreeSoc, WelfareSoc, and Welfare&amp;Tax case, on one chart.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css?v=20261206b">
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div>
+        <p class="eyebrow"><a href="./">Social Simulation</a></p>
+        <h1>Compare stdev curves</h1>
+        <p class="byline">Huangxin (Derek) Wang
+          <span class="by-nav"><a href="../">Home</a> &middot; <a href="./">Gallery</a> &middot; <a href="about.html">About</a></span>
+        </p>
+      </div>
+      <p class="lede">Normalized standard deviation against the transaction count. The dashed line is the exponential benchmark for a closed exchange: stdev equal to the mean, which is InitW.</p>
+    </div>
+  </header>
+  <main>
+    <article class="compare-wrap">
+      <h2>All cases</h2>
+      <p>Each panel is one scenario. A curve that bends toward the dashed line is leveling off near the closed-exchange benchmark. A curve that keeps climbing, or that levels off well below the line, is the interesting departure. The axes share a vertical scale so a lower ceiling is visible.</p>
+      <figure>
+        <img src="compare.png" alt="Normalized stdev curves for every case, one panel per scenario"
+             onerror="this.alt='The compare chart has not been generated yet. Run publish_web.py or publish_web.py --export.';">
+        <figcaption>Generated from each case's series when the gallery is published.</figcaption>
+      </figure>
+      <h2>Best fits</h2>
+      <p>The winner in each row is the lowest AIC. R² is the fraction of the variance of normalized stdev that the curve explains. Final / InitW is 100% when the spread has reached one equal share.</p>
+      <div id="table"><p>Loading the case list…</p></div>
+      <p class="more"><a href="./">Back to the gallery</a></p>
+    </article>
+  </main>
+  <script>
+  (function () {
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+      });
+    }
+    function fmt(v, d) {
+      var n = Number(v);
+      if (!isFinite(n)) return "n/a";
+      return n.toFixed(d);
+    }
+    fetch("data/manifest.json?v=20261206b").then(function (r) {
+      if (!r.ok) throw new Error("no manifest");
+      return r.json();
+    }).then(function (man) {
+      var rows = "";
+      (man.systems || []).forEach(function (sys) {
+        (man.order[sys.id] || []).forEach(function (key) {
+          var c = man.cases[key];
+          if (!c) return;
+          var fits = c.fits || {};
+          var best = null;
+          (fits.candidates || []).forEach(function (cand) {
+            if (cand.name === fits.best) best = cand;
+          });
+          var href = "./#" + encodeURIComponent(sys.id) + "/" + encodeURIComponent(c.key);
+          rows += "<tr><td>" + esc(c.scenario || sys.name) + "</td><td><a href='" + href + "'>"
+            + esc(c.key) + "</a></td><td>" + esc(best ? best.name : "n/a") + "</td><td class='eq'><code>"
+            + esc(best && best.equation ? best.equation : "n/a") + "</code></td><td>"
+            + fmt(best && best.r_squared, 4) + "</td><td>"
+            + fmt(c.final && c.final.norm_stdev, 2) + "</td><td>"
+            + fmt(fits.final_over_init_w != null ? fits.final_over_init_w * 100 : null, 1)
+            + "%</td></tr>";
+        });
+      });
+      document.getElementById("table").innerHTML = rows
+        ? "<table><thead><tr><th>Scenario</th><th>Case</th><th>Best fit</th><th>Equation</th><th>R²</th><th>Final stdev</th><th>Final / InitW</th></tr></thead><tbody>"
+          + rows + "</tbody></table>"
+        : "<p>No cases in the manifest.</p>";
+    }).catch(function () {
+      document.getElementById("table").innerHTML = "<p class='err'>Could not load data/manifest.json.</p>";
+    });
+  })();
+  </script>
+</body>
+</html>

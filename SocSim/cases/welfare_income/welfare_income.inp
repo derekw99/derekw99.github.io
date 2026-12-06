@@ -1,0 +1,18 @@
+# WelfareSoc plus equal paychecks. Run: python3 socsim.py cases/welfaresoc/welfare_income.inp
+
+Scenario: WelfareSoc
+Description: The $1 floor plus an equal $15 paycheck every 500 transactions, and still no tax. Asks whether inequality still grows when everyone is periodically topped up and nobody is left at $0.
+
+N: 100
+InitW: 100
+PercentInTxn: 100
+TotalTxn: 20000
+
+Income: 15
+IncomePeriod: 500
+WelfareAmt: 1
+TaxThres: 150
+TaxRate: 0
+TaxPeriod: 0
+
+Seed: 42

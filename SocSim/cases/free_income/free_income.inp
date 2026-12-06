@@ -1,0 +1,18 @@
+# FreeSoc with equal paychecks. Run: python3 socsim.py cases/freesoc/free_income.inp
+
+Scenario: FreeSoc
+Description: The closed 100-person exchange, plus an equal paycheck of $20 to every person every 400 transactions. The paychecks are new money, not a tax. Asks whether topping everyone up by the same amount stops the spread of wealth.
+
+N: 100
+InitW: 100
+PercentInTxn: 100
+TotalTxn: 20000
+
+Income: 20
+IncomePeriod: 400
+WelfareAmt: 0
+TaxThres: 150
+TaxRate: 0
+TaxPeriod: 0
+
+Seed: 42

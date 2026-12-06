@@ -1,0 +1,18 @@
+# Welfare&Tax, mild tax. Run: python3 socsim.py cases/welfaretax/tax_mild.inp
+
+Scenario: Welfare&Tax
+Description: The $1 floor, and every 600 transactions 10% of wealth above $150 is paid into the purse. The original sketch of welfare plus a tax on the comfortable. Asks whether that mild tax bends the stdev curve down.
+
+N: 100
+InitW: 100
+PercentInTxn: 100
+TotalTxn: 20000
+
+Income: 0
+IncomePeriod: 0
+WelfareAmt: 1
+TaxThres: 150
+TaxRate: 10
+TaxPeriod: 600
+
+Seed: 42

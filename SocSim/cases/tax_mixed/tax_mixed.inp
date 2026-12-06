@@ -1,0 +1,18 @@
+# Welfare&Tax with income and partial participation. Run: python3 socsim.py cases/welfaretax/tax_mixed.inp
+
+Scenario: Welfare&Tax
+Description: Half the people transact each step, everyone gets $10 every 400 transactions, a broke person receives $2, and 15% of wealth above $180 is taxed on that same cadence. Asks whether inequality is still the rule when income, welfare, and tax all run together.
+
+N: 100
+InitW: 100
+PercentInTxn: 50
+TotalTxn: 24000
+
+Income: 10
+IncomePeriod: 400
+WelfareAmt: 2
+TaxThres: 180
+TaxRate: 15
+TaxPeriod: 400
+
+Seed: 42

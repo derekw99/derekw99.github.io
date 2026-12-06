@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About the simulation — Social Simulation</title>
+  <meta name="description" content="How the society simulation works: a closed exchange of $1, a welfare floor, and a welfare floor funded by a tax. The question is whether inequality keeps growing.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css?v=20261206b">
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div>
+        <p class="eyebrow"><a href="./">Social Simulation</a></p>
+        <h1>About the simulation</h1>
+        <p class="byline">Huangxin (Derek) Wang
+          <span class="by-nav"><a href="../">Home</a> &middot; <a href="./">Gallery</a> &middot; <a href="compare.html">Compare</a></span>
+        </p>
+      </div>
+      <p class="lede">A hundred people start with the same money and hand $1 to each other. Welfare and taxes are optional. The charts ask whether the spread of wealth still grows.</p>
+    </div>
+  </header>
+  <main>
+    <article>
+      <h2 id="question">The question</h2>
+      <p>Everyone starts equal, and the gifts are random. Income, when it is on, is the same paycheck for every person. Nothing in the setup favors a rich person. The working theory is that inequality is still inevitable: the standard deviation of wealth grows, and it grows in a similar way whether or not a government is paying welfare or collecting tax. The gallery is a set of runs aimed at that question. The chart between the arrows on each case is the normalized standard deviation against the transaction count, with the candidate curves. The movie beside the text is the wealth of each person, poorest to richest, and it loops.</p>
+
+      <h2 id="rules">One transaction</h2>
+      <p>Each step, the program picks a share of the people (<code>PercentInTxn</code> percent, rounded half up). Each picked person who still has at least $1 gives $1 to someone else, chosen uniformly from the other people. A picked person with less than $1 is skipped and is not replaced, and wealth is never driven negative. A person can both give and receive in the same step.</p>
+      <p>Then, in order: welfare, income, tax, and welfare again. Welfare pays <code>WelfareAmt</code> from the government purse to anyone sitting on $0. Income, every <code>IncomePeriod</code> steps, adds <code>Income</code> of new money to every person; it is not taken from the purse. Tax, every <code>TaxPeriod</code> steps, moves <code>TaxRate</code> percent of each person's wealth above <code>TaxThres</code> into the purse. The second welfare check means a tax that leaves someone with nothing still pays the floor. A rate of 0 or a period of 0 turns that transfer off. The purse starts at 0. Tax fills it and welfare drains it, and a negative balance is a deficit.</p>
+      <p>With welfare on and everyone selected every step, a person stuck on the floor can be paid, give that dollar away, and be paid again. That is the same rule as the original scripts, which set wealth back to 1 whenever it hit 0.</p>
+
+      <h2 id="scenarios">The three scenarios</h2>
+      <p>The dropdown groups runs by the government rules in the input. The <code>Scenario</code> line wins when it is one of the names below. If it is omitted, the program infers the group from the amounts: welfare and tax together, welfare alone, tax alone, or neither.</p>
+      <ul>
+        <li><a href="#freesoc">FreeSoc</a> — no welfare and no tax. Equal paychecks of new money are allowed; they are not a government.</li>
+        <li><a href="#welfaresoc">WelfareSoc</a> — a floor, and no tax.</li>
+        <li><a href="#welfaretax">Welfare&amp;Tax</a> — a floor and a periodic tax. A tax-only run is filed here too, and the page still labels it TaxSoc.</li>
+      </ul>
+
+      <h2 id="freesoc">FreeSoc</h2>
+      <p>The closed exchange only rearranges a fixed pile of money. For that case the stationary distribution is exponential. An exponential has standard deviation equal to its mean, median about 0.693 times the mean, skew 2, and excess kurtosis 6. On the normalized chart the benchmark is a horizontal line at <code>InitW</code> (100 in these runs). A thinner market, a smaller population, and an equal paycheck are here to see whether the curve is special to “everyone transacts, no new money.”</p>
+
+      <h2 id="welfaresoc">WelfareSoc</h2>
+      <p>The floor deletes the bottom of the distribution and, with no tax, the purse records the whole cost. Because the analytic series is normalized, a deficit that inflates the dollar supply does not by itself inflate the standard deviation. What remains is the shape: does the floor stop the spread, or only trim it?</p>
+
+      <h2 id="welfaretax">Welfare&amp;Tax</h2>
+      <p>The tax takes a fraction of the surplus above a nominal threshold, on a period, and can pay for the floor. A mild tax, a heavy frequent tax, a tax that only touches the extreme tail, and a mix of income, partial participation, welfare, and tax are the four runs. The heavy tax is the one most likely to cap the curve if redistribution can do that at all.</p>
+
+      <h2 id="norm">Normalized wealth</h2>
+      <p>The movie shows nominal dollars. The standard deviation on the charts does not, because a paycheck or a welfare deficit changes how many dollars exist and would make the spread look larger even when shares of the pile had not changed. Individual wealth is rescaled so the mean equals <code>InitW</code>:</p>
+      <p><code>w_hat = w * InitW / mean(w)</code></p>
+      <p>The mean is over people only. The purse is drawn on its own panel when welfare or tax is on. Poor is below 5% of an equal share, and rich is at or above 2.5 equal shares. Those cuts are the same ones the original charts used at <code>InitW = 100</code>.</p>
+
+      <h2 id="fits">The curve fits</h2>
+      <p>Every candidate is forced through the origin, because everyone starts equal. The winner is the lowest AIC. R² and RMSE are shown for every candidate that converges, including the ones that lose.</p>
+      <table>
+        <thead><tr><th>Name</th><th>Formula</th><th>What it describes</th></tr></thead>
+        <tbody>
+          <tr><td>log</td><td><code>a*log(1+b*t)</code></td><td>Slow growth with no ceiling</td></tr>
+          <tr><td>sqrt</td><td><code>a*sqrt(t)</code></td><td>Unbounded diffusion</td></tr>
+          <tr><td>power</td><td><code>a*t^p</code></td><td>A power law</td></tr>
+          <tr><td>saturate_exp</td><td><code>a*(1-exp(-b*t))</code></td><td>The stdev itself levels off</td></tr>
+          <tr><td>saturate_var</td><td><code>a*sqrt(1-exp(-b*t))</code></td><td>Variance relaxes exponentially, the shape expected if the exchange is approaching a stationary distribution</td></tr>
+          <tr><td>saturate_hyp</td><td><code>a*t/(t+b)</code></td><td>A simple saturating hyperbola</td></tr>
+        </tbody>
+      </table>
+      <p>For the saturating forms, <code>a</code> is the level the curve is heading toward, in the same units as normalized wealth. A closed exchange that is near its stationary distribution should prefer <code>saturate_var</code> with <code>a</code> near <code>InitW</code>.</p>
+
+      <h2 id="publish">How a case is published</h2>
+      <p>Each input file is one case, keyed by the file name without <code>.inp</code> (for example <code>free_closed</code> or <code>tax_heavy</code>). Rerunning that file and publishing again replaces the page. From the repo:</p>
+      <pre><code>python3 socsim.py cases/freesoc/free_closed.inp
+python3 publish_web.py cases/freesoc/free_closed.inp</code></pre>
+      <p><code>python3 publish_web.py</code> with no arguments publishes every finished case under <code>cases/</code>. You can also set <code>Publish: yes</code> in the input, or pass <code>--publish</code> to <code>socsim.py</code>, and the same step runs at the end. The script commits the outputs on the branch you have checked out and pushes that branch, then clones the website repo, writes <code>SocSim/</code>, and pushes. Git does not ask for a password: it uses the same transport as this repo's origin, and it logs a line and skips if sign-in fails. Left and right arrows, and the arrow keys, move between cases of the scenario you have selected. <code>#welfaretax/tax_mild</code> is a stable link to that case.</p>
+    </article>
+  </main>
+</body>
+</html>

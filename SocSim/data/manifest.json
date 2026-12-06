@@ -1,0 +1,2392 @@
+{
+  "version": "1",
+  "generated": "2026-12-05 21:44 EST",
+  "systems": [
+    {
+      "id": "freesoc",
+      "name": "FreeSoc"
+    },
+    {
+      "id": "welfaresoc",
+      "name": "WelfareSoc"
+    },
+    {
+      "id": "welfaretax",
+      "name": "Welfare&Tax"
+    }
+  ],
+  "order": {
+    "freesoc": [
+      "free_closed",
+      "free_sparse",
+      "free_income",
+      "free_n40"
+    ],
+    "welfaresoc": [
+      "welfare_floor1",
+      "welfare_floor10",
+      "welfare_sparse",
+      "welfare_income"
+    ],
+    "welfaretax": [
+      "tax_mild",
+      "tax_heavy",
+      "tax_highthres",
+      "tax_mixed"
+    ]
+  },
+  "cases": {
+    "free_closed": {
+      "key": "free_closed",
+      "system": "freesoc",
+      "scenario": "FreeSoc",
+      "program": "socsim.py",
+      "summary": "100 people start with $100 and each gives $1 every transaction. No income, welfare, or tax, so the same money is only rearranged. The reference for whether normalized stdev levels off near the exponential benchmark of 100.",
+      "params": [
+        [
+          "N",
+          "100"
+        ],
+        [
+          "InitW",
+          "100"
+        ],
+        [
+          "PercentInTxn",
+          "100"
+        ],
+        [
+          "TotalTxn",
+          "20000"
+        ],
+        [
+          "Income",
+          "0"
+        ],
+        [
+          "IncomePeriod",
+          "0"
+        ],
+        [
+          "WelfareAmt",
+          "0"
+        ],
+        [
+          "TaxThres",
+          "150"
+        ],
+        [
+          "TaxRate",
+          "0"
+        ],
+        [
+          "TaxPeriod",
+          "0"
+        ],
+        [
+          "Seed",
+          "42"
+        ],
+        [
+          "GiversPerTxn",
+          "100"
+        ]
+      ],
+      "hero": "stdev_fit.png",
+      "movie": "movie.mp4",
+      "movies": [
+        {
+          "file": "movie.mp4",
+          "label": "Wealth movie"
+        }
+      ],
+      "charts": [
+        {
+          "file": "stat.png",
+          "kind": "stat",
+          "title": "Wealth statistics",
+          "caption": "Poor and rich shares, normalized stdev / average / median, skew and excess kurtosis."
+        }
+      ],
+      "fits": {
+        "best": "log",
+        "interpretation": "Best fit is a*log(1+b*t) (log): 22.51*log(1+0.003183*t). R\u00b2=0.9922, RMSE=1.69, AIC=2095.4. That form does not level off. Final normalized stdev is 92.24, which is 92.2% of InitW (100). For a closed additive exchange the stationary distribution is exponential, and an exponential has stdev equal to its mean, so 100% of InitW is the benchmark once money is conserved. Over the last tenth of the run the curve is roughly level. The winner is ahead of the next candidate saturate_var (98.12*sqrt(1-exp(-0.0001073*t)), R\u00b2=0.9893, \u0394AIC=646.7).",
+        "final_stdev": 92.23535114043855,
+        "final_over_init_w": 0.9223535114043855,
+        "candidates": [
+          {
+            "name": "log",
+            "formula": "a*log(1+b*t)",
+            "success": true,
+            "parameters": {
+              "a": 22.506236,
+              "b": 0.0031829601
+            },
+            "equation": "22.51*log(1+0.003183*t)",
+            "r_squared": 0.99222362,
+            "rmse": 1.6868099,
+            "aic": 2095.3564,
+            "delta_aic": 0.0,
+            "n_params": 2,
+            "asymptote": null,
+            "message": ""
+          },
+          {
+            "name": "saturate_var",
+            "formula": "a*sqrt(1-exp(-b*t))",
+            "success": true,
+            "parameters": {
+              "a": 98.117765,
+              "b": 0.00010726526
+            },
+            "equation": "98.12*sqrt(1-exp(-0.0001073*t))",
+            "r_squared": 0.98925487,
+            "rmse": 1.9828205,
+            "aic": 2742.0814,
+            "delta_aic": 646.72499,
+            "n_params": 2,
+            "asymptote": 98.117765,
+            "message": ""
+          },
+          {
+            "name": "power",
+            "formula": "a*t^p",
+            "success": true,
+            "parameters": {
+              "a": 3.8805217,
+              "p": 0.32462
+            },
+            "equation": "3.881*t^0.3246",
+            "r_squared": 0.97967503,
+            "rmse": 2.727046,
+            "aic": 4016.876,
+            "delta_aic": 1921.5196,
+            "n_params": 2,
+            "asymptote": null,
+            "message": ""
+          },
+          {
+            "name": "saturate_hyp",
+            "formula": "a*t/(t+b)",
+            "success": true,
+            "parameters": {
+              "a": 103.81159,
+              "b": 2926.5973
+            },
+            "equation": "103.8*t/(t+2927)",
+            "r_squared": 0.97673494,
+            "rmse": 2.9176258,
+            "aic": 4287.0808,
+            "delta_aic": 2191.7244,
+            "n_params": 2,
+            "asymptote": 103.81159,
+            "message": ""
+          },
+          {
+            "name": "saturate_exp",
+            "formula": "a*(1-exp(-b*t))",
+            "success": true,
+            "parameters": {
+              "a": 87.827852,
+              "b": 0.00027824483
+            },
+            "equation": "87.83*(1-exp(-0.0002782*t))",
+            "r_squared": 0.93505486,
+            "rmse": 4.8747333,
+            "aic": 6340.2616,
+            "delta_aic": 4244.9052,
+            "n_params": 2,
+            "asymptote": 87.827852,
+            "message": ""
+          },
+          {
+            "name": "sqrt",
+            "formula": "a*sqrt(t)",
+            "success": true,
+            "parameters": {
+              "a": 0.7486883
+            },
+            "equation": "0.7487*sqrt(t)",
+            "r_squared": 0.82880255,
+            "rmse": 7.9145487,
+            "aic": 8276.8107,
+            "delta_aic": 6181.4543,
+            "n_params": 1,
+            "asymptote": null,
+            "message": ""
+          }
+        ]
+      },
+      "final": {
+        "txn": 20000,
+        "norm_avg": 100.0,
+        "norm_median": 67.5,
+        "norm_stdev": 92.23535114043855,
+        "skew": 1.0775904503412903,
+        "excess_kurtosis": 0.27659560285532914,
+        "poor_pct": 4.0,
+        "rich_pct": 9.0,
+        "government": 0.0
+      },
+      "explanation": "The chart between the arrows is the normalized standard deviation of wealth against the transaction count, with every candidate curve drawn through the origin. The winner is the lowest AIC. The movie plays each person's nominal dollars, sorted poorest to richest, beside a histogram, and it loops. The figure below stacks the poor and rich shares, the normalized moments, and the government purse when welfare or tax is on.",
+      "system_text": "No welfare and no tax. Money moves when one person gives $1 to another, plus optional equal paychecks of new money. Normalized stdev starts at 0, because everyone starts equal. In a closed exchange the stationary distribution is exponential, so the benchmark is a stdev near InitW.",
+      "updated": "2026-12-05 21:38 EST"
+    },
+    "free_income": {
+      "key": "free_income",
+      "system": "freesoc",
+      "scenario": "FreeSoc",
+      "program": "socsim.py",
+      "summary": "The closed 100-person exchange, plus an equal paycheck of $20 to every person every 400 transactions. The paychecks are new money, not a tax. Asks whether topping everyone up by the same amount stops the spread of wealth.",
+      "params": [
+        [
+          "N",
+          "100"
+        ],
+        [
+          "InitW",
+          "100"
+        ],
+        [
+          "PercentInTxn",
+          "100"
+        ],
+        [
+          "TotalTxn",
+          "20000"
+        ],
+        [
+          "Income",
+          "20"
+        ],
+        [
+          "IncomePeriod",
+          "400"
+        ],
+        [
+          "WelfareAmt",
+          "0"
+        ],
+        [
+          "TaxThres",
+          "150"
+        ],
+        [
+          "TaxRate",
+          "0"
+        ],
+        [
+          "TaxPeriod",
+          "0"
+        ],
+        [
+          "Seed",
+          "42"
+        ],
+        [
+          "GiversPerTxn",
+          "100"
+        ]
+      ],
+      "hero": "stdev_fit.png",
+      "movie": "movie.mp4",
+      "movies": [
+        {
+          "file": "movie.mp4",
+          "label": "Wealth movie"
+        }
+      ],
+      "charts": [
+        {
+          "file": "stat.png",
+          "kind": "stat",
+          "title": "Wealth statistics",
+          "caption": "Poor and rich shares, normalized stdev / average / median, skew and excess kurtosis."
+        }
+      ],
+      "fits": {
+        "best": "saturate_exp",
+        "interpretation": "Best fit is a*(1-exp(-b*t)) (saturate_exp): 17.38*(1-exp(-0.009143*t)). R\u00b2=0.1200, RMSE=2.51, AIC=3774.3. That form levels off near 17.38 (normalized wealth units); the run has reached 80% of it. Final normalized stdev is 13.99, which is 14.0% of InitW (100). For a closed additive exchange the stationary distribution is exponential, and an exponential has stdev equal to its mean, so 100% of InitW is the benchmark once money is conserved. Over the last tenth of the run the curve is falling. The winner is ahead of the next candidate saturate_var (17.38*sqrt(1-exp(-0.006255*t)), R\u00b2=0.1130, \u0394AIC=16.2).",
+        "final_stdev": 13.986014265734264,
+        "final_over_init_w": 0.13986014265734265,
+        "candidates": [
+          {
+            "name": "saturate_exp",
+            "formula": "a*(1-exp(-b*t))",
+            "success": true,
+            "parameters": {
+              "a": 17.381081,
+              "b": 0.009143323
+            },
+            "equation": "17.38*(1-exp(-0.009143*t))",
+            "r_squared": 0.11996558,
+            "rmse": 2.5138963,
+            "aic": 3774.3004,
+            "delta_aic": 0.0,
+            "n_params": 2,
+            "asymptote": 17.381081,
+            "message": ""
+          },
+          {
+            "name": "saturate_var",
+            "formula": "a*sqrt(1-exp(-b*t))",
+            "success": true,
+            "parameters": {
+              "a": 17.377855,
+              "b": 0.0062548621
+            },
+            "equation": "17.38*sqrt(1-exp(-0.006255*t))",
+            "r_squared": 0.11296097,
+            "rmse": 2.5238811,
+            "aic": 3790.5131,
+            "delta_aic": 16.212682,
+            "n_params": 2,
+            "asymptote": 17.377855,
+            "message": ""
+          },
+          {
+            "name": "saturate_hyp",
+            "formula": "a*t/(t+b)",
+            "success": true,
+            "parameters": {
+              "a": 17.380488,
+              "b": 14.350441
+            },
+            "equation": "17.38*t/(t+14.35)",
+            "r_squared": 0.052339687,
+            "rmse": 2.6086984,
+            "aic": 3925.7022,
+            "delta_aic": 151.40178,
+            "n_params": 2,
+            "asymptote": 17.380488,
+            "message": ""
+          },
+          {
+            "name": "power",
+            "formula": "a*t^p",
+            "success": true,
+            "parameters": {
+              "a": 14.437562,
+              "p": 0.02
+            },
+            "equation": "14.44*t^0.02",
+            "r_squared": -0.13778447,
+            "rmse": 2.8584298,
+            "aic": 4299.6143,
+            "delta_aic": 525.31384,
+            "n_params": 2,
+            "asymptote": null,
+            "message": ""
+          },
+          {
+            "name": "log",
+            "formula": "a*log(1+b*t)",
+            "success": true,
+            "parameters": {
+              "a": 0.75671153,
+              "b": 1000000.0
+            },
+            "equation": "0.7567*log(1+1e+06*t)",
+            "r_squared": -0.36926978,
+            "rmse": 3.1357544,
+            "aic": 4678.3374,
+            "delta_aic": 904.03695,
+            "n_params": 2,
+            "asymptote": null,
+            "message": ""
+          },
+          {
+            "name": "sqrt",
+            "formula": "a*sqrt(t)",
+            "success": true,
+            "parameters": {
+              "a": 0.15642799
+            },
+            "equation": "0.1564*sqrt(t)",
+            "r_squared": -7.5260648,
+            "rmse": 7.8247746,
+            "aic": 8416.3363,
+            "delta_aic": 4642.0359,
+            "n_params": 1,
+            "asymptote": null,
+            "message": ""
+          }
+        ]
+      },
+      "final": {
+        "txn": 20000,
+        "norm_avg": 100.0,
+        "norm_median": 101.72727272727272,
+        "norm_stdev": 13.986014265734264,
+        "skew": -0.14843680835629067,
+        "excess_kurtosis": -0.6709495337133147,
+        "poor_pct": 0.0,
+        "rich_pct": 0.0,
+        "government": 0.0
+      },
+      "explanation": "The chart between the arrows is the normalized standard deviation of wealth against the transaction count, with every candidate curve drawn through the origin. The winner is the lowest AIC. The movie plays each person's nominal dollars, sorted poorest to richest, beside a histogram, and it loops. The figure below stacks the poor and rich shares, the normalized moments, and the government purse when welfare or tax is on.",
+      "system_text": "No welfare and no tax. Money moves when one person gives $1 to another, plus optional equal paychecks of new money. Normalized stdev starts at 0, because everyone starts equal. In a closed exchange the stationary distribution is exponential, so the benchmark is a stdev near InitW.",
+      "updated": "2026-12-05 21:38 EST"
+    },
+    "free_n40": {
+      "key": "free_n40",
+      "system": "freesoc",
+      "scenario": "FreeSoc",
+      "program": "socsim.py",
+      "summary": "A closed society of 40 people instead of 100, each giving $1 every transaction for 16,000 steps. Asks whether the stdev curve is only a large-population effect.",
+      "params": [
+        [
+          "N",
+          "40"
+        ],
+        [
+          "InitW",
+          "100"
+        ],
+        [
+          "PercentInTxn",
+          "100"
+        ],
+        [
+          "TotalTxn",
+          "16000"
+        ],
+        [
+          "Income",
+          "0"
+        ],
+        [
+          "IncomePeriod",
+          "0"
+        ],
+        [
+          "WelfareAmt",
+          "0"
+        ],
+        [
+          "TaxThres",
+          "150"
+        ],
+        [
+          "TaxRate",
+          "0"
+        ],
+        [
+          "TaxPeriod",
+          "0"
+        ],
+        [
+          "Seed",
+          "42"
+        ],
+        [
+          "GiversPerTxn",
+          "40"
+        ]
+      ],
+      "hero": "stdev_fit.png",
+      "movie": "movie.mp4",
+      "movies": [
+        {
+          "file": "movie.mp4",
+          "label": "Wealth movie"
+        }
+      ],
+      "charts": [
+        {
+          "file": "stat.png",
+          "kind": "stat",
+          "title": "Wealth statistics",
+          "caption": "Poor and rich shares, normalized stdev / average / median, skew and excess kurtosis."
+        }
+      ],
+      "fits": {
+        "best": "saturate_var",
+        "interpretation": "Best fit is a*sqrt(1-exp(-b*t)) (saturate_var): 82.42*sqrt(1-exp(-0.0001213*t)). R\u00b2=0.9438, RMSE=3.91, AIC=5461.8. That form levels off near 82.42 (normalized wealth units); the run has reached 86% of it. Final normalized stdev is 70.73, which is 70.7% of InitW (100). For a closed additive exchange the stationary distribution is exponential, and an exponential has stdev equal to its mean, so 100% of InitW is the benchmark once money is conserved. Over the last tenth of the run the curve is falling. The winner is ahead of the next candidate log (19.37*log(1+0.003331*t), R\u00b2=0.9382, \u0394AIC=189.2).",
+        "final_stdev": 70.73224158755328,
+        "final_over_init_w": 0.7073224158755328,
+        "candidates": [
+          {
+            "name": "saturate_var",
+            "formula": "a*sqrt(1-exp(-b*t))",
+            "success": true,
+            "parameters": {
+              "a": 82.424873,
+              "b": 0.00012129121
+            },
+            "equation": "82.42*sqrt(1-exp(-0.0001213*t))",
+            "r_squared": 0.94376291,
+            "rmse": 3.9135876,
+            "aic": 5461.8179,
+            "delta_aic": 0.0,
+            "n_params": 2,
+            "asymptote": 82.424873,
+            "message": ""
+          },
+          {
+            "name": "log",
+            "formula": "a*log(1+b*t)",
+            "success": true,
+            "parameters": {
+              "a": 19.366031,
+              "b": 0.0033313468
+            },
+            "equation": "19.37*log(1+0.003331*t)",
+            "r_squared": 0.93818376,
+            "rmse": 4.1031267,
+            "aic": 5650.9971,
+            "delta_aic": 189.17918,
+            "n_params": 2,
+            "asymptote": null,
+            "message": ""
+          },
+          {
+            "name": "power",
+            "formula": "a*t^p",
+            "success": true,
+            "parameters": {
+              "a": 3.0659709,
+              "p": 0.33647242
+            },
+            "equation": "3.066*t^0.3365",
+            "r_squared": 0.9279206,
+            "rmse": 4.4306678,
+            "aic": 5958.2013,
+            "delta_aic": 496.38337,
+            "n_params": 2,
+            "asymptote": null,
+            "message": ""
+          },
+          {
+            "name": "saturate_hyp",
+            "formula": "a*t/(t+b)",
+            "success": true,
+            "parameters": {
+              "a": 87.323603,
+              "b": 2634.5436
+            },
+            "equation": "87.32*t/(t+2635)",
+            "r_squared": 0.92536327,
+            "rmse": 4.5085814,
+            "aic": 6027.9302,
+            "delta_aic": 566.11226,
+            "n_params": 2,
+            "asymptote": 87.323603,
+            "message": ""
+          },
+          {
+            "name": "saturate_exp",
+            "formula": "a*(1-exp(-b*t))",
+            "success": true,
+            "parameters": {
+              "a": 73.475757,
+              "b": 0.00031028755
+            },
+            "equation": "73.48*(1-exp(-0.0003103*t))",
+            "r_squared": 0.89517657,
+            "rmse": 5.3430938,
+            "aic": 6707.2194,
+            "delta_aic": 1245.4014,
+            "n_params": 2,
+            "asymptote": 73.475757,
+            "message": ""
+          },
+          {
+            "name": "sqrt",
+            "formula": "a*sqrt(t)",
+            "success": true,
+            "parameters": {
+              "a": 0.68549009
+            },
+            "equation": "0.6855*sqrt(t)",
+            "r_squared": 0.81089394,
+            "rmse": 7.1765604,
+            "aic": 7885.2808,
+            "delta_aic": 2423.4629,
+            "n_params": 1,
+            "asymptote": null,
+            "message": ""
+          }
+        ]
+      },
+      "final": {
+        "txn": 16000,
+        "norm_avg": 100.0,
+        "norm_median": 86.0,
+        "norm_stdev": 70.73224158755328,
+        "skew": 0.7724536925616686,
+        "excess_kurtosis": -0.029330787824867866,
+        "poor_pct": 5.0,
+        "rich_pct": 5.0,
+        "government": 0.0
+      },
+      "explanation": "The chart between the arrows is the normalized standard deviation of wealth against the transaction count, with every candidate curve drawn through the origin. The winner is the lowest AIC. The movie plays each person's nominal dollars, sorted poorest to richest, beside a histogram, and it loops. The figure below stacks the poor and rich shares, the normalized moments, and the government purse when welfare or tax is on.",
+      "system_text": "No welfare and no tax. Money moves when one person gives $1 to another, plus optional equal paychecks of new money. Normalized stdev starts at 0, because everyone starts equal. In a closed exchange the stationary distribution is exponential, so the benchmark is a stdev near InitW.",
+      "updated": "2026-12-05 21:38 EST"
+    },
+    "free_sparse": {
+      "key": "free_sparse",
+      "system": "freesoc",
+      "scenario": "FreeSoc",
+      "program": "socsim.py",
+      "summary": "The same closed society, but only 10% of people give $1 each transaction, for 60,000 transactions. Asks whether a thinner market still grows the same inequality, just more slowly.",
+      "params": [
+        [
+          "N",
+          "100"
+        ],
+        [
+          "InitW",
+          "100"
+        ],
+        [
+          "PercentInTxn",
+          "10"
+        ],
+        [
+          "TotalTxn",
+          "60000"
+        ],
+        [
+          "Income",
+          "0"
+        ],
+        [
+          "IncomePeriod",
+          "0"
+        ],
+        [
+          "WelfareAmt",
+          "0"
+        ],
+        [
+          "TaxThres",
+          "150"
+        ],
+        [
+          "TaxRate",
+          "0"
+        ],
+        [
+          "TaxPeriod",
+          "0"
+        ],
+        [
+          "Seed",
+          "42"
+        ],
+        [
+          "GiversPerTxn",
+          "10"
+        ]
+      ],
+      "hero": "stdev_fit.png",
+      "movie": "movie.mp4",
+      "movies": [
+        {
+          "file": "movie.mp4",
+          "label": "Wealth movie"
+        }
+      ],
+      "charts": [
+        {
+          "file": "stat.png",
+          "kind": "stat",
+          "title": "Wealth statistics",
+          "caption": "Poor and rich shares, normalized stdev / average / median, skew and excess kurtosis."
+        }
+      ],
+      "fits": {
+        "best": "saturate_var",
+        "interpretation": "Best fit is a*sqrt(1-exp(-b*t)) (saturate_var): 90.23*sqrt(1-exp(-2.895e-05*t)). R\u00b2=0.9933, RMSE=1.45, AIC=1485.1. That form levels off near 90.23 (normalized wealth units); the run has reached 88% of it. Final normalized stdev is 79.48, which is 79.5% of InitW (100). For a closed additive exchange the stationary distribution is exponential, and an exponential has stdev equal to its mean, so 100% of InitW is the benchmark once money is conserved. Over the last tenth of the run the curve is roughly level. The winner is ahead of the next candidate log (21.83*log(1+0.0007263*t), R\u00b2=0.9896, \u0394AIC=879.3).",
+        "final_stdev": 79.484338079901,
+        "final_over_init_w": 0.79484338079901,
+        "candidates": [
+          {
+            "name": "saturate_var",
+            "formula": "a*sqrt(1-exp(-b*t))",
+            "success": true,
+            "parameters": {
+              "a": 90.227081,
+              "b": 2.8949867e-05
+            },
+            "equation": "90.23*sqrt(1-exp(-2.895e-05*t))",
+            "r_squared": 0.99327769,
+            "rmse": 1.4481334,
+            "aic": 1485.1016,
+            "delta_aic": 0.0,
+            "n_params": 2,
+            "asymptote": 90.227081,
+            "message": ""
+          },
+          {
+            "name": "log",
+            "formula": "a*log(1+b*t)",
+            "success": true,
+            "parameters": {
+              "a": 21.825213,
+              "b": 0.00072628684
+            },
+            "equation": "21.83*log(1+0.0007263*t)",
+            "r_squared": 0.98956571,
+            "rmse": 1.8041828,
+            "aic": 2364.4309,
+            "delta_aic": 879.32925,
+            "n_params": 2,
+            "asymptote": null,
+            "message": ""
+          },
+          {
+            "name": "saturate_hyp",
+            "formula": "a*t/(t+b)",
+            "success": true,
+            "parameters": {
+              "a": 94.9873,
+              "b": 10880.403
+            },
+            "equation": "94.99*t/(t+1.088e+04)",
+            "r_squared": 0.98006363,
+            "rmse": 2.4938605,
+            "aic": 3659.3277,
+            "delta_aic": 2174.2261,
+            "n_params": 2,
+            "asymptote": 94.9873,
+            "message": ""
+          },
+          {
+            "name": "power",
+            "formula": "a*t^p",
+            "success": true,
+            "parameters": {
+              "a": 1.7648623,
+              "p": 0.35256623
+            },
+            "equation": "1.765*t^0.3526",
+            "r_squared": 0.97880267,
+            "rmse": 2.5715193,
+            "aic": 3781.9875,
+            "delta_aic": 2296.8859,
+            "n_params": 2,
+            "asymptote": null,
+            "message": ""
+          },
+          {
+            "name": "saturate_exp",
+            "formula": "a*(1-exp(-b*t))",
+            "success": true,
+            "parameters": {
+              "a": 78.720085,
+              "b": 7.9395399e-05
+            },
+            "equation": "78.72*(1-exp(-7.94e-05*t))",
+            "r_squared": 0.95596127,
+            "rmse": 3.706522,
+            "aic": 5244.3759,
+            "delta_aic": 3759.2742,
+            "n_params": 2,
+            "asymptote": 78.720085,
+            "message": ""
+          },
+          {
+            "name": "sqrt",
+            "formula": "a*sqrt(t)",
+            "success": true,
+            "parameters": {
+              "a": 0.37619041
+            },
+            "equation": "0.3762*sqrt(t)",
+            "r_squared": 0.88686247,
+            "rmse": 5.9409038,
+            "aic": 7129.4451,
+            "delta_aic": 5644.3435,
+            "n_params": 1,
+            "asymptote": null,
+            "message": ""
+          }
+        ]
+      },
+      "final": {
+        "txn": 60000,
+        "norm_avg": 100.0,
+        "norm_median": 80.5,
+        "norm_stdev": 79.484338079901,
+        "skew": 0.8893849310426929,
+        "excess_kurtosis": 0.42631952934037587,
+        "poor_pct": 9.0,
+        "rich_pct": 5.0,
+        "government": 0.0
+      },
+      "explanation": "The chart between the arrows is the normalized standard deviation of wealth against the transaction count, with every candidate curve drawn through the origin. The winner is the lowest AIC. The movie plays each person's nominal dollars, sorted poorest to richest, beside a histogram, and it loops. The figure below stacks the poor and rich shares, the normalized moments, and the government purse when welfare or tax is on.",
+      "system_text": "No welfare and no tax. Money moves when one person gives $1 to another, plus optional equal paychecks of new money. Normalized stdev starts at 0, because everyone starts equal. In a closed exchange the stationary distribution is exponential, so the benchmark is a stdev near InitW.",
+      "updated": "2026-12-05 21:38 EST"
+    },
+    "welfare_floor1": {
+      "key": "welfare_floor1",
+      "system": "welfaresoc",
+      "scenario": "WelfareSoc",
+      "program": "socsim.py",
+      "summary": "The closed exchange, plus $1 from the government whenever someone lands on $0. There is no tax, so the purse pays the whole floor and can run a deficit. Asks whether a minimal safety net stops inequality from growing.",
+      "params": [
+        [
+          "N",
+          "100"
+        ],
+        [
+          "InitW",
+          "100"
+        ],
+        [
+          "PercentInTxn",
+          "100"
+        ],
+        [
+          "TotalTxn",
+          "20000"
+        ],
+        [
+          "Income",
+          "0"
+        ],
+        [
+          "IncomePeriod",
+          "0"
+        ],
+        [
+          "WelfareAmt",
+          "1"
+        ],
+        [
+          "TaxThres",
+          "150"
+        ],
+        [
+          "TaxRate",
+          "0"
+        ],
+        [
+          "TaxPeriod",
+          "0"
+        ],
+        [
+          "Seed",
+          "42"
+        ],
+        [
+          "GiversPerTxn",
+          "100"
+        ]
+      ],
+      "hero": "stdev_fit.png",
+      "movie": "movie.mp4",
+      "movies": [
+        {
+          "file": "movie.mp4",
+          "label": "Wealth movie"
+        }
+      ],
+      "charts": [
+        {
+          "file": "stat.png",
+          "kind": "stat",
+          "title": "Wealth statistics",
+          "caption": "Poor and rich shares, normalized stdev / average / median, skew and excess kurtosis, and the government purse."
+        }
+      ],
+      "fits": {
+        "best": "log",
+        "interpretation": "Best fit is a*log(1+b*t) (log): 17.43*log(1+0.005222*t). R\u00b2=0.9846, RMSE=1.93, AIC=2643.9. That form does not level off. Final normalized stdev is 75.34, which is 75.3% of InitW (100). For a closed additive exchange the stationary distribution is exponential, and an exponential has stdev equal to its mean, so 100% of InitW is the benchmark once money is conserved. Over the last tenth of the run the curve is falling. The winner is ahead of the next candidate saturate_var (81.76*sqrt(1-exp(-0.0001371*t)), R\u00b2=0.9813, \u0394AIC=384.7).",
+        "final_stdev": 75.3394119806399,
+        "final_over_init_w": 0.7533941198063989,
+        "candidates": [
+          {
+            "name": "log",
+            "formula": "a*log(1+b*t)",
+            "success": true,
+            "parameters": {
+              "a": 17.427615,
+              "b": 0.0052223252
+            },
+            "equation": "17.43*log(1+0.005222*t)",
+            "r_squared": 0.98457891,
+            "rmse": 1.9347335,
+            "aic": 2643.8783,
+            "delta_aic": 0.0,
+            "n_params": 2,
+            "asymptote": null,
+            "message": ""
+          },
+          {
+            "name": "saturate_var",
+            "formula": "a*sqrt(1-exp(-b*t))",
+            "success": true,
+            "parameters": {
+              "a": 81.760267,
+              "b": 0.00013707218
+            },
+            "equation": "81.76*sqrt(1-exp(-0.0001371*t))",
+            "r_squared": 0.98130776,
+            "rmse": 2.1300722,
+            "aic": 3028.6234,
+            "delta_aic": 384.7451,
+            "n_params": 2,
+            "asymptote": 81.760267,
+            "message": ""
+          },
+          {
+            "name": "power",
+            "formula": "a*t^p",
+            "success": true,
+            "parameters": {
+              "a": 4.712431,
+              "p": 0.29013355
+            },
+            "equation": "4.712*t^0.2901",
+            "r_squared": 0.96954569,
+            "rmse": 2.718867,
+            "aic": 4004.861,
+            "delta_aic": 1360.9827,
+            "n_params": 2,
+            "asymptote": null,
+            "message": ""
+          },
+          {
+            "name": "saturate_hyp",
+            "formula": "a*t/(t+b)",
+            "success": true,
+            "parameters": {
+              "a": 87.224928,
+              "b": 2325.0291
+            },
+            "equation": "87.22*t/(t+2325)",
+            "r_squared": 0.96350231,
+            "rmse": 2.9764345,
+            "aic": 4366.9044,
+            "delta_aic": 1723.026,
+            "n_params": 2,
+            "asymptote": 87.224928,
+            "message": ""
+          },
+          {
+            "name": "saturate_exp",
+            "formula": "a*(1-exp(-b*t))",
+            "success": true,
+            "parameters": {
+              "a": 75.630974,
+              "b": 0.00032082898
+            },
+            "equation": "75.63*(1-exp(-0.0003208*t))",
+            "r_squared": 0.90755959,
+            "rmse": 4.7369037,
+            "aic": 6225.5348,
+            "delta_aic": 3581.6564,
+            "n_params": 2,
+            "asymptote": 75.630974,
+            "message": ""
+          },
+          {
+            "name": "sqrt",
+            "formula": "a*sqrt(t)",
+            "success": true,
+            "parameters": {
+              "a": 0.65848644
+            },
+            "equation": "0.6585*sqrt(t)",
+            "r_squared": 0.70579873,
+            "rmse": 8.4505679,
+            "aic": 8538.9346,
+            "delta_aic": 5895.0562,
+            "n_params": 1,
+            "asymptote": null,
+            "message": ""
+          }
+        ]
+      },
+      "final": {
+        "txn": 20000,
+        "norm_avg": 100.0,
+        "norm_median": 94.2533586551312,
+        "norm_stdev": 75.3394119806399,
+        "skew": 0.6370411917579645,
+        "excess_kurtosis": -0.6130213546174339,
+        "poor_pct": 2.0,
+        "rich_pct": 3.0,
+        "government": -4217.0
+      },
+      "explanation": "The chart between the arrows is the normalized standard deviation of wealth against the transaction count, with every candidate curve drawn through the origin. The winner is the lowest AIC. The movie plays each person's nominal dollars, sorted poorest to richest, beside a histogram, and it loops. The figure below stacks the poor and rich shares, the normalized moments, and the government purse when welfare or tax is on.",
+      "system_text": "A person who lands on $0 receives WelfareAmt from the government purse. There is no tax, so the purse can run a deficit. The floor cuts off the left tail. The question is whether the normalized spread still grows.",
+      "updated": "2026-12-05 21:38 EST"
+    },
+    "welfare_floor10": {
+      "key": "welfare_floor10",
+      "system": "welfaresoc",
+      "scenario": "WelfareSoc",
+      "program": "socsim.py",
+      "summary": "The same floor, but a broke person receives $10 instead of $1. A higher floor cuts off more of the bottom. Asks whether a more generous grant changes the shape of the stdev curve or only its level.",
+      "params": [
+        [
+          "N",
+          "100"
+        ],
+        [
+          "InitW",
+          "100"
+        ],
+        [
+          "PercentInTxn",
+          "100"
+        ],
+        [
+          "TotalTxn",
+          "20000"
+        ],
+        [
+          "Income",
+          "0"
+        ],
+        [
+          "IncomePeriod",
+          "0"
+        ],
+        [
+          "WelfareAmt",
+          "10"
+        ],
+        [
+          "TaxThres",
+          "150"
+        ],
+        [
+          "TaxRate",
+          "0"
+        ],
+        [
+          "TaxPeriod",
+          "0"
+        ],
+        [
+          "Seed",
+          "42"
+        ],
+        [
+          "GiversPerTxn",
+          "100"
+        ]
+      ],
+      "hero": "stdev_fit.png",
+      "movie": "movie.mp4",
+      "movies": [
+        {
+          "file": "movie.mp4",
+          "label": "Wealth movie"
+        }
+      ],
+      "charts": [
+        {
+          "file": "stat.png",
+          "kind": "stat",
+          "title": "Wealth statistics",
+          "caption": "Poor and rich shares, normalized stdev / average / median, skew and excess kurtosis, and the government purse."
+        }
+      ],
+      "fits": {
+        "best": "log",
+        "interpretation": "Best fit is a*log(1+b*t) (log): 16.53*log(1+0.005866*t). R\u00b2=0.9848, RMSE=1.84, AIC=2440.6. That form does not level off. Final normalized stdev is 73.55, which is 73.5% of InitW (100). For a closed additive exchange the stationary distribution is exponential, and an exponential has stdev equal to its mean, so 100% of InitW is the benchmark once money is conserved. Over the last tenth of the run the curve is falling. The winner is ahead of the next candidate saturate_var (79.01*sqrt(1-exp(-0.0001435*t)), R\u00b2=0.9786, \u0394AIC=678.8).",
+        "final_stdev": 73.54629677684144,
+        "final_over_init_w": 0.7354629677684145,
+        "candidates": [
+          {
+            "name": "log",
+            "formula": "a*log(1+b*t)",
+            "success": true,
+            "parameters": {
+              "a": 16.525519,
+              "b": 0.005865918
+            },
+            "equation": "16.53*log(1+0.005866*t)",
+            "r_squared": 0.98479127,
+            "rmse": 1.8388843,
+            "aic": 2440.6361,
+            "delta_aic": 0.0,
+            "n_params": 2,
+            "asymptote": null,
+            "message": ""
+          },
+          {
+            "name": "saturate_var",
+            "formula": "a*sqrt(1-exp(-b*t))",
+            "success": true,
+            "parameters": {
+              "a": 79.011794,
+              "b": 0.00014350366
+            },
+            "equation": "79.01*sqrt(1-exp(-0.0001435*t))",
+            "r_squared": 0.97864522,
+            "rmse": 2.1789914,
+            "aic": 3119.4483,
+            "delta_aic": 678.8122,
+            "n_params": 2,
+            "asymptote": 79.011794,
+            "message": ""
+          },
+          {
+            "name": "power",
+            "formula": "a*t^p",
+            "success": true,
+            "parameters": {
+              "a": 4.9008974,
+              "p": 0.28324377
+            },
+            "equation": "4.901*t^0.2832",
+            "r_squared": 0.96998711,
+            "rmse": 2.5832232,
+            "aic": 3800.1517,
+            "delta_aic": 1359.5155,
+            "n_params": 2,
+            "asymptote": null,
+            "message": ""
+          },
+          {
+            "name": "saturate_hyp",
+            "formula": "a*t/(t+b)",
+            "success": true,
+            "parameters": {
+              "a": 84.190427,
+              "b": 2198.1941
+            },
+            "equation": "84.19*t/(t+2198)",
+            "r_squared": 0.96061592,
+            "rmse": 2.9591594,
+            "aic": 4343.621,
+            "delta_aic": 1902.9849,
+            "n_params": 2,
+            "asymptote": 84.190427,
+            "message": ""
+          },
+          {
+            "name": "saturate_exp",
+            "formula": "a*(1-exp(-b*t))",
+            "success": true,
+            "parameters": {
+              "a": 73.347678,
+              "b": 0.00033383297
+            },
+            "equation": "73.35*(1-exp(-0.0003338*t))",
+            "r_squared": 0.89816595,
+            "rmse": 4.7583295,
+            "aic": 6243.5866,
+            "delta_aic": 3802.9505,
+            "n_params": 2,
+            "asymptote": 73.347678,
+            "message": ""
+          },
+          {
+            "name": "sqrt",
+            "formula": "a*sqrt(t)",
+            "success": true,
+            "parameters": {
+              "a": 0.64211393
+            },
+            "equation": "0.6421*sqrt(t)",
+            "r_squared": 0.67597424,
+            "rmse": 8.4878514,
+            "aic": 8556.5436,
+            "delta_aic": 6115.9075,
+            "n_params": 1,
+            "asymptote": null,
+            "message": ""
+          }
+        ]
+      },
+      "final": {
+        "txn": 20000,
+        "norm_avg": 100.0,
+        "norm_median": 92.92649098474342,
+        "norm_stdev": 73.54629677684144,
+        "skew": 0.641453497285803,
+        "excess_kurtosis": -0.609457196256793,
+        "poor_pct": 2.0,
+        "rich_pct": 3.0,
+        "government": -4420.0
+      },
+      "explanation": "The chart between the arrows is the normalized standard deviation of wealth against the transaction count, with every candidate curve drawn through the origin. The winner is the lowest AIC. The movie plays each person's nominal dollars, sorted poorest to richest, beside a histogram, and it loops. The figure below stacks the poor and rich shares, the normalized moments, and the government purse when welfare or tax is on.",
+      "system_text": "A person who lands on $0 receives WelfareAmt from the government purse. There is no tax, so the purse can run a deficit. The floor cuts off the left tail. The question is whether the normalized spread still grows.",
+      "updated": "2026-12-05 21:38 EST"
+    },
+    "welfare_income": {
+      "key": "welfare_income",
+      "system": "welfaresoc",
+      "scenario": "WelfareSoc",
+      "program": "socsim.py",
+      "summary": "The $1 floor plus an equal $15 paycheck every 500 transactions, and still no tax. Asks whether inequality still grows when everyone is periodically topped up and nobody is left at $0.",
+      "params": [
+        [
+          "N",
+          "100"
+        ],
+        [
+          "InitW",
+          "100"
+        ],
+        [
+          "PercentInTxn",
+          "100"
+        ],
+        [
+          "TotalTxn",
+          "20000"
+        ],
+        [
+          "Income",
+          "15"
+        ],
+        [
+          "IncomePeriod",
+          "500"
+        ],
+        [
+          "WelfareAmt",
+          "1"
+        ],
+        [
+          "TaxThres",
+          "150"
+        ],
+        [
+          "TaxRate",
+          "0"
+        ],
+        [
+          "TaxPeriod",
+          "0"
+        ],
+        [
+          "Seed",
+          "42"
+        ],
+        [
+          "GiversPerTxn",
+          "100"
+        ]
+      ],
+      "hero": "stdev_fit.png",
+      "movie": "movie.mp4",
+      "movies": [
+        {
+          "file": "movie.mp4",
+          "label": "Wealth movie"
+        }
+      ],
+      "charts": [
+        {
+          "file": "stat.png",
+          "kind": "stat",
+          "title": "Wealth statistics",
+          "caption": "Poor and rich shares, normalized stdev / average / median, skew and excess kurtosis, and the government purse."
+        }
+      ],
+      "fits": {
+        "best": "saturate_exp",
+        "interpretation": "Best fit is a*(1-exp(-b*t)) (saturate_exp): 25.17*(1-exp(-0.004059*t)). R\u00b2=0.5406, RMSE=1.75, AIC=2286.3. That form levels off near 25.17 (normalized wealth units); the run has reached 87% of it. Final normalized stdev is 21.98, which is 22.0% of InitW (100). For a closed additive exchange the stationary distribution is exponential, and an exponential has stdev equal to its mean, so 100% of InitW is the benchmark once money is conserved. Over the last tenth of the run the curve is falling. The winner is ahead of the next candidate saturate_var (25.18*sqrt(1-exp(-0.002592*t)), R\u00b2=0.5219, \u0394AIC=81.5).",
+        "final_stdev": 21.978022417582412,
+        "final_over_init_w": 0.21978022417582413,
+        "candidates": [
+          {
+            "name": "saturate_exp",
+            "formula": "a*(1-exp(-b*t))",
+            "success": true,
+            "parameters": {
+              "a": 25.167607,
+              "b": 0.0040585481
+            },
+            "equation": "25.17*(1-exp(-0.004059*t))",
+            "r_squared": 0.54060721,
+            "rmse": 1.7510339,
+            "aic": 2286.281,
+            "delta_aic": 0.0,
+            "n_params": 2,
+            "asymptote": 25.167607,
+            "message": ""
+          },
+          {
+            "name": "saturate_var",
+            "formula": "a*sqrt(1-exp(-b*t))",
+            "success": true,
+            "parameters": {
+              "a": 25.175716,
+              "b": 0.0025915238
+            },
+            "equation": "25.18*sqrt(1-exp(-0.002592*t))",
+            "r_squared": 0.52186349,
+            "rmse": 1.7863989,
+            "aic": 2367.742,
+            "delta_aic": 81.461034,
+            "n_params": 2,
+            "asymptote": 25.175716,
+            "message": ""
+          },
+          {
+            "name": "saturate_hyp",
+            "formula": "a*t/(t+b)",
+            "success": true,
+            "parameters": {
+              "a": 25.38325,
+              "b": 71.175754
+            },
+            "equation": "25.38*t/(t+71.18)",
+            "r_squared": 0.38635389,
+            "rmse": 2.0237715,
+            "aic": 2876.0186,
+            "delta_aic": 589.73758,
+            "n_params": 2,
+            "asymptote": 25.38325,
+            "message": ""
+          },
+          {
+            "name": "power",
+            "formula": "a*t^p",
+            "success": true,
+            "parameters": {
+              "a": 20.80485,
+              "p": 0.02
+            },
+            "equation": "20.8*t^0.02",
+            "r_squared": 0.020850975,
+            "rmse": 2.5563886,
+            "aic": 3827.8383,
+            "delta_aic": 1541.5573,
+            "n_params": 2,
+            "asymptote": null,
+            "message": ""
+          },
+          {
+            "name": "log",
+            "formula": "a*log(1+b*t)",
+            "success": true,
+            "parameters": {
+              "a": 1.0928397,
+              "b": 1000000.0
+            },
+            "equation": "1.093*log(1+1e+06*t)",
+            "r_squared": -0.093196004,
+            "rmse": 2.7011674,
+            "aic": 4052.2688,
+            "delta_aic": 1765.9878,
+            "n_params": 2,
+            "asymptote": null,
+            "message": ""
+          },
+          {
+            "name": "sqrt",
+            "formula": "a*sqrt(t)",
+            "success": true,
+            "parameters": {
+              "a": 0.23248098
+            },
+            "equation": "0.2325*sqrt(t)",
+            "r_squared": -11.636754,
+            "rmse": 9.183754,
+            "aic": 9035.8345,
+            "delta_aic": 6749.5535,
+            "n_params": 1,
+            "asymptote": null,
+            "message": ""
+          }
+        ]
+      },
+      "final": {
+        "txn": 20000,
+        "norm_avg": 100.0,
+        "norm_median": 102.71428571428571,
+        "norm_stdev": 21.978022417582412,
+        "skew": -0.1484368083562905,
+        "excess_kurtosis": -0.6709495337133138,
+        "poor_pct": 0.0,
+        "rich_pct": 0.0,
+        "government": 0.0
+      },
+      "explanation": "The chart between the arrows is the normalized standard deviation of wealth against the transaction count, with every candidate curve drawn through the origin. The winner is the lowest AIC. The movie plays each person's nominal dollars, sorted poorest to richest, beside a histogram, and it loops. The figure below stacks the poor and rich shares, the normalized moments, and the government purse when welfare or tax is on.",
+      "system_text": "A person who lands on $0 receives WelfareAmt from the government purse. There is no tax, so the purse can run a deficit. The floor cuts off the left tail. The question is whether the normalized spread still grows.",
+      "updated": "2026-12-05 21:38 EST"
+    },
+    "welfare_sparse": {
+      "key": "welfare_sparse",
+      "system": "welfaresoc",
+      "scenario": "WelfareSoc",
+      "program": "socsim.py",
+      "summary": "The $1 floor when only 20% of people transact each step, for 40,000 transactions. Fewer people hit $0, so the purse is used less. Asks whether the floor's effect depends on how fast wealth is churned.",
+      "params": [
+        [
+          "N",
+          "100"
+        ],
+        [
+          "InitW",
+          "100"
+        ],
+        [
+          "PercentInTxn",
+          "20"
+        ],
+        [
+          "TotalTxn",
+          "40000"
+        ],
+        [
+          "Income",
+          "0"
+        ],
+        [
+          "IncomePeriod",
+          "0"
+        ],
+        [
+          "WelfareAmt",
+          "1"
+        ],
+        [
+          "TaxThres",
+          "150"
+        ],
+        [
+          "TaxRate",
+          "0"
+        ],
+        [
+          "TaxPeriod",
+          "0"
+        ],
+        [
+          "Seed",
+          "42"
+        ],
+        [
+          "GiversPerTxn",
+          "20"
+        ]
+      ],
+      "hero": "stdev_fit.png",
+      "movie": "movie.mp4",
+      "movies": [
+        {
+          "file": "movie.mp4",
+          "label": "Wealth movie"
+        }
+      ],
+      "charts": [
+        {
+          "file": "stat.png",
+          "kind": "stat",
+          "title": "Wealth statistics",
+          "caption": "Poor and rich shares, normalized stdev / average / median, skew and excess kurtosis, and the government purse."
+        }
+      ],
+      "fits": {
+        "best": "saturate_var",
+        "interpretation": "Best fit is a*sqrt(1-exp(-b*t)) (saturate_var): 76.42*sqrt(1-exp(-7.795e-05*t)). R\u00b2=0.9917, RMSE=1.37, AIC=1266.1. That form levels off near 76.42 (normalized wealth units); the run has reached 98% of it. Final normalized stdev is 75.17, which is 75.2% of InitW (100). For a closed additive exchange the stationary distribution is exponential, and an exponential has stdev equal to its mean, so 100% of InitW is the benchmark once money is conserved. Over the last tenth of the run the curve is still rising. The winner is ahead of the next candidate saturate_hyp (82.96*t/(t+4444), R\u00b2=0.9889, \u0394AIC=579.6).",
+        "final_stdev": 75.16920253587567,
+        "final_over_init_w": 0.7516920253587567,
+        "candidates": [
+          {
+            "name": "saturate_var",
+            "formula": "a*sqrt(1-exp(-b*t))",
+            "success": true,
+            "parameters": {
+              "a": 76.420468,
+              "b": 7.795476e-05
+            },
+            "equation": "76.42*sqrt(1-exp(-7.795e-05*t))",
+            "r_squared": 0.99166537,
+            "rmse": 1.3709704,
+            "aic": 1266.0751,
+            "delta_aic": 0.0,
+            "n_params": 2,
+            "asymptote": 76.420468,
+            "message": ""
+          },
+          {
+            "name": "saturate_hyp",
+            "formula": "a*t/(t+b)",
+            "success": true,
+            "parameters": {
+              "a": 82.962531,
+              "b": 4443.9798
+            },
+            "equation": "82.96*t/(t+4444)",
+            "r_squared": 0.98886386,
+            "rmse": 1.5847188,
+            "aic": 1845.628,
+            "delta_aic": 579.55291,
+            "n_params": 2,
+            "asymptote": 82.962531,
+            "message": ""
+          },
+          {
+            "name": "log",
+            "formula": "a*log(1+b*t)",
+            "success": true,
+            "parameters": {
+              "a": 16.56546,
+              "b": 0.002702437
+            },
+            "equation": "16.57*log(1+0.002702*t)",
+            "r_squared": 0.98087038,
+            "rmse": 2.0770073,
+            "aic": 2927.7122,
+            "delta_aic": 1661.6371,
+            "n_params": 2,
+            "asymptote": null,
+            "message": ""
+          },
+          {
+            "name": "saturate_exp",
+            "formula": "a*(1-exp(-b*t))",
+            "success": true,
+            "parameters": {
+              "a": 71.943217,
+              "b": 0.00017116466
+            },
+            "equation": "71.94*(1-exp(-0.0001712*t))",
+            "r_squared": 0.96215533,
+            "rmse": 2.9213747,
+            "aic": 4292.2172,
+            "delta_aic": 3026.1421,
+            "n_params": 2,
+            "asymptote": 71.943217,
+            "message": ""
+          },
+          {
+            "name": "power",
+            "formula": "a*t^p",
+            "success": true,
+            "parameters": {
+              "a": 3.9693333,
+              "p": 0.28287734
+            },
+            "equation": "3.969*t^0.2829",
+            "r_squared": 0.94663639,
+            "rmse": 3.4690255,
+            "aic": 4979.4949,
+            "delta_aic": 3713.4198,
+            "n_params": 2,
+            "asymptote": null,
+            "message": ""
+          },
+          {
+            "name": "sqrt",
+            "formula": "a*sqrt(t)",
+            "success": true,
+            "parameters": {
+              "a": 0.4457331
+            },
+            "equation": "0.4457*sqrt(t)",
+            "r_squared": 0.65536278,
+            "rmse": 8.8158861,
+            "aic": 8708.2214,
+            "delta_aic": 7442.1463,
+            "n_params": 1,
+            "asymptote": null,
+            "message": ""
+          }
+        ]
+      },
+      "final": {
+        "txn": 40000,
+        "norm_avg": 100.0,
+        "norm_median": 82.99548688135852,
+        "norm_stdev": 75.16920253587567,
+        "skew": 1.2996309039892833,
+        "excess_kurtosis": 2.377401859968236,
+        "poor_pct": 2.0,
+        "rich_pct": 6.0,
+        "government": -3073.0
+      },
+      "explanation": "The chart between the arrows is the normalized standard deviation of wealth against the transaction count, with every candidate curve drawn through the origin. The winner is the lowest AIC. The movie plays each person's nominal dollars, sorted poorest to richest, beside a histogram, and it loops. The figure below stacks the poor and rich shares, the normalized moments, and the government purse when welfare or tax is on.",
+      "system_text": "A person who lands on $0 receives WelfareAmt from the government purse. There is no tax, so the purse can run a deficit. The floor cuts off the left tail. The question is whether the normalized spread still grows.",
+      "updated": "2026-12-05 21:38 EST"
+    },
+    "tax_heavy": {
+      "key": "tax_heavy",
+      "system": "welfaretax",
+      "scenario": "Welfare&Tax",
+      "program": "socsim.py",
+      "summary": "The $1 floor, and every 200 transactions 40% of wealth above $120 is collected. The threshold is only a little above an equal share, so many people pay. Asks whether strong redistribution caps the spread.",
+      "params": [
+        [
+          "N",
+          "100"
+        ],
+        [
+          "InitW",
+          "100"
+        ],
+        [
+          "PercentInTxn",
+          "100"
+        ],
+        [
+          "TotalTxn",
+          "20000"
+        ],
+        [
+          "Income",
+          "0"
+        ],
+        [
+          "IncomePeriod",
+          "0"
+        ],
+        [
+          "WelfareAmt",
+          "1"
+        ],
+        [
+          "TaxThres",
+          "120"
+        ],
+        [
+          "TaxRate",
+          "40"
+        ],
+        [
+          "TaxPeriod",
+          "200"
+        ],
+        [
+          "Seed",
+          "42"
+        ],
+        [
+          "GiversPerTxn",
+          "100"
+        ]
+      ],
+      "hero": "stdev_fit.png",
+      "movie": "movie.mp4",
+      "movies": [
+        {
+          "file": "movie.mp4",
+          "label": "Wealth movie"
+        }
+      ],
+      "charts": [
+        {
+          "file": "stat.png",
+          "kind": "stat",
+          "title": "Wealth statistics",
+          "caption": "Poor and rich shares, normalized stdev / average / median, skew and excess kurtosis, and the government purse."
+        }
+      ],
+      "fits": {
+        "best": "log",
+        "interpretation": "Best fit is a*log(1+b*t) (log): 12.58*log(1+0.008383*t). R\u00b2=0.9505, RMSE=2.6, AIC=4002.7. That form does not level off. Final normalized stdev is 65.00, which is 65.0% of InitW (100). For a closed additive exchange the stationary distribution is exponential, and an exponential has stdev equal to its mean, so 100% of InitW is the benchmark once money is conserved. Over the last tenth of the run the curve is falling. The winner is ahead of the next candidate power (4.804*t^0.2649, R\u00b2=0.9448, \u0394AIC=226.4).",
+        "final_stdev": 65.00226193584004,
+        "final_over_init_w": 0.6500226193584004,
+        "candidates": [
+          {
+            "name": "log",
+            "formula": "a*log(1+b*t)",
+            "success": true,
+            "parameters": {
+              "a": 12.57628,
+              "b": 0.0083828988
+            },
+            "equation": "12.58*log(1+0.008383*t)",
+            "r_squared": 0.9504812,
+            "rmse": 2.6017327,
+            "aic": 4002.7349,
+            "delta_aic": 0.0,
+            "n_params": 2,
+            "asymptote": null,
+            "message": ""
+          },
+          {
+            "name": "power",
+            "formula": "a*t^p",
+            "success": true,
+            "parameters": {
+              "a": 4.8039311,
+              "p": 0.26494755
+            },
+            "equation": "4.804*t^0.2649",
+            "r_squared": 0.94481835,
+            "rmse": 2.7464707,
+            "aic": 4229.1444,
+            "delta_aic": 226.40952,
+            "n_params": 2,
+            "asymptote": null,
+            "message": ""
+          },
+          {
+            "name": "saturate_var",
+            "formula": "a*sqrt(1-exp(-b*t))",
+            "success": true,
+            "parameters": {
+              "a": 63.79248,
+              "b": 0.00016214928
+            },
+            "equation": "63.79*sqrt(1-exp(-0.0001621*t))",
+            "r_squared": 0.92076024,
+            "rmse": 3.2911616,
+            "aic": 4985.7681,
+            "delta_aic": 983.03318,
+            "n_params": 2,
+            "asymptote": 63.79248,
+            "message": ""
+          },
+          {
+            "name": "saturate_hyp",
+            "formula": "a*t/(t+b)",
+            "success": true,
+            "parameters": {
+              "a": 67.561536,
+              "b": 1858.7262
+            },
+            "equation": "67.56*t/(t+1859)",
+            "r_squared": 0.9084267,
+            "rmse": 3.5380343,
+            "aic": 5288.2552,
+            "delta_aic": 1285.5203,
+            "n_params": 2,
+            "asymptote": 67.561536,
+            "message": ""
+          },
+          {
+            "name": "saturate_exp",
+            "formula": "a*(1-exp(-b*t))",
+            "success": true,
+            "parameters": {
+              "a": 59.358544,
+              "b": 0.00039176007
+            },
+            "equation": "59.36*(1-exp(-0.0003918*t))",
+            "r_squared": 0.82320018,
+            "rmse": 4.9160754,
+            "aic": 6663.879,
+            "delta_aic": 2661.1441,
+            "n_params": 2,
+            "asymptote": 59.358544,
+            "message": ""
+          },
+          {
+            "name": "sqrt",
+            "formula": "a*sqrt(t)",
+            "success": true,
+            "parameters": {
+              "a": 0.53082093
+            },
+            "equation": "0.5308*sqrt(t)",
+            "r_squared": 0.56371751,
+            "rmse": 7.7225639,
+            "aic": 8550.6203,
+            "delta_aic": 4547.8854,
+            "n_params": 1,
+            "asymptote": null,
+            "message": ""
+          }
+        ]
+      },
+      "final": {
+        "txn": 20000,
+        "norm_avg": 100.0,
+        "norm_median": 88.90307168586168,
+        "norm_stdev": 65.00226193584004,
+        "skew": 0.49643341251594875,
+        "excess_kurtosis": -0.7754069423143415,
+        "poor_pct": 1.0,
+        "rich_pct": 0.0,
+        "government": 4255.8791025254595
+      },
+      "explanation": "The chart between the arrows is the normalized standard deviation of wealth against the transaction count, with every candidate curve drawn through the origin. The winner is the lowest AIC. The movie plays each person's nominal dollars, sorted poorest to richest, beside a histogram, and it loops. The figure below stacks the poor and rich shares, the normalized moments, and the government purse when welfare or tax is on.",
+      "system_text": "The same floor, plus a periodic tax: TaxRate percent of each person's wealth above TaxThres moves into the purse every TaxPeriod transactions. Tax can fund the floor and clip the right tail. The question is whether that is enough to stop the stdev from rising. A tax-only run (no welfare) is filed here as well; its scenario label still says TaxSoc.",
+      "updated": "2026-12-05 21:38 EST"
+    },
+    "tax_highthres": {
+      "key": "tax_highthres",
+      "system": "welfaretax",
+      "scenario": "Welfare&Tax",
+      "program": "socsim.py",
+      "summary": "The $1 floor, and every 300 transactions 25% of wealth above $400 is collected. Early on almost nobody is over that line. Asks whether clipping only the extreme tail changes the stdev curve.",
+      "params": [
+        [
+          "N",
+          "100"
+        ],
+        [
+          "InitW",
+          "100"
+        ],
+        [
+          "PercentInTxn",
+          "100"
+        ],
+        [
+          "TotalTxn",
+          "20000"
+        ],
+        [
+          "Income",
+          "0"
+        ],
+        [
+          "IncomePeriod",
+          "0"
+        ],
+        [
+          "WelfareAmt",
+          "1"
+        ],
+        [
+          "TaxThres",
+          "400"
+        ],
+        [
+          "TaxRate",
+          "25"
+        ],
+        [
+          "TaxPeriod",
+          "300"
+        ],
+        [
+          "Seed",
+          "42"
+        ],
+        [
+          "GiversPerTxn",
+          "100"
+        ]
+      ],
+      "hero": "stdev_fit.png",
+      "movie": "movie.mp4",
+      "movies": [
+        {
+          "file": "movie.mp4",
+          "label": "Wealth movie"
+        }
+      ],
+      "charts": [
+        {
+          "file": "stat.png",
+          "kind": "stat",
+          "title": "Wealth statistics",
+          "caption": "Poor and rich shares, normalized stdev / average / median, skew and excess kurtosis, and the government purse."
+        }
+      ],
+      "fits": {
+        "best": "log",
+        "interpretation": "Best fit is a*log(1+b*t) (log): 17.24*log(1+0.005403*t). R\u00b2=0.9831, RMSE=2, AIC=2856.2. That form does not level off. Final normalized stdev is 74.70, which is 74.7% of InitW (100). For a closed additive exchange the stationary distribution is exponential, and an exponential has stdev equal to its mean, so 100% of InitW is the benchmark once money is conserved. Over the last tenth of the run the curve is falling. The winner is ahead of the next candidate saturate_var (81.19*sqrt(1-exp(-0.0001403*t)), R\u00b2=0.9809, \u0394AIC=251.0).",
+        "final_stdev": 74.70354630518446,
+        "final_over_init_w": 0.7470354630518447,
+        "candidates": [
+          {
+            "name": "log",
+            "formula": "a*log(1+b*t)",
+            "success": true,
+            "parameters": {
+              "a": 17.244568,
+              "b": 0.0054032128
+            },
+            "equation": "17.24*log(1+0.005403*t)",
+            "r_squared": 0.9831294,
+            "rmse": 1.998253,
+            "aic": 2856.166,
+            "delta_aic": 0.0,
+            "n_params": 2,
+            "asymptote": null,
+            "message": ""
+          },
+          {
+            "name": "saturate_var",
+            "formula": "a*sqrt(1-exp(-b*t))",
+            "success": true,
+            "parameters": {
+              "a": 81.185649,
+              "b": 0.00014032257
+            },
+            "equation": "81.19*sqrt(1-exp(-0.0001403*t))",
+            "r_squared": 0.9809431,
+            "rmse": 2.1237886,
+            "aic": 3107.1905,
+            "delta_aic": 251.02447,
+            "n_params": 2,
+            "asymptote": 81.185649,
+            "message": ""
+          },
+          {
+            "name": "power",
+            "formula": "a*t^p",
+            "success": true,
+            "parameters": {
+              "a": 4.8345784,
+              "p": 0.28715074
+            },
+            "equation": "4.835*t^0.2872",
+            "r_squared": 0.96653702,
+            "rmse": 2.8142814,
+            "aic": 4266.9927,
+            "delta_aic": 1410.8266,
+            "n_params": 2,
+            "asymptote": null,
+            "message": ""
+          },
+          {
+            "name": "saturate_hyp",
+            "formula": "a*t/(t+b)",
+            "success": true,
+            "parameters": {
+              "a": 86.77313,
+              "b": 2289.2625
+            },
+            "equation": "86.77*t/(t+2289)",
+            "r_squared": 0.9638099,
+            "rmse": 2.9267128,
+            "aic": 4428.385,
+            "delta_aic": 1572.219,
+            "n_params": 2,
+            "asymptote": 86.77313,
+            "message": ""
+          },
+          {
+            "name": "saturate_exp",
+            "formula": "a*(1-exp(-b*t))",
+            "success": true,
+            "parameters": {
+              "a": 75.331784,
+              "b": 0.00032457673
+            },
+            "equation": "75.33*(1-exp(-0.0003246*t))",
+            "r_squared": 0.90863086,
+            "rmse": 4.6503429,
+            "aic": 6336.1968,
+            "delta_aic": 3480.0307,
+            "n_params": 2,
+            "asymptote": 75.331784,
+            "message": ""
+          },
+          {
+            "name": "sqrt",
+            "formula": "a*sqrt(t)",
+            "success": true,
+            "parameters": {
+              "a": 0.65711633
+            },
+            "equation": "0.6571*sqrt(t)",
+            "r_squared": 0.68897356,
+            "rmse": 8.5799324,
+            "aic": 8857.6353,
+            "delta_aic": 6001.4692,
+            "n_params": 1,
+            "asymptote": null,
+            "message": ""
+          }
+        ]
+      },
+      "final": {
+        "txn": 20000,
+        "norm_avg": 100.0,
+        "norm_median": 94.65378173299834,
+        "norm_stdev": 74.70354630518446,
+        "skew": 0.5913222809488391,
+        "excess_kurtosis": -0.7408795777109538,
+        "poor_pct": 2.0,
+        "rich_pct": 4.0,
+        "government": -4156.8564453125
+      },
+      "explanation": "The chart between the arrows is the normalized standard deviation of wealth against the transaction count, with every candidate curve drawn through the origin. The winner is the lowest AIC. The movie plays each person's nominal dollars, sorted poorest to richest, beside a histogram, and it loops. The figure below stacks the poor and rich shares, the normalized moments, and the government purse when welfare or tax is on.",
+      "system_text": "The same floor, plus a periodic tax: TaxRate percent of each person's wealth above TaxThres moves into the purse every TaxPeriod transactions. Tax can fund the floor and clip the right tail. The question is whether that is enough to stop the stdev from rising. A tax-only run (no welfare) is filed here as well; its scenario label still says TaxSoc.",
+      "updated": "2026-12-05 21:38 EST"
+    },
+    "tax_mild": {
+      "key": "tax_mild",
+      "system": "welfaretax",
+      "scenario": "Welfare&Tax",
+      "program": "socsim.py",
+      "summary": "The $1 floor, and every 600 transactions 10% of wealth above $150 is paid into the purse. The original sketch of welfare plus a tax on the comfortable. Asks whether that mild tax bends the stdev curve down.",
+      "params": [
+        [
+          "N",
+          "100"
+        ],
+        [
+          "InitW",
+          "100"
+        ],
+        [
+          "PercentInTxn",
+          "100"
+        ],
+        [
+          "TotalTxn",
+          "20000"
+        ],
+        [
+          "Income",
+          "0"
+        ],
+        [
+          "IncomePeriod",
+          "0"
+        ],
+        [
+          "WelfareAmt",
+          "1"
+        ],
+        [
+          "TaxThres",
+          "150"
+        ],
+        [
+          "TaxRate",
+          "10"
+        ],
+        [
+          "TaxPeriod",
+          "600"
+        ],
+        [
+          "Seed",
+          "42"
+        ],
+        [
+          "GiversPerTxn",
+          "100"
+        ]
+      ],
+      "hero": "stdev_fit.png",
+      "movie": "movie.mp4",
+      "movies": [
+        {
+          "file": "movie.mp4",
+          "label": "Wealth movie"
+        }
+      ],
+      "charts": [
+        {
+          "file": "stat.png",
+          "kind": "stat",
+          "title": "Wealth statistics",
+          "caption": "Poor and rich shares, normalized stdev / average / median, skew and excess kurtosis, and the government purse."
+        }
+      ],
+      "fits": {
+        "best": "saturate_hyp",
+        "interpretation": "Best fit is a*t/(t+b) (saturate_hyp): 65.18*t/(t+1033). R\u00b2=0.9479, RMSE=2.35, AIC=3478.9. That form levels off near 65.18 (normalized wealth units); the run has reached 101% of it. Final normalized stdev is 66.00, which is 66.0% of InitW (100). For a closed additive exchange the stationary distribution is exponential, and an exponential has stdev equal to its mean, so 100% of InitW is the benchmark once money is conserved. Over the last tenth of the run the curve is roughly level. The winner is ahead of the next candidate saturate_var (61.02*sqrt(1-exp(-0.0003147*t)), R\u00b2=0.9400, \u0394AIC=288.2).",
+        "final_stdev": 66.0004183172968,
+        "final_over_init_w": 0.660004183172968,
+        "candidates": [
+          {
+            "name": "saturate_hyp",
+            "formula": "a*t/(t+b)",
+            "success": true,
+            "parameters": {
+              "a": 65.175486,
+              "b": 1032.8299
+            },
+            "equation": "65.18*t/(t+1033)",
+            "r_squared": 0.94792302,
+            "rmse": 2.3534744,
+            "aic": 3478.9244,
+            "delta_aic": 0.0,
+            "n_params": 2,
+            "asymptote": 65.175486,
+            "message": ""
+          },
+          {
+            "name": "saturate_var",
+            "formula": "a*sqrt(1-exp(-b*t))",
+            "success": true,
+            "parameters": {
+              "a": 61.023796,
+              "b": 0.0003147013
+            },
+            "equation": "61.02*sqrt(1-exp(-0.0003147*t))",
+            "r_squared": 0.93997913,
+            "rmse": 2.5266071,
+            "aic": 3767.122,
+            "delta_aic": 288.19761,
+            "n_params": 2,
+            "asymptote": 61.023796,
+            "message": ""
+          },
+          {
+            "name": "log",
+            "formula": "a*log(1+b*t)",
+            "success": true,
+            "parameters": {
+              "a": 10.077121,
+              "b": 0.031833217
+            },
+            "equation": "10.08*log(1+0.03183*t)",
+            "r_squared": 0.91382294,
+            "rmse": 3.0274879,
+            "aic": 4501.3968,
+            "delta_aic": 1022.4724,
+            "n_params": 2,
+            "asymptote": null,
+            "message": ""
+          },
+          {
+            "name": "saturate_exp",
+            "formula": "a*(1-exp(-b*t))",
+            "success": true,
+            "parameters": {
+              "a": 59.669876,
+              "b": 0.00061923917
+            },
+            "equation": "59.67*(1-exp(-0.0006192*t))",
+            "r_squared": 0.90422865,
+            "rmse": 3.19157,
+            "aic": 4715.6826,
+            "delta_aic": 1236.7582,
+            "n_params": 2,
+            "asymptote": 59.669876,
+            "message": ""
+          },
+          {
+            "name": "power",
+            "formula": "a*t^p",
+            "success": true,
+            "parameters": {
+              "a": 9.5388139,
+              "p": 0.19519909
+            },
+            "equation": "9.539*t^0.1952",
+            "r_squared": 0.86225447,
+            "rmse": 3.8275893,
+            "aic": 5453.4748,
+            "delta_aic": 1974.5504,
+            "n_params": 2,
+            "asymptote": null,
+            "message": ""
+          },
+          {
+            "name": "sqrt",
+            "formula": "a*sqrt(t)",
+            "success": true,
+            "parameters": {
+              "a": 0.54914952
+            },
+            "equation": "0.5491*sqrt(t)",
+            "r_squared": -0.17836251,
+            "rmse": 11.19505,
+            "aic": 9808.8151,
+            "delta_aic": 6329.8907,
+            "n_params": 1,
+            "asymptote": null,
+            "message": ""
+          }
+        ]
+      },
+      "final": {
+        "txn": 20000,
+        "norm_avg": 100.0,
+        "norm_median": 87.57887986550715,
+        "norm_stdev": 66.0004183172968,
+        "skew": 0.4592182340800016,
+        "excess_kurtosis": -0.5452487270797466,
+        "poor_pct": 2.0,
+        "rich_pct": 1.0,
+        "government": 123.18950267050135
+      },
+      "explanation": "The chart between the arrows is the normalized standard deviation of wealth against the transaction count, with every candidate curve drawn through the origin. The winner is the lowest AIC. The movie plays each person's nominal dollars, sorted poorest to richest, beside a histogram, and it loops. The figure below stacks the poor and rich shares, the normalized moments, and the government purse when welfare or tax is on.",
+      "system_text": "The same floor, plus a periodic tax: TaxRate percent of each person's wealth above TaxThres moves into the purse every TaxPeriod transactions. Tax can fund the floor and clip the right tail. The question is whether that is enough to stop the stdev from rising. A tax-only run (no welfare) is filed here as well; its scenario label still says TaxSoc.",
+      "updated": "2026-12-05 21:38 EST"
+    },
+    "tax_mixed": {
+      "key": "tax_mixed",
+      "system": "welfaretax",
+      "scenario": "Welfare&Tax",
+      "program": "socsim.py",
+      "summary": "Half the people transact each step, everyone gets $10 every 400 transactions, a broke person receives $2, and 15% of wealth above $180 is taxed on that same cadence. Asks whether inequality is still the rule when income, welfare, and tax all run together.",
+      "params": [
+        [
+          "N",
+          "100"
+        ],
+        [
+          "InitW",
+          "100"
+        ],
+        [
+          "PercentInTxn",
+          "50"
+        ],
+        [
+          "TotalTxn",
+          "24000"
+        ],
+        [
+          "Income",
+          "10"
+        ],
+        [
+          "IncomePeriod",
+          "400"
+        ],
+        [
+          "WelfareAmt",
+          "2"
+        ],
+        [
+          "TaxThres",
+          "180"
+        ],
+        [
+          "TaxRate",
+          "15"
+        ],
+        [
+          "TaxPeriod",
+          "400"
+        ],
+        [
+          "Seed",
+          "42"
+        ],
+        [
+          "GiversPerTxn",
+          "50"
+        ]
+      ],
+      "hero": "stdev_fit.png",
+      "movie": "movie.mp4",
+      "movies": [
+        {
+          "file": "movie.mp4",
+          "label": "Wealth movie"
+        }
+      ],
+      "charts": [
+        {
+          "file": "stat.png",
+          "kind": "stat",
+          "title": "Wealth statistics",
+          "caption": "Poor and rich shares, normalized stdev / average / median, skew and excess kurtosis, and the government purse."
+        }
+      ],
+      "fits": {
+        "best": "saturate_exp",
+        "interpretation": "Best fit is a*(1-exp(-b*t)) (saturate_exp): 16.46*(1-exp(-0.008074*t)). R\u00b2=0.0299, RMSE=4.83, AIC=6474.8. That form levels off near 16.46 (normalized wealth units); the run has reached 85% of it. Final normalized stdev is 14.05, which is 14.0% of InitW (100). For a closed additive exchange the stationary distribution is exponential, and an exponential has stdev equal to its mean, so 100% of InitW is the benchmark once money is conserved. Over the last tenth of the run the curve is still rising. The winner is ahead of the next candidate saturate_var (16.45*sqrt(1-exp(-0.005778*t)), R\u00b2=0.0280, \u0394AIC=3.9).",
+        "final_stdev": 14.046212811669506,
+        "final_over_init_w": 0.14046212811669506,
+        "candidates": [
+          {
+            "name": "saturate_exp",
+            "formula": "a*(1-exp(-b*t))",
+            "success": true,
+            "parameters": {
+              "a": 16.455269,
+              "b": 0.0080743179
+            },
+            "equation": "16.46*(1-exp(-0.008074*t))",
+            "r_squared": 0.029868526,
+            "rmse": 4.827835,
+            "aic": 6474.7763,
+            "delta_aic": 0.0,
+            "n_params": 2,
+            "asymptote": 16.455269,
+            "message": ""
+          },
+          {
+            "name": "saturate_var",
+            "formula": "a*sqrt(1-exp(-b*t))",
+            "success": true,
+            "parameters": {
+              "a": 16.4498,
+              "b": 0.0057775879
+            },
+            "equation": "16.45*sqrt(1-exp(-0.005778*t))",
+            "r_squared": 0.028024785,
+            "rmse": 4.8324205,
+            "aic": 6478.6781,
+            "delta_aic": 3.9018356,
+            "n_params": 2,
+            "asymptote": 16.4498,
+            "message": ""
+          },
+          {
+            "name": "saturate_hyp",
+            "formula": "a*t/(t+b)",
+            "success": true,
+            "parameters": {
+              "a": 16.412069,
+              "b": 6.7243531
+            },
+            "equation": "16.41*t/(t+6.724)",
+            "r_squared": 0.008198456,
+            "rmse": 4.8814575,
+            "aic": 6520.1742,
+            "delta_aic": 45.397886,
+            "n_params": 2,
+            "asymptote": 16.412069,
+            "message": ""
+          },
+          {
+            "name": "power",
+            "formula": "a*t^p",
+            "success": true,
+            "parameters": {
+              "a": 13.596598,
+              "p": 0.02
+            },
+            "equation": "13.6*t^0.02",
+            "r_squared": -0.081241357,
+            "rmse": 5.09681,
+            "aic": 6697.6071,
+            "delta_aic": 222.83077,
+            "n_params": 2,
+            "asymptote": null,
+            "message": ""
+          },
+          {
+            "name": "log",
+            "formula": "a*log(1+b*t)",
+            "success": true,
+            "parameters": {
+              "a": 0.70790556,
+              "b": 1000000.0
+            },
+            "equation": "0.7079*log(1+1e+06*t)",
+            "r_squared": -0.19514455,
+            "rmse": 5.3585506,
+            "aic": 6903.4304,
+            "delta_aic": 428.65413,
+            "n_params": 2,
+            "asymptote": null,
+            "message": ""
+          },
+          {
+            "name": "sqrt",
+            "formula": "a*sqrt(t)",
+            "success": true,
+            "parameters": {
+              "a": 0.12970451
+            },
+            "equation": "0.1297*sqrt(t)",
+            "r_squared": -2.7496815,
+            "rmse": 9.4914881,
+            "aic": 9251.1251,
+            "delta_aic": 2776.3488,
+            "n_params": 1,
+            "asymptote": null,
+            "message": ""
+          }
+        ]
+      },
+      "final": {
+        "txn": 24000,
+        "norm_avg": 100.0,
+        "norm_median": 98.8726018223525,
+        "norm_stdev": 14.046212811669506,
+        "skew": -0.22727748459429462,
+        "excess_kurtosis": 0.15241982853391223,
+        "poor_pct": 0.0,
+        "rich_pct": 0.0,
+        "government": 46405.41744690808
+      },
+      "explanation": "The chart between the arrows is the normalized standard deviation of wealth against the transaction count, with every candidate curve drawn through the origin. The winner is the lowest AIC. The movie plays each person's nominal dollars, sorted poorest to richest, beside a histogram, and it loops. The figure below stacks the poor and rich shares, the normalized moments, and the government purse when welfare or tax is on.",
+      "system_text": "The same floor, plus a periodic tax: TaxRate percent of each person's wealth above TaxThres moves into the purse every TaxPeriod transactions. Tax can fund the floor and clip the right tail. The question is whether that is enough to stop the stdev from rising. A tax-only run (no welfare) is filed here as well; its scenario label still says TaxSoc.",
+      "updated": "2026-12-05 21:38 EST"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+# Welfare&Tax, tax on the extreme tail. Run: python3 socsim.py cases/welfaretax/tax_highthres.inp
+
+Scenario: Welfare&Tax
+Description: The $1 floor, and every 300 transactions 25% of wealth above $400 is collected. Early on almost nobody is over that line. Asks whether clipping only the extreme tail changes the stdev curve.
+
+N: 100
+InitW: 100
+PercentInTxn: 100
+TotalTxn: 20000
+
+Income: 0
+IncomePeriod: 0
+WelfareAmt: 1
+TaxThres: 400
+TaxRate: 25
+TaxPeriod: 300
+
+Seed: 42

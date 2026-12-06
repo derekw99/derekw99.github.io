@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Social Simulation</title>
+  <meta name="description" content="A society of people exchanging $1, with optional welfare and taxes. Movies of the wealth distribution, and whether the spread of wealth keeps growing. By Huangxin (Derek) Wang.">
+  <link rel="icon" href="data:,">
+  <!-- Bump ?v= here and ASSET_VER in gallery.js whenever these assets change. -->
+  <link rel="stylesheet" href="style.css?v=20261206b">
+  <script defer src="gallery.js?v=20261206b"></script>
+</head>
+<body>
+  <header class="top gallery-top">
+    <div class="top-bar">
+      <div class="brand">
+        <h1>Social Simulation</h1>
+        <p class="byline">Huangxin (Derek) Wang
+          <span class="by-nav">
+            <a href="../">Home</a>
+            &middot;
+            <a href="compare.html">Compare</a>
+            &middot;
+            <a href="about.html">About the simulation</a>
+          </span>
+        </p>
+      </div>
+      <div class="controls">
+        <label class="field"><span>Scenario</span>
+          <select id="system">
+            <option value="freesoc">FreeSoc</option>
+            <option value="welfaresoc">WelfareSoc</option>
+            <option value="welfaretax">Welfare&amp;Tax</option>
+          </select>
+        </label>
+        <label class="field"><span>Go to #</span>
+          <input id="goto" type="number" min="1" value="1" inputmode="numeric">
+        </label>
+        <div class="field">
+          <span>&nbsp;</span>
+          <span class="goto-row">
+            <button type="button" class="btn-random" id="rand" title="Random case (R)">Random</button>
+          </span>
+        </div>
+        <div class="field counter-wrap">
+          <span>&nbsp;</span>
+          <div class="counter" id="counter" aria-live="polite">&nbsp;</div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="page-body">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-head">
+        <button type="button" class="sidebar-toggle" id="sidebar-toggle"
+                aria-expanded="false" aria-controls="case-list"
+                title="Show or hide the case list">Cases</button>
+        <span class="sidebar-title" id="sidebar-title">Cases</span>
+      </div>
+      <nav id="case-list" class="case-list" aria-label="Cases in the selected scenario"></nav>
+    </aside>
+    <main>
+      <div class="hero" id="viewer">
+        <button class="arrow prev" id="prev" aria-label="Previous case" title="Previous (left arrow)">
+          <svg viewBox="0 0 24 48" width="56" height="64" aria-hidden="true">
+            <polyline points="17 6 7 24 17 42" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <figure class="hero-chart">
+          <img id="hero-img" alt="Normalized stdev and candidate fits" decoding="async">
+        </figure>
+        <button class="arrow next" id="next" aria-label="Next case" title="Next (right arrow)">
+          <svg viewBox="0 0 24 48" width="56" height="64" aria-hidden="true">
+            <polyline points="7 6 17 24 7 42" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      <section class="text-area">
+        <div class="text-col">
+          <section class="panel" id="desc" aria-live="polite"></section>
+          <section class="explain" id="explain"></section>
+        </div>
+        <aside class="movie-col" id="movie-box">
+          <div class="movie-pick" id="movie-pick" hidden>
+            <span>Movie</span>
+            <select id="movie-sel" aria-label="Choose a movie"></select>
+          </div>
+          <video id="movie" controls playsinline muted autoplay loop hidden></video>
+          <div class="movie-ph" id="movie-ph">No movie for this case. Rerun the input with socsim.py to add one.</div>
+        </aside>
+      </section>
+      <section class="charts" id="charts"></section>
+      <p class="hint">Left and right arrow keys move between cases of the selected scenario. Press R for a random case.
+        The address, for example <a href="#freesoc/free_closed">#freesoc/free_closed</a>, is a link to that case.
+        <a id="full" href="#" target="_blank" rel="noopener">Open the stdev-fit chart full size</a></p>
+      <noscript><p class="err">This gallery needs JavaScript.</p></noscript>
+    </main>
+  </div>
+</body>
+</html>
