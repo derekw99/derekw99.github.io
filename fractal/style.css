@@ -153,6 +153,26 @@ body.gallery-page main { max-width: 1680px; padding: 8px 16px 28px; }
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
 .gallery-top .top-filename:empty { display: none; }
+.gallery-top .btn-fav {
+  flex: 0 0 auto;
+  width: 26px; height: 24px; padding: 0;
+  border: 1px solid #8eb8b2; border-radius: 6px;
+  background: #f4fbfa; color: #7a6a3a;
+  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+  line-height: 0;
+}
+.gallery-top .btn-fav svg { width: 15px; height: 15px; display: block; }
+.gallery-top .btn-fav svg path {
+  fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round;
+}
+.gallery-top .btn-fav[aria-pressed="true"] {
+  background: #fff3c4; border-color: #c9a227; color: #c9a227;
+}
+.gallery-top .btn-fav[aria-pressed="true"] svg path { fill: currentColor; }
+.gallery-top .btn-fav:hover, .gallery-top .btn-fav:focus-visible { background: #fff8dc; outline: none; }
+.gallery-top .btn-fav:focus-visible { outline: 2px solid #c9a227; outline-offset: 1px; }
+.gallery-top .btn-fav[hidden] { display: none; }
 .gallery-top .counter {
   color: #d5e7e3; margin-left: 0; padding: 0;
   white-space: nowrap; font-size: 13px; font-variant-numeric: tabular-nums;

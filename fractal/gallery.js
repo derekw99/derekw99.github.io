@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   // Bump ASSET_VER (and the ?v= query on script/css in index.html) on every asset edit.
-  var ASSET_VER = "20261205215546";
+  var ASSET_VER = "20261205232858";
   var TYPES = {
     newton:     { name: "Newton",     anchor: "newton" },
     mandelbrot: { name: "Mandelbrot", anchor: "mandelbrot" },
@@ -24,7 +24,7 @@
   var cur = { type: "newton", func: "any", i: 0 };
   var $ = function (id) { return document.getElementById(id); };
   var img = $("img"), desc = $("desc"), counter = $("counter"), topFile = $("top-filename");
-  var sel = $("type"), funcSel = $("func"), go = $("goto");
+  var sel = $("type"), funcSel = $("func"), go = $("goto"), favBtn = $("fav");
   var openDetails = false;
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) {
@@ -96,12 +96,139 @@
     return x.length - y.length;
   }
 
+  // Favorites are keyed by map file name (stable across gallery reordering).
+  // Cookie is the primary store the user asked for; localStorage is a mirror
+  // and the fallback if the cookie would exceed ~4KB.
+  var FAV_COOKIE = "fractal_favs";
+  var FAV_PATH = "/fractal";
+  var FAV_MAX = 3500;
+  var FAV_AGE = 60 * 60 * 24 * 365 * 10;
+  var TYPE_ORDER = ["newton", "mandelbrot", "julia"];
+  var favIds = [];
+  var favIndex = {};
+
+  function rebuildFavIndex() {
+    favIndex = {};
+    favIds.forEach(function (id) { favIndex[id] = 1; });
+  }
+  function favHas(id) { return !!favIndex[id]; }
+  function parseFavString(s) {
+    if (!s || s === "*") return [];
+    return String(s).split(",").map(function (x) { return x.replace(/^\s+|\s+$/g, ""); }).filter(Boolean);
+  }
+  function uniqueIds(ids) {
+    var seen = {}, out = [];
+    (ids || []).forEach(function (id) {
+      if (id && !seen[id]) { seen[id] = 1; out.push(id); }
+    });
+    return out;
+  }
+  function readCookie(name) {
+    var parts = document.cookie ? document.cookie.split("; ") : [];
+    var prefix = name + "=";
+    for (var i = 0; i < parts.length; i++) {
+      if (parts[i].indexOf(prefix) === 0) {
+        try { return decodeURIComponent(parts[i].slice(prefix.length)); }
+        catch (e) { return parts[i].slice(prefix.length); }
+      }
+    }
+    return null;
+  }
+  function writeCookie(name, value) {
+    document.cookie = name + "=" + encodeURIComponent(value) +
+      "; path=" + FAV_PATH + "; max-age=" + FAV_AGE + "; SameSite=Lax";
+  }
+  function loadFavs() {
+    var raw = readCookie(FAV_COOKIE);
+    var fromCookie = parseFavString(raw);
+    var fromLs = [];
+    try { fromLs = parseFavString(window.localStorage.getItem(FAV_COOKIE)); } catch (e) {}
+    // Cookie is primary when it holds names. The "*" marker means overflow,
+    // so fall back to the localStorage mirror. If the cookie is empty but
+    // localStorage has names (cookie blocked or trimmed), use that.
+    if (raw === "*" || (fromCookie.length === 0 && fromLs.length)) favIds = uniqueIds(fromLs);
+    else favIds = uniqueIds(fromCookie.length ? fromCookie : fromLs);
+    rebuildFavIndex();
+  }
+  function saveFavs() {
+    var compact = favIds.join(",");
+    try { window.localStorage.setItem(FAV_COOKIE, compact); } catch (e) {}
+    var encoded = encodeURIComponent(compact);
+    if (encoded.length > FAV_MAX) writeCookie(FAV_COOKIE, "*");
+    else writeCookie(FAV_COOKIE, compact);
+  }
+  function favAdd(id) {
+    if (!id || favHas(id)) return;
+    favIds.push(id);
+    rebuildFavIndex();
+    saveFavs();
+  }
+  function favRemove(id) {
+    if (!favHas(id)) return;
+    favIds = favIds.filter(function (x) { return x !== id; });
+    rebuildFavIndex();
+    saveFavs();
+  }
+  function fillTypeLabel() {
+    var opt = sel && sel.querySelector('option[value="favorites"]');
+    if (opt) opt.textContent = "Favorites (" + favIds.length + ")";
+  }
+  function entryType(e) {
+    if (!e) return cur.type === "favorites" ? "newton" : cur.type;
+    if (e._type && TYPES[e._type]) return e._type;
+    var id = e.id || "";
+    if (id.indexOf("Newton") === 0) return "newton";
+    if (id.indexOf("Man") === 0) return "mandelbrot";
+    if (id.indexOf("Julia") === 0) return "julia";
+    return cur.type !== "favorites" ? cur.type : "newton";
+  }
+  function rememberType(t, list) {
+    (list || []).forEach(function (e) { e._type = t; });
+  }
+  function favoriteEntries() {
+    var out = [];
+    TYPE_ORDER.forEach(function (t) {
+      (cache[t] || []).forEach(function (e) { if (favHas(e.id)) out.push(e); });
+    });
+    return out;
+  }
+  function sourceList() {
+    return cur.type === "favorites" ? favoriteEntries() : (cache[cur.type] || []);
+  }
   function filtered() {
-    var list = cache[cur.type] || [];
+    var list = sourceList();
     var f = funcMeta(cur.func);
     if (!f.key) return list;
     return list.filter(function (e) { return e.func_type === f.key; });
   }
+  function updateFavButton(e) {
+    if (!favBtn) return;
+    if (!e) {
+      favBtn.hidden = true;
+      favBtn.setAttribute("aria-pressed", "false");
+      return;
+    }
+    var on = favHas(e.id);
+    favBtn.hidden = false;
+    favBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    favBtn.setAttribute("aria-label", on ? "Remove from favorites" : "Add to favorites");
+    favBtn.title = on ? "Remove from favorites (F)" : "Add to favorites (F)";
+  }
+  function toggleFav() {
+    var list = filtered();
+    var e = list[cur.i];
+    if (!e) return;
+    if (favHas(e.id)) favRemove(e.id);
+    else favAdd(e.id);
+    fillTypeLabel();
+    if (cur.type === "favorites") {
+      fillFuncOptions();
+      show(cur.i);
+    } else {
+      updateFavButton(e);
+    }
+  }
+
 
   function coefRows(letter, list, mapped) {
     var rows = [];
@@ -149,7 +276,7 @@
   }
 
   function fillFuncOptions() {
-    var list = cache[cur.type] || [];
+    var list = sourceList();
     var counts = {};
     list.forEach(function (e) { counts[e.func_type] = (counts[e.func_type] || 0) + 1; });
     funcSel.innerHTML = "";
@@ -219,7 +346,7 @@
     if (playing) scheduleAdvance();
   }
   function toggleSlide() {
-    if (!playing && filtered().length < 2 && cache[cur.type]) return;
+    if (!playing && filtered().length < 2) return;
     setPlaying(!playing);
   }
 
@@ -235,17 +362,26 @@
     if (h) document.documentElement.style.setProperty("--header-h", h.offsetHeight + "px");
   }
 
-    function renderEmpty() {
+  function renderEmpty() {
     $("stage").classList.add("is-empty");
     img.removeAttribute("src");
     img.alt = "No maps";
-    var T = TYPES[cur.type], f = funcMeta(cur.func);
-    counter.textContent = T.name + " · 0 / 0";
+    var f = funcMeta(cur.func);
+    var viewName = cur.type === "favorites" ? "Favorites" : (TYPES[cur.type] || TYPES.newton).name;
+    counter.textContent = viewName + " · 0 / 0";
     setTopFile("");
+    updateFavButton(null);
     go.value = ""; go.max = 0;
     $("full").removeAttribute("href");
-    desc.innerHTML = '<p class="err">No maps for this combination' +
-      " (map type " + esc(T.name) + ", function " + esc(f.label) + ").</p>";
+    if (cur.type === "favorites" && !favIds.length) {
+      desc.innerHTML = '<p class="err">No favorites yet. Click the star next to the file name, or press F, on any map to save it here.</p>';
+    } else if (cur.type === "favorites") {
+      desc.innerHTML = '<p class="err">None of your favorites match this function filter (' +
+        esc(f.label) + "). Choose Any, or favorite a map of that type.</p>";
+    } else {
+      desc.innerHTML = '<p class="err">No maps for this combination' +
+        " (map type " + esc(viewName) + ", function " + esc(f.label) + ").</p>";
+    }
     setControlsEnabled(false);
     clearTimer();
     setHash();
@@ -311,16 +447,20 @@
   }
 
   function render() {
-    var list = filtered(), T = TYPES[cur.type];
+    var list = filtered();
     if (!list.length) { renderEmpty(); return; }
     $("stage").classList.remove("is-empty");
     setControlsEnabled(true);
     if (cur.i < 0 || cur.i >= list.length) cur.i = 0;
     var e = list[cur.i];
+    var mapType = entryType(e);
+    var T = TYPES[mapType] || TYPES.newton;
+    var viewName = cur.type === "favorites" ? "Favorites" : T.name;
     img.src = e.img;
     img.alt = T.name + " map " + (cur.i + 1) + ": " + e.id;
-    counter.textContent = T.name + " \u00b7 " + (cur.i + 1) + " / " + list.length;
+    counter.textContent = viewName + " \u00b7 " + (cur.i + 1) + " / " + list.length;
     setTopFile(e.id);
+    updateFavButton(e);
     go.max = list.length; go.value = cur.i + 1;
     $("full").href = e.img;
     setHash();
@@ -331,17 +471,17 @@
       '<span class="filename">' + esc(e.id) + '</span></p>' +
       '<p class="row"><span class="label">Function</span><span class="math" id="m-f"></span></p>' +
       '<p class="row"><span class="label">Iteration</span><span class="math" id="m-it"></span></p>';
-    if (cur.type === "mandelbrot") {
+    if (mapType === "mandelbrot") {
       html += '<p class="row mapped"><span class="label">Parameter mapped over the plane</span><span id="m-map"></span>' +
         ' &mdash; the pixel value <i>c</i> replaces this coefficient (and is also the start value).</p>';
     }
     html += '<details id="det"' + (openDetails ? " open" : "") + '><summary>Show parameters</summary>' +
-      paramsHtml(cur.type, e) + "</details>";
+      paramsHtml(mapType, e) + "</details>";
     html += analysisHtml(e.analysis);
     desc.innerHTML = html;
     tex($("m-f"), funcTex(e) + ",\\quad " + defsTex(e));
-    tex($("m-it"), iterTex(cur.type));
-    if (cur.type === "mandelbrot") tex($("m-map"), mapTex(e.mapping));
+    tex($("m-it"), iterTex(mapType));
+    if (mapType === "mandelbrot") tex($("m-map"), mapTex(e.mapping));
     $("det").addEventListener("toggle", function (ev) { openDetails = ev.target.open; });
     if ($("ana-det")) $("ana-det").addEventListener("toggle", function (ev) { openAnalysis = ev.target.open; });
     preload(list);
@@ -361,11 +501,39 @@
     return list[cur.i] ? list[cur.i].id : null;
   }
 
+  function isType(t) {
+    return t === "favorites" || !!TYPES[t];
+  }
+  function fetchType(t) {
+    return fetch("data/" + t + ".json?v=" + ASSET_VER).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (d) {
+      d.sort(natCmp);
+      rememberType(t, d);
+      cache[t] = d;
+    });
+  }
   function load(type, func, idx, preferId) {
-    cur.type = type;
+    cur.type = isType(type) ? type : "newton";
     cur.func = funcMeta(func).id;
-    sel.value = type;
+    sel.value = cur.type;
     var apply = function () {
+      // Drop stale ids only once every map list is in memory, so a
+      // not-yet-loaded type cannot look like a deleted map.
+      if (TYPE_ORDER.every(function (t) { return cache[t]; })) {
+        var known = {};
+        TYPE_ORDER.forEach(function (t) {
+          (cache[t] || []).forEach(function (e) { known[e.id] = 1; });
+        });
+        var kept = favIds.filter(function (id) { return known[id]; });
+        if (kept.length !== favIds.length) {
+          favIds = kept;
+          rebuildFavIndex();
+          saveFavs();
+        }
+      }
+      fillTypeLabel();
       fillFuncOptions();
       var list = filtered();
       if (preferId) {
@@ -377,20 +545,19 @@
       }
       render();
     };
-    if (cache[type]) return apply();
+    var needed = cur.type === "favorites" ? TYPE_ORDER.slice() : [cur.type];
+    var missing = needed.filter(function (t) { return !cache[t]; });
+    if (!missing.length) return apply();
     counter.textContent = "Loading\u2026";
     setTopFile("");
-    fetch("data/" + type + ".json?v=" + ASSET_VER).then(function (r) {
-      if (!r.ok) throw new Error(r.status);
-      return r.json();
-    }).then(function (d) { d.sort(natCmp); cache[type] = d; apply(); })
-      .catch(function (err) {
-        desc.innerHTML = '<p class="err">Could not load the map list (' + esc(err.message) + ').</p>';
-      });
+    updateFavButton(null);
+    Promise.all(missing.map(fetchType)).then(apply).catch(function (err) {
+      desc.innerHTML = '<p class="err">Could not load the map list (' + esc(err.message) + ').</p>';
+    });
   }
 
   function fromHash() {
-    var m = /^#(newton|mandelbrot|julia)(?:\/([A-Za-z][A-Za-z0-9]*))?(?:\/(\d+))?$/.exec(location.hash);
+    var m = /^#(newton|mandelbrot|julia|favorites)(?:\/([A-Za-z][A-Za-z0-9]*))?(?:\/(\d+))?$/.exec(location.hash);
     if (!m) return { type: "newton", func: "any", i: 0 };
     var func = "any", rest = m[2], idx = m[3];
     if (rest) {
@@ -417,6 +584,11 @@
     var keep = currentId();
     load(cur.type, funcSel.value, 0, keep);
   });
+  if (favBtn) favBtn.addEventListener("click", function (ev) {
+    ev.preventDefault();
+    ev.stopPropagation();
+    toggleFav();
+  });
   $("prev").addEventListener("click", function () { show(cur.i - 1); });
   $("next").addEventListener("click", function () { show(cur.i + 1); });
   $("rand").addEventListener("click", function (ev) { ev.stopPropagation(); randomMap(); });
@@ -435,6 +607,7 @@
     if (ev.key === "ArrowLeft") { ev.preventDefault(); show(cur.i - 1); }
     else if (ev.key === "ArrowRight") { ev.preventDefault(); show(cur.i + 1); }
     else if (ev.key === "r" || ev.key === "R") { ev.preventDefault(); randomMap(); }
+    else if (ev.key === "f" || ev.key === "F") { ev.preventDefault(); toggleFav(); }
     else if (ev.key === " " || ev.key === "Spacebar") {
       if (tg === "BUTTON") return;
       ev.preventDefault();
@@ -462,6 +635,8 @@
   function start() {
     if (start.done) return;
     start.done = true;
+    loadFavs();
+    fillTypeLabel();
     syncHeaderVar();
     var h = fromHash();
     load(h.type, h.func, h.i);

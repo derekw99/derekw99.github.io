@@ -7,10 +7,10 @@
   <meta name="description" content="Gallery of Newton, Mandelbrot and Julia Fractal Maps generated from one family of complex functions.">
   <link rel="icon" href="data:,">
   <!-- Bump ?v= here and ASSET_VER in gallery.js whenever these assets change. -->
-  <link rel="stylesheet" href="style.css?v=20261205215546">
+  <link rel="stylesheet" href="style.css?v=20261205232858">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="gallery.js?v=20261205215546"></script>
+  <script defer src="gallery.js?v=20261205232858"></script>
 </head>
 <body class="gallery-page">
   <header class="top gallery-top">
@@ -31,6 +31,7 @@
             <option value="newton">Newton</option>
             <option value="mandelbrot">Mandelbrot</option>
             <option value="julia">Julia</option>
+            <option value="favorites">Favorites (0)</option>
           </select>
         </label>
         <label class="field"><span>Function</span>
@@ -52,6 +53,11 @@
           </select>
         </div>
         <div class="status" aria-live="polite">
+          <button type="button" class="btn-fav" id="fav" title="Add to favorites (F)" aria-label="Add to favorites" aria-pressed="false" hidden>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path d="M12 3.6l2.4 4.86 5.36.78-3.88 3.78.92 5.34L12 16.9l-4.8 2.46.92-5.34-3.88-3.78 5.36-.78z"/>
+            </svg>
+          </button>
           <span class="top-filename" id="top-filename"></span>
           <div class="counter" id="counter">&nbsp;</div>
         </div>
@@ -75,7 +81,7 @@
       </button>
       <section class="desc" id="desc" aria-live="polite"></section>
     </div>
-    <p class="hint">Left/right arrow keys (or swipe) move between maps. Press R for a random map, or Space for a slideshow. <a id="full" href="#" target="_blank" rel="noopener">Open this image full size</a></p>
+    <p class="hint">Left/right arrow keys (or swipe) move between maps. Press R for a random map, F to favorite, or Space for a slideshow. <a id="full" href="#" target="_blank" rel="noopener">Open this image full size</a></p>
     <noscript><p class="err">This gallery needs JavaScript.</p></noscript>
   </main>
 </body>
