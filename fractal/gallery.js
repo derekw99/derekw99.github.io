@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   // Bump ASSET_VER (and the ?v= query on script/css in index.html) on every asset edit.
-  var ASSET_VER = "20261206205117";
+  var ASSET_VER = "20261207195800";
   var TYPES = {
     newton:     { name: "Newton",     anchor: "newton" },
     mandelbrot: { name: "Mandelbrot", anchor: "mandelbrot" },
@@ -294,7 +294,9 @@
   function setControlsEnabled(on) {
     $("prev").disabled = $("next").disabled = $("rand").disabled = !on;
     go.disabled = !on;
-    $("slide").disabled = !on || filtered().length < 2;
+    // Slideshow may continue into other categories, so count those too when loaded.
+    var allLoaded = TYPE_ORDER.every(function (t) { return cache[t]; });
+    $("slide").disabled = !on || (allLoaded ? slideTotal() : filtered().length) < 2;
   }
 
   var playing = false, timer = null, slideGen = 0;
@@ -306,10 +308,81 @@
   function clearTimer() {
     if (timer) { clearTimeout(timer); timer = null; }
   }
+  // ---- Slideshow across categories -------------------------------------
+  // Slideshow order = the Map type dropdown order (Newton, Mandelbrot, Julia, Favorites).
+  // Favorites is skipped while it is empty. The function filter still applies in each category.
+  function slideOrder() {
+    var out = [];
+    if (sel && sel.options) {
+      for (var i = 0; i < sel.options.length; i++) {
+        var v = sel.options[i].value;
+        if (isType(v) && out.indexOf(v) < 0) out.push(v);
+      }
+    }
+    if (!out.length) out = TYPE_ORDER.concat(["favorites"]);
+    return out;
+  }
+  function ensureAllTypes() {
+    var missing = TYPE_ORDER.filter(function (t) { return !cache[t]; });
+    return Promise.all(missing.map(fetchType));
+  }
+  function catList(t) {
+    var list = t === "favorites" ? favoriteEntries() : (cache[t] || []);
+    var f = funcMeta(cur.func);
+    if (!f.key) return list;
+    return list.filter(function (e) { return e.func_type === f.key; });
+  }
+  function slideCategories() {
+    return slideOrder().filter(function (t) {
+      if (t === "favorites" && !favIds.length) return false;
+      return catList(t).length > 0;
+    });
+  }
+  function slideTotal() {
+    var n = 0;
+    slideCategories().forEach(function (t) { n += catList(t).length; });
+    return n;
+  }
+  // The next slideshow step from the current position: {type, i} or null.
+  function nextSlidePos() {
+    var cats = slideCategories();
+    if (!cats.length) return null;
+    var list = filtered();
+    var k = cats.indexOf(cur.type);
+    if (k >= 0 && cur.i + 1 < list.length) return { type: cur.type, i: cur.i + 1 };
+    // At the end of the current category (or the current category is not in the cycle,
+    // e.g. an empty Favorites view): go to the first map of the next category in order.
+    var order = slideOrder();
+    var start = order.indexOf(cur.type);
+    for (var d = 1; d <= order.length; d++) {
+      var t = order[(start + d) % order.length];
+      if (cats.indexOf(t) >= 0) return { type: t, i: 0 };
+    }
+    return null;
+  }
+  function showSlidePos(p) {
+    if (!p) return;
+    if (p.type !== cur.type) {
+      cur.type = p.type;
+      sel.value = cur.type;
+      fillTypeLabel();
+      fillFuncOptions();
+    }
+    show(p.i);
+  }
+  var slidePreparing = false;
   function scheduleAdvance() {
     clearTimer();
     if (!playing || document.hidden) return;
-    if (filtered().length < 2) return;
+    if (!slidePreparing && TYPE_ORDER.some(function (t) { return !cache[t]; })) {
+      slidePreparing = true;
+      ensureAllTypes().then(function () {
+        slidePreparing = false;
+        if (playing) bumpTimer();
+      }).catch(function () { slidePreparing = false; });
+      return;
+    }
+    if (slideTotal() < 2) return;
     timer = setTimeout(advanceSlide, slideMs());
   }
   function bumpTimer() {
@@ -319,16 +392,17 @@
   function advanceSlide() {
     timer = null;
     if (!playing || document.hidden) return;
-    var list = filtered();
-    if (list.length < 2) return;
-    var next = list[(cur.i + 1) % list.length];
+    var pos = nextSlidePos();
+    if (!pos || slideTotal() < 2) return;
+    var next = catList(pos.type)[pos.i];
+    if (!next) return;
     var gen = ++slideGen;
     var im = new Image();
     var done = false;
     var goNext = function () {
       if (done || gen !== slideGen || !playing || document.hidden) return;
       done = true;
-      show(cur.i + 1);
+      showSlidePos(pos);
     };
     im.onload = goNext;
     im.onerror = goNext;
@@ -346,7 +420,7 @@
     if (playing) scheduleAdvance();
   }
   function toggleSlide() {
-    if (!playing && filtered().length < 2) return;
+    if (!playing && slideTotal() < 2) return;
     setPlaying(!playing);
   }
 
