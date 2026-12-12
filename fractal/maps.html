@@ -6,7 +6,7 @@
   <title>The three map types — Fractal Maps</title>
   <meta name="description" content="How the Newton, Mandelbrot and Julia Fractal Maps in the gallery are defined and coloured.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css?v=20261210003850">
+  <link rel="stylesheet" href="style.css?v=20261212173000">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
@@ -39,22 +39,30 @@
     </table>
 
     <h2 id="function">The function family</h2>
-    <p>All maps use one family of functions, built from a polynomial and a sum of polynomial-times-exponential terms:</p>
-    $$P_p(z) = \sum_{m=0}^{p} A_m z^m, \qquad E_q(z) = \sum_{m=0}^{q-1} B_m\, z^m e^{C_m z}.$$
-    <p>The coefficients $A_m, B_m, C_m$ are complex numbers. There are five function types, and the gallery shows the
-    type as a small badge next to the map type:</p>
+    <p>All maps use one family of functions, built from a polynomial, a sum of polynomial-times-exponential terms,
+    and the logarithm of that sum:</p>
+    $$P_p(z) = \sum_{m=0}^{p} A_m z^m, \qquad E_q(z) = \sum_{m=0}^{q-1} B_m\, z^m e^{C_m z}, \qquad L_q(z) = \ln\bigl(E_q(z)\bigr).$$
+    <p>The coefficients $A_m, B_m, C_m$ are complex numbers. $L$ uses the same coefficients and the same $q$ as $E$;
+    $E$ is not combined with $L$. There are nine function types. The gallery filter lists each one, and shows the type
+    as a small badge next to the map type. File names use three tags, <em>Poly</em>, <em>Exp</em>, and <em>LE</em>:</p>
     <table>
-      <tr><th>Badge</th><th>$F(z)$</th></tr>
-      <tr><td>P</td><td>$P_p(z)$</td></tr>
-      <tr><td>P+E</td><td>$P_p(z) + E_q(z)$</td></tr>
-      <tr><td>P/E</td><td>$P_p(z) / E_q(z)$</td></tr>
-      <tr><td>E/P</td><td>$E_q(z) / P_p(z)$</td></tr>
-      <tr><td>P*E</td><td>$P_p(z)\, E_q(z)$</td></tr>
+      <tr><th>Badge</th><th>$F(z)$</th><th>Tag</th></tr>
+      <tr><td>P</td><td>$P_p(z)$</td><td>Poly</td></tr>
+      <tr><td>P+E</td><td>$P_p(z) + E_q(z)$</td><td>Exp</td></tr>
+      <tr><td>P*E</td><td>$P_p(z)\, E_q(z)$</td><td>Exp</td></tr>
+      <tr><td>P/E</td><td>$P_p(z) / E_q(z)$</td><td>Exp</td></tr>
+      <tr><td>E/P</td><td>$E_q(z) / P_p(z)$</td><td>Exp</td></tr>
+      <tr><td>P+L</td><td>$P_p(z) + L_q(z)$</td><td>LE</td></tr>
+      <tr><td>P*L</td><td>$P_p(z)\, L_q(z)$</td><td>LE</td></tr>
+      <tr><td>P/L</td><td>$P_p(z) / L_q(z)$</td><td>LE</td></tr>
+      <tr><td>L/P</td><td>$L_q(z) / P_p(z)$</td><td>LE</td></tr>
     </table>
-    <p>The gallery gives only this form, with the degree $p$ and the number of exponential terms $q$. The actual
+    <p>The gallery gives only this form, with the degree $p$ and the number of terms $q$. For Exp types, $q$ is the
+    number of exponential terms. For LE types, $q$ is the number of terms inside $E$, and $L = \ln(E)$. The actual
     coefficients are under <em>Show parameters</em>. Some maps use a <em>symmetry mode</em> when the coefficients were
     drawn at random: mode 0 draws every coefficient, mode 1 keeps only the highest-index term (for example
-    $P = A_p z^p$), and mode 2 keeps only the lowest and highest-index terms.</p>
+    $P = A_p z^p$), and mode 2 keeps only the lowest and highest-index terms. For an LE type the same modes apply to
+    the coefficients of $E$ inside the logarithm.</p>
 
     <h2 id="newton">Newton maps</h2>
     <p>Each orbit is Newton's method applied to $F$:</p>
@@ -69,6 +77,8 @@
     vanishes, so Newton's method simply runs off toward infinity, where $F \to 0$ and $F'\to 0$ together. Such an orbit is
     <em>not</em> a landing: when $F$ and $F'$ are both tiny but the step $|F/F'|$ is still $0.1$ or more, it is counted as
     diverging. A map of this kind can therefore be entirely white and grey and list no attractors.</p>
+    <p>The logarithm types ($P+L$, $P*L$, $P/L$, $L/P$) use $L = \ln(E)$ on the principal branch, with derivative
+    $L' = E'/E$. Where $E$ is zero the logarithm is singular and the orbit counts as diverging.</p>
 
     <h2 id="julia">Julia maps</h2>
     <p>The Julia map iterates $z \mapsto z + F(z)$ from each pixel, with $F$ fixed:</p>

@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   // Bump ASSET_VER (and the ?v= query on script/css in index.html) on every asset edit.
-  var ASSET_VER = "20261210003850";
+  var ASSET_VER = "20261212173000";
   var TYPES = {
     newton:     { name: "Newton",     anchor: "newton" },
     mandelbrot: { name: "Mandelbrot", anchor: "mandelbrot" },
@@ -9,13 +9,20 @@
   };
   // Labels match GenFractal.py FUNC_* values. E/P is included even though
   // it was omitted from the request, because it is a real function type.
+  // Op 0 is Poly (P). Ops 1-4 are Exp (P with E). Ops 5-8 are LE (P with
+  // L = ln(E)), the same four operators. E is not combined with L.
+  // title is the general file-name tag (Poly, Exp, LE), shown as a tooltip.
   var FUNCS = [
     { id: "any",  label: "Any",  key: null,  slug: null },
-    { id: "P",    label: "P",    key: "P",    slug: "P" },
-    { id: "P+E",  label: "P+E",  key: "P+E",  slug: "PplusE" },
-    { id: "P*E",  label: "P*E",  key: "P*E",  slug: "PtimesE" },
-    { id: "P/E",  label: "P/E",  key: "P/E",  slug: "PdivE" },
-    { id: "E/P",  label: "E/P",  key: "E/P",  slug: "EdivP" }
+    { id: "P",    label: "P",    key: "P",    slug: "P",       title: "Poly" },
+    { id: "P+E",  label: "P+E",  key: "P+E",  slug: "PplusE",  title: "Exp" },
+    { id: "P*E",  label: "P*E",  key: "P*E",  slug: "PtimesE", title: "Exp" },
+    { id: "P/E",  label: "P/E",  key: "P/E",  slug: "PdivE",   title: "Exp" },
+    { id: "E/P",  label: "E/P",  key: "E/P",  slug: "EdivP",   title: "Exp" },
+    { id: "P+L",  label: "P+L",  key: "P+L",  slug: "PplusL",  title: "LE: L = ln(E)", log: true },
+    { id: "P*L",  label: "P*L",  key: "P*L",  slug: "PtimesL", title: "LE: L = ln(E)", log: true },
+    { id: "P/L",  label: "P/L",  key: "P/L",  slug: "PdivL",   title: "LE: L = ln(E)", log: true },
+    { id: "L/P",  label: "L/P",  key: "L/P",  slug: "LdivP",   title: "LE: L = ln(E)", log: true }
   ];
   var SLUG = {};
   FUNCS.forEach(function (f) { if (f.slug) SLUG[f.slug.toLowerCase()] = f.id; });
@@ -51,21 +58,33 @@
     return num(re) + (im < 0 ? " \u2212 " : " + ") + num(Math.abs(im)) + "i";
   }
 
+  function isLog(ft) {
+    for (var i = 0; i < FUNCS.length; i++) if (FUNCS[i].id === ft) return !!FUNCS[i].log;
+    return false;
+  }
   function funcTex(e) {
-    var P = "P_{" + e.p + "}(z)", E = "E_{" + e.q + "}(z)";
+    var P = "P_{" + e.p + "}(z)";
+    var R = isLog(e.func_type) ? "L_{" + e.q + "}(z)" : "E_{" + e.q + "}(z)";
     switch (e.func_type) {
       case "P":   return "F(z) = " + P;
-      case "P+E": return "F(z) = " + P + " + " + E;
-      case "P/E": return "F(z) = \\dfrac{" + P + "}{" + E + "}";
-      case "E/P": return "F(z) = \\dfrac{" + E + "}{" + P + "}";
-      case "P*E": return "F(z) = " + P + "\\, " + E;
+      case "P+E":
+      case "P+L": return "F(z) = " + P + " + " + R;
+      case "P/E":
+      case "P/L": return "F(z) = \\dfrac{" + P + "}{" + R + "}";
+      case "E/P":
+      case "L/P": return "F(z) = \\dfrac{" + R + "}{" + P + "}";
+      case "P*E":
+      case "P*L": return "F(z) = " + P + "\\, " + R;
     }
     return "F(z)";
   }
   function defsTex(e) {
     var s = "P_{" + e.p + "}(z) = \\sum_{m=0}^{" + e.p + "} A_m z^m";
-    if (e.func_type !== "P" && e.q > 0)
+    if (e.func_type !== "P" && e.q > 0) {
       s += ",\\qquad E_{" + e.q + "}(z) = \\sum_{m=0}^{" + (e.q - 1) + "} B_m\\, z^m e^{C_m z}";
+      if (isLog(e.func_type))
+        s += ",\\qquad L_{" + e.q + "}(z) = \\ln\\bigl(E_{" + e.q + "}(z)\\bigr)";
+    }
     return s;
   }
   function iterTex(t) {
@@ -240,17 +259,24 @@
   }
   function symText(mode, which) {
     if (mode === 0) return "0 (all coefficients random" + (which === "P" ? ", leading coefficient 1)" : ")");
-    if (mode === 1) return which === "P" ? "1 (single term A_p z^p)" : "1 (single term, highest index)";
-    return which === "P" ? "2 (terms A_0 and A_p only)" : "2 (lowest and highest index only)";
+    if (mode === 1) {
+      if (which === "P") return "1 (single term A_p z^p)";
+      if (which === "L") return "1 (single term of E, highest index)";
+      return "1 (single term, highest index)";
+    }
+    if (which === "P") return "2 (terms A_0 and A_p only)";
+    if (which === "L") return "2 (lowest and highest index of E only)";
+    return "2 (lowest and highest index only)";
   }
   function paramsHtml(t, e) {
     var rows = [];
+    var log = isLog(e.func_type);
     function row(k, v) { rows.push("<tr><th>" + k + "</th><td>" + v + "</td></tr>"); }
     row("Map file", "<code>" + esc(e.id) + "</code> <span style='color:var(--muted)'>(" + esc(e.source) + ")</span>");
     row("Function type", esc(e.func_type) + " &nbsp;(polynomial degree p = " + e.p +
-        (e.func_type !== "P" ? ", exponential terms q = " + e.q : "") + ")");
+        (e.func_type === "P" ? "" : log ? ", log terms q = " + e.q + " (L = ln(E))" : ", exponential terms q = " + e.q) + ")");
     row("Polynomial symmetry mode", esc(symText(e.p_sym, "P")));
-    if (e.func_type !== "P") row("Exponential symmetry mode", esc(symText(e.q_sym, "E")));
+    if (e.func_type !== "P") row(log ? "Log symmetry mode" : "Exponential symmetry mode", esc(symText(e.q_sym, log ? "L" : "E")));
     var mapped = t === "mandelbrot" ? e.mapping : null;
     if (mapped) row("Mapped parameter", texHtml(mapTex(mapped) + " := c") + " (replaced by the pixel value)");
     var a = coefRows("A", e.A, mapped), b = coefRows("B", e.B, mapped), c = coefRows("C", e.C, mapped);
@@ -285,6 +311,7 @@
       var o = document.createElement("option");
       o.value = f.id;
       o.textContent = f.label + " (" + n + ")";
+      if (f.title) o.title = f.title;
       funcSel.appendChild(o);
     });
     funcSel.value = funcMeta(cur.func).id;
