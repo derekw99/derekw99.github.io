@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   // Bump ASSET_VER (and the ?v= query on script/css in index.html) on every asset edit.
-  var ASSET_VER = "20261212124252";
+  var ASSET_VER = "20261212174629";
   var TYPES = {
     newton:     { name: "Newton",     anchor: "newton" },
     mandelbrot: { name: "Mandelbrot", anchor: "mandelbrot" },
@@ -193,13 +193,13 @@
     if (opt) opt.textContent = "Favorites (" + favIds.length + ")";
   }
   function entryType(e) {
-    if (!e) return cur.type === "favorites" ? "newton" : cur.type;
+    if (!e) return (cur.type === "favorites" || cur.type === "any") ? "newton" : cur.type;
     if (e._type && TYPES[e._type]) return e._type;
     var id = e.id || "";
     if (id.indexOf("Newton") === 0) return "newton";
     if (id.indexOf("Man") === 0) return "mandelbrot";
     if (id.indexOf("Julia") === 0) return "julia";
-    return cur.type !== "favorites" ? cur.type : "newton";
+    return (cur.type !== "favorites" && cur.type !== "any") ? cur.type : "newton";
   }
   function rememberType(t, list) {
     (list || []).forEach(function (e) { e._type = t; });
@@ -211,8 +211,29 @@
     });
     return out;
   }
+  // Any is Newton, then Mandelbrot, then Julia. Favorites is a subset of those
+  // maps, not a fourth list, so a favorited map is included once, with the
+  // metadata, image, and formula of its own type, and is not added again.
+  function anyEntries() {
+    var seen = {}, out = [];
+    TYPE_ORDER.forEach(function (t) {
+      (cache[t] || []).forEach(function (e) {
+        if (!e || !e.id || seen[e.id]) return;
+        seen[e.id] = 1;
+        out.push(e);
+      });
+    });
+    return out;
+  }
   function sourceList() {
-    return cur.type === "favorites" ? favoriteEntries() : (cache[cur.type] || []);
+    if (cur.type === "favorites") return favoriteEntries();
+    if (cur.type === "any") return anyEntries();
+    return cache[cur.type] || [];
+  }
+  function viewLabel() {
+    if (cur.type === "any") return "Any";
+    if (cur.type === "favorites") return "Favorites";
+    return (TYPES[cur.type] || TYPES.newton).name;
   }
   function filtered() {
     var list = sourceList();
@@ -337,12 +358,15 @@
   }
   // ---- Slideshow across categories -------------------------------------
   // Slideshow order = the Map type dropdown order (Newton, Mandelbrot, Julia, Favorites).
-  // Favorites is skipped while it is empty. The function filter still applies in each category.
+  // Any is the combined view, so it is not a step in that loop. Favorites is skipped
+  // while it is empty. The function filter still applies in each category.
+  // While Any itself is selected, the slideshow stays inside that combined list.
   function slideOrder() {
     var out = [];
     if (sel && sel.options) {
       for (var i = 0; i < sel.options.length; i++) {
         var v = sel.options[i].value;
+        if (v === "any") continue;
         if (isType(v) && out.indexOf(v) < 0) out.push(v);
       }
     }
@@ -372,9 +396,14 @@
   }
   // The next slideshow step from the current position: {type, i} or null.
   function nextSlidePos() {
+    var list = filtered();
+    // Any is one combined list. Advance inside it and wrap, instead of
+    // stepping into Newton and showing the same maps a second time.
+    if (cur.type === "any" && list.length >= 2) {
+      return { type: "any", i: (cur.i + 1) % list.length };
+    }
     var cats = slideCategories();
     if (!cats.length) return null;
-    var list = filtered();
     var k = cats.indexOf(cur.type);
     if (k >= 0 && cur.i + 1 < list.length) return { type: cur.type, i: cur.i + 1 };
     // At the end of the current category (or the current category is not in the cycle,
@@ -421,7 +450,10 @@
     if (!playing || document.hidden) return;
     var pos = nextSlidePos();
     if (!pos || slideTotal() < 2) return;
-    var next = catList(pos.type)[pos.i];
+    // Any is not a slideshow category, so catList does not hold it. While the
+    // show stays on the current view (including a wrap inside Any), use that view.
+    var nextList = pos.type === cur.type ? filtered() : catList(pos.type);
+    var next = nextList[pos.i];
     if (!next) return;
     var gen = ++slideGen;
     var im = new Image();
@@ -468,7 +500,7 @@
     img.removeAttribute("src");
     img.alt = "No maps";
     var f = funcMeta(cur.func);
-    var viewName = cur.type === "favorites" ? "Favorites" : (TYPES[cur.type] || TYPES.newton).name;
+    var viewName = viewLabel();
     counter.textContent = viewName + " · 0 / 0";
     setTopFile("");
     updateFavButton(null);
@@ -556,7 +588,7 @@
     var e = list[cur.i];
     var mapType = entryType(e);
     var T = TYPES[mapType] || TYPES.newton;
-    var viewName = cur.type === "favorites" ? "Favorites" : T.name;
+    var viewName = viewLabel();
     img.src = e.img;
     img.alt = T.name + " map " + (cur.i + 1) + ": " + e.id;
     counter.textContent = viewName + " \u00b7 " + (cur.i + 1) + " / " + list.length;
@@ -603,7 +635,7 @@
   }
 
   function isType(t) {
-    return t === "favorites" || !!TYPES[t];
+    return t === "favorites" || t === "any" || !!TYPES[t];
   }
   function fetchType(t) {
     return fetch("data/" + t + ".json?v=" + ASSET_VER).then(function (r) {
@@ -646,7 +678,7 @@
       }
       render();
     };
-    var needed = cur.type === "favorites" ? TYPE_ORDER.slice() : [cur.type];
+    var needed = (cur.type === "favorites" || cur.type === "any") ? TYPE_ORDER.slice() : [cur.type];
     var missing = needed.filter(function (t) { return !cache[t]; });
     if (!missing.length) return apply();
     counter.textContent = "Loading\u2026";
@@ -658,7 +690,7 @@
   }
 
   function fromHash() {
-    var m = /^#(newton|mandelbrot|julia|favorites)(?:\/([A-Za-z][A-Za-z0-9]*))?(?:\/(\d+))?$/.exec(location.hash);
+    var m = /^#(newton|mandelbrot|julia|favorites|any)(?:\/([A-Za-z][A-Za-z0-9]*))?(?:\/(\d+))?$/.exec(location.hash);
     if (!m) return { type: "newton", func: "any", i: 0 };
     var func = "any", rest = m[2], idx = m[3];
     if (rest) {
