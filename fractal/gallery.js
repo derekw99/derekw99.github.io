@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   // Bump ASSET_VER (and the ?v= query on script/css in index.html) on every asset edit.
-  var ASSET_VER = "20261212231653";
+  var ASSET_VER = "20261213014547";
   var TYPES = {
     newton:     { name: "Newton",     anchor: "newton" },
     mandelbrot: { name: "Mandelbrot", anchor: "mandelbrot" },
@@ -77,41 +77,50 @@
   function isLnP(ft) { return funcFlag(ft, "lnP"); }
   // Pure P and pure N have no exponential or log-of-exponential part, so q is unused.
   function isPure(ft) { return ft === "P" || ft === "N"; }
+  // L is ln(E) and N is ln(P). The function line writes that logarithm in F(z)
+  // itself (same shape as GenFractal formula_text), not only as a later name.
+  function lnOf(expr) { return "\\ln\\bigl(" + expr + "\\bigr)"; }
   function funcTex(e) {
-    var P = (isLnP(e.func_type) ? "N" : "P") + "_{" + e.p + "}(z)";
-    var R = (isLog(e.func_type) ? "L" : "E") + "_{" + e.q + "}(z)";
+    var poly = "P_{" + e.p + "}(z)";
+    var exp = "E_{" + e.q + "}(z)";
+    var left = isLnP(e.func_type) ? lnOf(poly) : poly;
+    var right = isLog(e.func_type) ? lnOf(exp) : exp;
+    var expr;
     switch (e.func_type) {
       case "P":
-      case "N":   return "F(z) = " + P;
+      case "N":   expr = left; break;
       case "P+E":
       case "P+L":
       case "N+E":
-      case "N+L": return "F(z) = " + P + " + " + R;
+      case "N+L": expr = left + " + " + right; break;
       case "P/E":
       case "P/L":
       case "N/E":
-      case "N/L": return "F(z) = \\dfrac{" + P + "}{" + R + "}";
+      case "N/L": expr = "\\dfrac{" + left + "}{" + right + "}"; break;
       case "E/P":
       case "L/P":
       case "E/N":
-      case "L/N": return "F(z) = \\dfrac{" + R + "}{" + P + "}";
+      case "L/N": expr = "\\dfrac{" + right + "}{" + left + "}"; break;
       case "P*E":
       case "P*L":
       case "N*E":
-      case "N*L": return "F(z) = " + P + "\\, " + R;
+      case "N*L": expr = left + "\\, " + right; break;
+      default: return "F(z)";
     }
-    return "F(z)";
+    return "F(z) = " + expr;
   }
   function defsTex(e) {
-    var s = "P_{" + e.p + "}(z) = \\sum_{m=0}^{" + e.p + "} A_m z^m";
+    // Logarithm identities come before the sums, so L = ln(E) and N = ln(P)
+    // stay next to F(z) instead of after the long coefficient sums.
+    var parts = [];
     if (isLnP(e.func_type))
-      s += ",\\qquad N_{" + e.p + "}(z) = \\ln\\bigl(P_{" + e.p + "}(z)\\bigr)";
-    if (!isPure(e.func_type) && e.q > 0) {
-      s += ",\\qquad E_{" + e.q + "}(z) = \\sum_{m=0}^{" + (e.q - 1) + "} B_m\\, z^m e^{C_m z}";
-      if (isLog(e.func_type))
-        s += ",\\qquad L_{" + e.q + "}(z) = \\ln\\bigl(E_{" + e.q + "}(z)\\bigr)";
-    }
-    return s;
+      parts.push("N_{" + e.p + "}(z) = \\ln\\bigl(P_{" + e.p + "}(z)\\bigr)");
+    if (isLog(e.func_type) && !isPure(e.func_type) && e.q > 0)
+      parts.push("L_{" + e.q + "}(z) = \\ln\\bigl(E_{" + e.q + "}(z)\\bigr)");
+    parts.push("P_{" + e.p + "}(z) = \\sum_{m=0}^{" + e.p + "} A_m z^m");
+    if (!isPure(e.func_type) && e.q > 0)
+      parts.push("E_{" + e.q + "}(z) = \\sum_{m=0}^{" + (e.q - 1) + "} B_m\\, z^m e^{C_m z}");
+    return parts.join(",\\qquad ");
   }
   function iterTex(t) {
     if (t === "newton") return "z_{n+1} = z_n - \\dfrac{F(z_n)}{F'(z_n)},\\quad z_0 = c";
