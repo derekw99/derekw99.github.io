@@ -134,6 +134,13 @@ body.gallery-page main { max-width: 1680px; padding: 8px 16px 28px; }
 .gallery-top .field input { min-width: 0; width: 64px; padding: 3px 6px; }
 .gallery-top #slide-secs { min-width: 4.4em !important; width: auto; padding: 2px 6px; }
 .gallery-top .btn-random { padding: 3px 10px; font-size: 13px; }
+.gallery-top .save-favs-row {
+  display: flex; gap: 6px; align-items: center; flex: 0 0 auto; min-width: 0;
+}
+.gallery-top .save-note {
+  font-size: 12px; color: #d5e7e3; white-space: nowrap;
+}
+.gallery-top .save-note:empty { display: none; }
 .gallery-top .btn-slide.is-playing {
   background: #0f5c56; color: #f4fbfa; border-color: #0c4a45;
 }

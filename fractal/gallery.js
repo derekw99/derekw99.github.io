@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   // Bump ASSET_VER (and the ?v= query on script/css in index.html) on every asset edit.
-  var ASSET_VER = "20261213040408";
+  var ASSET_VER = "20261213155403";
   var TYPES = {
     newton:     { name: "Newton",     anchor: "newton" },
     mandelbrot: { name: "Mandelbrot", anchor: "mandelbrot" },
@@ -226,6 +226,76 @@
   function fillTypeLabel() {
     var opt = sel && sel.querySelector('option[value="favorites"]');
     if (opt) opt.textContent = "Favorites (" + favIds.length + ")";
+    updateSaveButton();
+  }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  // Local time, so the name matches this export and the next click gets a new file.
+  function favoritesFilename(d) {
+    d = d || new Date();
+    return "fractal-favorites-" +
+      d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + "-" +
+      pad2(d.getHours()) + pad2(d.getMinutes()) + pad2(d.getSeconds()) + ".txt";
+  }
+  function favoritesFileText() {
+    return favIds.length ? favIds.join("\n") + "\n" : "";
+  }
+  function isIOS() {
+    var ua = navigator.userAgent || "";
+    if (/iPad|iPhone|iPod/.test(ua)) return true;
+    // iPadOS 13+ reports a desktop Mac user agent.
+    return navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+  }
+  // Blob plus an in-document <a download> click. The anchor stays attached
+  // long enough for iOS Safari to start the save; octet-stream there makes
+  // Safari download the .txt instead of opening the text in the tab.
+  function downloadTextFile(filename, text) {
+    var blob = new Blob([text], {
+      type: isIOS() ? "application/octet-stream" : "text/plain;charset=utf-8"
+    });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.rel = "noopener";
+    a.style.cssText = "position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      URL.revokeObjectURL(url);
+      if (a.parentNode) a.parentNode.removeChild(a);
+    }, 40000);
+  }
+  function saySaveNote(msg) {
+    var note = $("save-favs-note");
+    if (!note) return;
+    note.textContent = msg;
+    clearTimeout(saySaveNote.timer);
+    saySaveNote.timer = setTimeout(function () { note.textContent = ""; }, 4000);
+  }
+  function updateSaveButton() {
+    var btn = $("save-favs");
+    if (!btn) return;
+    var n = favIds.length;
+    btn.disabled = n < 1;
+    if (n < 1) {
+      btn.title = "No favorites yet. Star a map, or press F, to save it here.";
+      btn.setAttribute("aria-label", "Save Favorites, no favorites yet");
+    } else {
+      btn.title = "Download " + n + " favorite map " + (n === 1 ? "name" : "names") + " as a text file";
+      btn.setAttribute("aria-label", "Save Favorites (" + n + ")");
+    }
+  }
+  function saveFavorites() {
+    if (!favIds.length) {
+      saySaveNote("No favorites yet.");
+      return;
+    }
+    try {
+      downloadTextFile(favoritesFilename(), favoritesFileText());
+      saySaveNote("Saved " + favIds.length + (favIds.length === 1 ? " map" : " maps"));
+    } catch (e) {
+      saySaveNote("Could not save favorites.");
+    }
   }
   function entryType(e) {
     if (!e) return (cur.type === "favorites" || cur.type === "any") ? "newton" : cur.type;
@@ -762,6 +832,12 @@
     ev.preventDefault();
     ev.stopPropagation();
     toggleFav();
+  });
+  var saveBtn = $("save-favs");
+  if (saveBtn) saveBtn.addEventListener("click", function (ev) {
+    ev.preventDefault();
+    ev.stopPropagation();
+    saveFavorites();
   });
   $("prev").addEventListener("click", function () { show(cur.i - 1); });
   $("next").addEventListener("click", function () { show(cur.i + 1); });
