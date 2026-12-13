@@ -7,10 +7,10 @@
   <meta name="description" content="Gallery of Newton, Mandelbrot and Julia Fractal Maps generated from one family of complex functions.">
   <link rel="icon" href="data:,">
   <!-- Bump ?v= here and ASSET_VER in gallery.js whenever these assets change. -->
-  <link rel="stylesheet" href="style.css?v=20261213040408">
+  <link rel="stylesheet" href="style.css?v=20261213155403">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="gallery.js?v=20261213040408"></script>
+  <script defer src="gallery.js?v=20261213155403"></script>
 </head>
 <body class="gallery-page">
   <header class="top gallery-top">
@@ -52,6 +52,10 @@
             <option value="30">30s</option>
             <option value="60">60s</option>
           </select>
+        </div>
+        <div class="save-favs-row">
+          <button type="button" class="btn-random" id="save-favs" title="No favorites yet. Star a map, or press F, to save it here." disabled>Save Favorites</button>
+          <span class="save-note" id="save-favs-note" role="status"></span>
         </div>
         <div class="status" aria-live="polite">
           <button type="button" class="btn-fav" id="fav" title="Add to favorites (F)" aria-label="Add to favorites" aria-pressed="false" hidden>
