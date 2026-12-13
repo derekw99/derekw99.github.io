@@ -53,21 +53,21 @@
       <tr><td>P*E</td><td>$P_p(z)\, E_q(z)$</td><td>Exp</td></tr>
       <tr><td>P/E</td><td>$P_p(z) / E_q(z)$</td><td>Exp</td></tr>
       <tr><td>E/P</td><td>$E_q(z) / P_p(z)$</td><td>Exp</td></tr>
-      <tr><td>P+L</td><td>$P_p(z) + L_q(z)$</td><td>LE</td></tr>
-      <tr><td>P*L</td><td>$P_p(z)\, L_q(z)$</td><td>LE</td></tr>
-      <tr><td>P/L</td><td>$P_p(z) / L_q(z)$</td><td>LE</td></tr>
-      <tr><td>L/P</td><td>$L_q(z) / P_p(z)$</td><td>LE</td></tr>
-      <tr><td>N</td><td>$N_p(z)$</td><td>LP</td></tr>
-      <tr><td>N+E</td><td>$N_p(z) + E_q(z)$</td><td>LP + Exp</td></tr>
-      <tr><td>N*E</td><td>$N_p(z)\, E_q(z)$</td><td>LP + Exp</td></tr>
-      <tr><td>N/E</td><td>$N_p(z) / E_q(z)$</td><td>LP + Exp</td></tr>
-      <tr><td>E/N</td><td>$E_q(z) / N_p(z)$</td><td>LP + Exp</td></tr>
-      <tr><td>N+L</td><td>$N_p(z) + L_q(z)$</td><td>LP + LE</td></tr>
-      <tr><td>N*L</td><td>$N_p(z)\, L_q(z)$</td><td>LP + LE</td></tr>
-      <tr><td>N/L</td><td>$N_p(z) / L_q(z)$</td><td>LP + LE</td></tr>
-      <tr><td>L/N</td><td>$L_q(z) / N_p(z)$</td><td>LP + LE</td></tr>
+      <tr><td>P+L</td><td>$P_p(z) + \ln\bigl(E_q(z)\bigr)$</td><td>LE</td></tr>
+      <tr><td>P*L</td><td>$P_p(z)\, \ln\bigl(E_q(z)\bigr)$</td><td>LE</td></tr>
+      <tr><td>P/L</td><td>$P_p(z) / \ln\bigl(E_q(z)\bigr)$</td><td>LE</td></tr>
+      <tr><td>L/P</td><td>$\ln\bigl(E_q(z)\bigr) / P_p(z)$</td><td>LE</td></tr>
+      <tr><td>N</td><td>$\ln\bigl(P_p(z)\bigr)$</td><td>LP</td></tr>
+      <tr><td>N+E</td><td>$\ln\bigl(P_p(z)\bigr) + E_q(z)$</td><td>LP + Exp</td></tr>
+      <tr><td>N*E</td><td>$\ln\bigl(P_p(z)\bigr)\, E_q(z)$</td><td>LP + Exp</td></tr>
+      <tr><td>N/E</td><td>$\ln\bigl(P_p(z)\bigr) / E_q(z)$</td><td>LP + Exp</td></tr>
+      <tr><td>E/N</td><td>$E_q(z) / \ln\bigl(P_p(z)\bigr)$</td><td>LP + Exp</td></tr>
+      <tr><td>N+L</td><td>$\ln\bigl(P_p(z)\bigr) + \ln\bigl(E_q(z)\bigr)$</td><td>LP + LE</td></tr>
+      <tr><td>N*L</td><td>$\ln\bigl(P_p(z)\bigr)\, \ln\bigl(E_q(z)\bigr)$</td><td>LP + LE</td></tr>
+      <tr><td>N/L</td><td>$\ln\bigl(P_p(z)\bigr) / \ln\bigl(E_q(z)\bigr)$</td><td>LP + LE</td></tr>
+      <tr><td>L/N</td><td>$\ln\bigl(E_q(z)\bigr) / \ln\bigl(P_p(z)\bigr)$</td><td>LP + LE</td></tr>
     </table>
-    <p>The gallery gives only this form, with the degree $p$ and the number of terms $q$. For Exp types, $q$ is the
+    <p>The gallery writes $F(z)$ in this form, with $\ln$ included for $L$ and for $N$, and with the degree $p$ and the number of terms $q$. For Exp types, $q$ is the
     number of exponential terms. For LE types, $q$ is the number of terms inside $E$, and $L = \ln(E)$. For an LP type,
     $N = \ln(P)$ replaces $P$, and $p$ is still the degree of that polynomial. A pure $N$ map has no $q$. When LP is
     combined with Exp or LE, $q$ means the same thing as for that tag. The actual
