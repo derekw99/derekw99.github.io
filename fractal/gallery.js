@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   // Bump ASSET_VER (and the ?v= query on script/css in index.html) on every asset edit.
-  var ASSET_VER = "20261214014000";
+  var ASSET_VER = "20261214050021";
   var TYPES = {
     newton:     { name: "Newton",     anchor: "newton" },
     mandelbrot: { name: "Mandelbrot", anchor: "mandelbrot" },
@@ -722,6 +722,7 @@
       '<span class="filename">' + esc(e.id) + '</span></p>' +
       '<p class="row"><span class="label">Function</span><span class="math" id="m-f"></span></p>' +
       '<p class="row"><span class="label">Iteration</span><span class="math" id="m-it"></span></p>' +
+      (e.color ? '<p class="row"><span class="label">Color</span>' + esc(e.color) + '</p>' : '') +
       '<details id="det"' + (openDetails ? " open" : "") + '><summary>Show parameters</summary>' +
       paramsHtml(mapType, e) + "</details>";
     html += analysisHtml(e.analysis);

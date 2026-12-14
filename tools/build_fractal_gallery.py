@@ -6,6 +6,9 @@ a 1920x1080 .png written by GenFractal.py) this script
   * converts the PNG to a progressive JPEG (quality 80) in fractal/img/<type>/,
   * writes fractal/data/<type>.json with the fields the gallery page displays.
 A map is filed under the map_type stored in its JSON, not under the folder it sits in.
+The map JSON ``summary`` describes the colouring. A short name of that scheme is
+stored as ``color`` and shown under the picture. The caption omits the line
+when the summary does not name a scheme.
 
 Usage:
   python3 tools/build_fractal_gallery.py /path/to/Fractal            full rebuild of the three lists
@@ -44,6 +47,24 @@ TYPES = {"Newton": "newton", "Man": "mandelbrot", "Julia": "julia"}
 
 def r6(x):
     return float(f"{x:.6g}")
+
+
+def color_code(summary):
+    """Short colour-scheme name from the map JSON ``summary`` paragraph.
+
+    GenFractal summary_text writes one of two colour sentences, and has done
+    so since the first version of that function. A Mandelbrot summary says the
+    landing value is coloured by its direction, in 30 wedges. A Newton or Julia
+    summary says each landing value takes an evenly spaced hue. Anything else
+    is left unset so the caption can omit the line.
+    """
+    if not isinstance(summary, str) or not summary.strip():
+        return None
+    if "30 wedges" in summary or "coloured by the direction" in summary:
+        return "direction wedges"
+    if "evenly spaced hues" in summary or "colour of that landing value" in summary:
+        return "landing hues"
+    return None
 
 
 def nonzero(lst):
@@ -92,6 +113,11 @@ def entry_for(j, folder, quality):
         "n_attractors": len(j.get("roots") or []),
         "source": folder,
     }
+    # Taken from the summary's colour sentence, not from map type, so a future
+    # scheme shows up only when the summary actually describes it.
+    color = color_code(j.get("summary"))
+    if color:
+        e["color"] = color
     if t == "mandelbrot":
         e["mapping"] = j["mapping"]
     if j.get("func_type") == "P":  # q is unused for a pure polynomial
