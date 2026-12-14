@@ -65,7 +65,6 @@ main { max-width: 1180px; margin: 0 auto; padding: 16px 20px 40px; }
 .filename { font-family: ui-monospace, Menlo, Consolas, monospace; background: #efe8d8; color: #4a4336;
   word-break: break-all; max-width: 100%; }
 .math { overflow-x: auto; padding: 2px 0; }
-.mapped { background: #fff7e0; border: 1px solid #ecd9a0; border-radius: 8px; padding: 8px 12px; }
 details { margin-top: 6px; }
 summary { cursor: pointer; color: var(--accent); font-weight: 600; }
 table.params { border-collapse: collapse; margin-top: 8px; font-size: 14px; width: 100%; max-width: 760px; }
