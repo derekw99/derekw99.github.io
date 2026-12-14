@@ -6,15 +6,19 @@ a 1920x1080 .png written by GenFractal.py) this script
   * converts the PNG to a progressive JPEG (quality 80) in fractal/img/<type>/,
   * writes fractal/data/<type>.json with the fields the gallery page displays.
 A map is filed under the map_type stored in its JSON, not under the folder it sits in.
-The map JSON ``summary`` describes the colouring. A short name of that scheme is
-stored as ``color`` and shown under the picture. The caption omits the line
-when the summary does not name a scheme.
+The map JSON ``summary`` describes the colouring scheme. A short name of that
+scheme is stored as ``color``. When the map JSON also has ``colors`` (one to
+three sentences on the two dominant colours, and on black and white when they
+appear), that string is stored as ``colors`` and the caption shows it. The
+caption falls back to ``color`` when ``colors`` is missing.
 
 Usage:
   python3 tools/build_fractal_gallery.py /path/to/Fractal            full rebuild of the three lists
   python3 tools/build_fractal_gallery.py /path/to/Fractal --new-only add the maps that are not listed yet
   python3 tools/build_fractal_gallery.py /path/to/Fractal --new-only --refresh NAME [NAME ...]
                                                                       ... and redo these (re-rendered) maps
+  python3 tools/build_fractal_gallery.py /path/to/Fractal --colors-only
+                                                                      copy ``colors`` onto every listed map; no images
   add --bump-version to change the ?v= cache-buster on the gallery assets
 Options: --quality 80   --force (reconvert every image)   --allow-shrink
 Needs:  Pillow.  An image is converted when its JPG is missing, when --force is given,
@@ -26,13 +30,17 @@ and its zooms (same name, neighbouring numbers) sit next to each other. gallery.
 the same way, so the order never depends on where a list came from.
 
 The runner (run.py in the Fractal repo) calls this with --new-only --refresh <names> --bump-version.
+That command rebuilds the named maps (images included). It also copies ``colors`` from
+every listed map's JSON onto the gallery entry, without reconverting the other images.
+"COLORS_CHANGED <n>" is how many entries gained, lost, or replaced that text.
+--colors-only does the same copy and skips images entirely.
 
 Analysis text: when the Fractal checkout has Maps_<Type>/analysis/<name>.md (written by
 what_fractal.py), its text (without the version comment and the title line) goes into the
 list entry as "analysis", and gallery.js shows it at the bottom of the description box.
 This is refreshed for every listed map on every run, also with --new-only; the line
 "ANALYSIS_CHANGED <n>" tells the runner whether anything changed. --analysis-only skips
-the image work and only refreshes that text.
+the image work and only refreshes that text. --colors-only skips images and analysis.
 """
 import argparse, datetime, json, os, re, sys
 from concurrent.futures import ProcessPoolExecutor
@@ -47,6 +55,18 @@ TYPES = {"Newton": "newton", "Man": "mandelbrot", "Julia": "julia"}
 
 def r6(x):
     return float(f"{x:.6g}")
+
+
+def colors_text(value):
+    """The map JSON ``colors`` string, or None when it is missing or blank.
+
+    The field is one to three plain sentences. Anything else is ignored so the
+    caption can fall back to the short scheme name.
+    """
+    if not isinstance(value, str):
+        return None
+    text = " ".join(value.split())
+    return text or None
 
 
 def color_code(summary):
@@ -118,6 +138,10 @@ def entry_for(j, folder, quality):
     color = color_code(j.get("summary"))
     if color:
         e["color"] = color
+    # Per-map sentences. Absent on older JSON, so the caption keeps ``color``.
+    colors = colors_text(j.get("colors"))
+    if colors:
+        e["colors"] = colors
     if t == "mandelbrot":
         e["mapping"] = j["mapping"]
     if j.get("func_type") == "P":  # q is unused for a pure polynomial
@@ -145,6 +169,49 @@ def analysis_text(repo, folder, name):
         out.append(ln)
     text = "\n".join(out).strip()
     return {"v": version, "md": text} if text else None
+
+
+def map_json_path(repo, folder, name):
+    """The source map JSON, using the gallery's source folder, then the three map folders."""
+    if folder:
+        direct = repo / folder / (name + ".json")
+        if direct.is_file():
+            return direct
+    for d in FOLDERS:
+        candidate = repo / d / (name + ".json")
+        if candidate.is_file():
+            return candidate
+    return None
+
+
+def attach_colors(entries, repo):
+    """Copy each map JSON's ``colors`` string onto its list entry. No images.
+
+    A missing file (a partial checkout) leaves the entry alone. A file with no
+    ``colors`` string drops a stale one, so the caption falls back to ``color``.
+    Returns how many entries changed.
+    """
+    changed = 0
+    for d in entries.values():
+        for name, e in d.items():
+            path = map_json_path(repo, e.get("source", ""), name)
+            if path is None:
+                continue
+            try:
+                with open(path, encoding="utf-8") as f:
+                    j = json.load(f)
+            except (OSError, json.JSONDecodeError, ValueError) as exc:
+                print("colors skip", path, "-", exc, file=sys.stderr)
+                continue
+            new = colors_text(j.get("colors"))
+            if new is None:
+                if "colors" in e:
+                    del e["colors"]
+                    changed += 1
+            elif e.get("colors") != new:
+                e["colors"] = new
+                changed += 1
+    return changed
 
 
 def attach_analysis(entries, repo):
@@ -203,11 +270,13 @@ def main():
     ap.add_argument("--bump-version", action="store_true", help="change the ?v= cache-buster")
     ap.add_argument("--analysis-only", action="store_true",
                     help="only refresh the analysis text of the listed maps (no images)")
+    ap.add_argument("--colors-only", action="store_true",
+                    help="refresh colors on every listed map from its JSON; do not reconvert images")
     ap.add_argument("--allow-shrink", action="store_true",
                     help="allow a full rebuild to list fewer maps than the current lists")
     a = ap.parse_args()
 
-    if a.analysis_only:
+    if a.analysis_only or a.colors_only:
         a.new_only = True
     refresh = set(a.refresh)
     if a.refresh and not a.new_only:
@@ -217,7 +286,8 @@ def main():
     entries = {t: ({e["id"]: e for e in old[t]} if a.new_only else {}) for t in TYPES.values()}
     jobs = []
     added = []
-    for folder in ([] if a.analysis_only else FOLDERS):
+    skip_images = a.analysis_only or a.colors_only
+    for folder in ([] if skip_images else FOLDERS):
         for jf in sorted((a.repo / folder).glob("*.json")):
             if a.new_only and jf.stem in known and jf.stem not in refresh:
                 continue  # already listed (and, in a partial checkout, its PNG may be absent)
@@ -249,8 +319,16 @@ def main():
             sys.exit(f"refusing to shrink the lists from {before} to {after} maps "
                      f"(is this a partial checkout?). Use --new-only, or --allow-shrink.")
 
-    n_analysis = attach_analysis(entries, a.repo)
+    # --colors-only leaves the analysis text alone. Every other run still refreshes it.
+    n_analysis = 0
+    if not a.colors_only or a.analysis_only:
+        n_analysis = attach_analysis(entries, a.repo)
     print("ANALYSIS_CHANGED", n_analysis)
+
+    # Same pass as --new-only --refresh: update colors from JSON, images untouched
+    # except for the maps named in --refresh, which were rebuilt above.
+    n_colors = attach_colors(entries, a.repo)
+    print("COLORS_CHANGED", n_colors)
 
     (OUT / "data").mkdir(parents=True, exist_ok=True)
     for t, d in entries.items():
@@ -259,7 +337,7 @@ def main():
         print(t, len(lst), "maps")
     for name in added:
         print("ADDED", name)
-    if a.bump_version and (added or n_analysis):
+    if a.bump_version and (added or n_analysis or n_colors):
         bump_version()
 
 
