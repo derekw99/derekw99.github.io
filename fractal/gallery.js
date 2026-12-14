@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   // Bump ASSET_VER (and the ?v= query on script/css in index.html) on every asset edit.
-  var ASSET_VER = "20261213155403";
+  var ASSET_VER = "20261214014000";
   var TYPES = {
     newton:     { name: "Newton",     anchor: "newton" },
     mandelbrot: { name: "Mandelbrot", anchor: "mandelbrot" },
@@ -77,8 +77,9 @@
   function isLnP(ft) { return funcFlag(ft, "lnP"); }
   // Pure P and pure N have no exponential or log-of-exponential part, so q is unused.
   function isPure(ft) { return ft === "P" || ft === "N"; }
-  // L is ln(E) and N is ln(P). The function line writes that logarithm in F(z)
-  // itself (same shape as GenFractal formula_text), not only as a later name.
+  // L is ln(E) and N is ln(P). The function line writes that logarithm inside
+  // F(z) itself (same shape as GenFractal formula_text). The caption does not
+  // add a second identity L = ln(E) or N = ln(P).
   function lnOf(expr) { return "\\ln\\bigl(" + expr + "\\bigr)"; }
   function funcTex(e) {
     var poly = "P_{" + e.p + "}(z)";
@@ -110,22 +111,28 @@
     return "F(z) = " + expr;
   }
   function defsTex(e) {
-    // Logarithm identities come before the sums, so L = ln(E) and N = ln(P)
-    // stay next to F(z) instead of after the long coefficient sums.
+    // F(z) already writes ln(P) and ln(E), so skip the L and N identities.
     var parts = [];
-    if (isLnP(e.func_type))
-      parts.push("N_{" + e.p + "}(z) = \\ln\\bigl(P_{" + e.p + "}(z)\\bigr)");
-    if (isLog(e.func_type) && !isPure(e.func_type) && e.q > 0)
-      parts.push("L_{" + e.q + "}(z) = \\ln\\bigl(E_{" + e.q + "}(z)\\bigr)");
     parts.push("P_{" + e.p + "}(z) = \\sum_{m=0}^{" + e.p + "} A_m z^m");
     if (!isPure(e.func_type) && e.q > 0)
       parts.push("E_{" + e.q + "}(z) = \\sum_{m=0}^{" + (e.q - 1) + "} B_m\\, z^m e^{C_m z}");
     return parts.join(",\\qquad ");
   }
-  function iterTex(t) {
-    if (t === "newton") return "z_{n+1} = z_n - \\dfrac{F(z_n)}{F'(z_n)},\\quad z_0 = c";
-    if (t === "julia") return "z_{n+1} = z_n + F(z_n),\\quad z_0 = c";
-    return "z_{n+1} = z_n + F_c(z_n),\\quad z_0 = c";
+  // Newton and Julia pictures vary the start value. A Mandelbrot picture varies
+  // one coefficient, named in the map's mapping field (A1, B0, C2, ...).
+  function mappedOnTex(t, e) {
+    if (t === "mandelbrot") {
+      var m = e && e.mapping;
+      if (typeof m === "string" && /^[ABC][0-9]+$/.test(m)) return "\\text{mapped on } " + mapTex(m);
+      return "\\text{mapped on a coefficient}";
+    }
+    return "\\text{mapped on } z_0";
+  }
+  function iterTex(t, e) {
+    var tail = ",\\quad " + mappedOnTex(t, e);
+    if (t === "newton") return "z_{n+1} = z_n - \\dfrac{F(z_n)}{F'(z_n)}" + tail;
+    if (t === "julia") return "z_{n+1} = z_n + F(z_n)" + tail;
+    return "z_{n+1} = z_n + F_c(z_n)" + tail;
   }
   function mapTex(m) { return m.charAt(0) + "_{" + m.slice(1) + "}"; }
 
@@ -714,18 +721,13 @@
       '<span class="badge">' + esc(e.func_type) + '</span>' +
       '<span class="filename">' + esc(e.id) + '</span></p>' +
       '<p class="row"><span class="label">Function</span><span class="math" id="m-f"></span></p>' +
-      '<p class="row"><span class="label">Iteration</span><span class="math" id="m-it"></span></p>';
-    if (mapType === "mandelbrot") {
-      html += '<p class="row mapped"><span class="label">Parameter mapped over the plane</span><span id="m-map"></span>' +
-        ' &mdash; the pixel value <i>c</i> replaces this coefficient (and is also the start value).</p>';
-    }
-    html += '<details id="det"' + (openDetails ? " open" : "") + '><summary>Show parameters</summary>' +
+      '<p class="row"><span class="label">Iteration</span><span class="math" id="m-it"></span></p>' +
+      '<details id="det"' + (openDetails ? " open" : "") + '><summary>Show parameters</summary>' +
       paramsHtml(mapType, e) + "</details>";
     html += analysisHtml(e.analysis);
     desc.innerHTML = html;
     tex($("m-f"), funcTex(e) + ",\\quad " + defsTex(e));
-    tex($("m-it"), iterTex(mapType));
-    if (mapType === "mandelbrot") tex($("m-map"), mapTex(e.mapping));
+    tex($("m-it"), iterTex(mapType, e));
     $("det").addEventListener("toggle", function (ev) { openDetails = ev.target.open; });
     if ($("ana-det")) $("ana-det").addEventListener("toggle", function (ev) { openAnalysis = ev.target.open; });
     preload(list);
