@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   // Bump ASSET_VER (and the ?v= query on script/css in index.html) on every asset edit.
-  var ASSET_VER = "20261214044919";
+  var ASSET_VER = "20261214211807";
   var TYPES = {
     newton:     { name: "Newton",     anchor: "newton" },
     mandelbrot: { name: "Mandelbrot", anchor: "mandelbrot" },
@@ -697,6 +697,14 @@
     return html + "</div>";
   }
 
+  // "colors" is the per-map sentence from the source JSON. "color" is the short
+  // scheme name (landing hues / direction wedges) used when that sentence is absent.
+  function colorCaption(e) {
+    var text = e && e.colors != null ? String(e.colors).replace(/^\s+|\s+$/g, "") : "";
+    if (text) return text;
+    return e && e.color != null ? String(e.color).replace(/^\s+|\s+$/g, "") : "";
+  }
+
   function render() {
     var list = filtered();
     if (!list.length) { renderEmpty(); return; }
@@ -716,13 +724,14 @@
     $("full").href = e.img;
     setHash();
 
+    var colorLine = colorCaption(e);
     var html = '<p class="row headline"><span class="maptype">' +
       '<a href="maps.html#' + T.anchor + '" title="Explanation of ' + T.name + ' maps">' + T.name + ' map</a></span>' +
       '<span class="badge">' + esc(e.func_type) + '</span>' +
       '<span class="filename">' + esc(e.id) + '</span></p>' +
       '<p class="row"><span class="label">Function</span><span class="math" id="m-f"></span></p>' +
       '<p class="row"><span class="label">Iteration</span><span class="math" id="m-it"></span></p>' +
-      (e.color ? '<p class="row"><span class="label">Color</span>' + esc(e.color) + '</p>' : '') +
+      (colorLine ? '<p class="row"><span class="label">Color</span>' + esc(colorLine) + '</p>' : '') +
       '<details id="det"' + (openDetails ? " open" : "") + '><summary>Show parameters</summary>' +
       paramsHtml(mapType, e) + "</details>";
     html += analysisHtml(e.analysis);
