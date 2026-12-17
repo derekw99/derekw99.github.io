@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   // Bump ASSET_VER (and the ?v= query on script/css in index.html) on every asset edit.
-  var ASSET_VER = "20261216221748";
+  var ASSET_VER = "20261217040000";
   var TYPES = {
     newton:     { name: "Newton",     anchor: "newton" },
     mandelbrot: { name: "Mandelbrot", anchor: "mandelbrot" },
@@ -41,8 +41,10 @@
   var cache = {};
   var cur = { type: "newton", func: "any", i: 0 };
   var $ = function (id) { return document.getElementById(id); };
-  var img = $("img"), desc = $("desc"), counter = $("counter"), topFile = $("top-filename");
-  var sel = $("type"), funcSel = $("func"), go = $("goto"), favBtn = $("fav");
+  var img = $("img"), desc = $("desc"), topFile = $("top-filename");
+  var sel = $("type"), funcSel = $("func"), mapId = $("mapid"), pos = $("pos"), favBtn = $("fav");
+  var suggestBox = $("mapid-suggest"), mapNote = $("mapid-note"), posTotal = $("pos-total");
+  var suggestItems = [], suggestIdx = -1, suggestGen = 0, allTypesPromise = null;
   var openDetails = false;
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) {
@@ -459,7 +461,7 @@
 
   function setControlsEnabled(on) {
     $("prev").disabled = $("next").disabled = $("rand").disabled = !on;
-    go.disabled = !on;
+    if (pos) pos.disabled = !on;
     // Slideshow may continue into other categories, so count those too when loaded.
     var allLoaded = TYPE_ORDER.every(function (t) { return cache[t]; });
     $("slide").disabled = !on || (allLoaded ? slideTotal() : filtered().length) < 2;
@@ -494,6 +496,19 @@
   function ensureAllTypes() {
     var missing = TYPE_ORDER.filter(function (t) { return !cache[t]; });
     return Promise.all(missing.map(fetchType));
+  }
+  function allTypesLoaded() {
+    return TYPE_ORDER.every(function (t) { return cache[t]; });
+  }
+  function ensureAllTypesOnce() {
+    if (allTypesLoaded()) return Promise.resolve();
+    if (!allTypesPromise) {
+      allTypesPromise = ensureAllTypes().catch(function (err) {
+        allTypesPromise = null;
+        throw err;
+      });
+    }
+    return allTypesPromise;
   }
   function catList(t) {
     var list = t === "favorites" ? favoriteEntries() : (cache[t] || []);
@@ -619,10 +634,9 @@
     img.alt = "No maps";
     var f = funcMeta(cur.func);
     var viewName = viewLabel();
-    counter.textContent = viewName + " · 0 / 0";
+    syncPos(0);
     setTopFile("");
     updateFavButton(null);
-    go.value = ""; go.max = 0;
     $("full").removeAttribute("href");
     if (cur.type === "favorites" && !favIds.length) {
       desc.innerHTML = '<p class="err">No favorites yet. Click the star next to the file name, or press F, on any map to save it here.</p>';
@@ -714,13 +728,11 @@
     var e = list[cur.i];
     var mapType = entryType(e);
     var T = TYPES[mapType] || TYPES.newton;
-    var viewName = viewLabel();
     img.src = e.img;
     img.alt = T.name + " map " + (cur.i + 1) + ": " + e.id;
-    counter.textContent = viewName + " \u00b7 " + (cur.i + 1) + " / " + list.length;
+    syncPos(list.length);
     setTopFile(e.id);
     updateFavButton(e);
-    go.max = list.length; go.value = cur.i + 1;
     $("full").href = e.img;
     setHash();
 
@@ -804,7 +816,7 @@
     var needed = (cur.type === "favorites" || cur.type === "any") ? TYPE_ORDER.slice() : [cur.type];
     var missing = needed.filter(function (t) { return !cache[t]; });
     if (!missing.length) return apply();
-    counter.textContent = "Loading\u2026";
+    if (posTotal) posTotal.textContent = "Loading\u2026";
     setTopFile("");
     updateFavButton(null);
     Promise.all(missing.map(fetchType)).then(apply).catch(function (err) {
@@ -829,6 +841,206 @@
     var j;
     do { j = Math.floor(Math.random() * n); } while (j === cur.i);
     show(j);
+  }
+
+  // The # field searches by map id (the digits at the end of the file name,
+  // the same number as map_id in the source JSON) or by the full file name.
+  // The box on the right is the 1-based place in the current filtered list.
+  function mapNum(e) {
+    var m = /_(\d+)$/.exec(e && e.id || "");
+    return m ? m[1] : "";
+  }
+  function normQuery(s) {
+    s = String(s || "").replace(/^\s+|\s+$/g, "").replace(/^#/, "");
+    var slash = Math.max(s.lastIndexOf("/"), s.lastIndexOf("\\"));
+    if (slash >= 0) s = s.slice(slash + 1);
+    return s.replace(/\.(jpe?g|png|json)$/i, "");
+  }
+  function allLoadedEntries() {
+    var seen = {}, out = [];
+    TYPE_ORDER.forEach(function (t) {
+      (cache[t] || []).forEach(function (e) {
+        if (!e || !e.id || seen[e.id]) return;
+        seen[e.id] = 1;
+        out.push(e);
+      });
+    });
+    return out;
+  }
+  function rankMatches(q) {
+    if (!q) return [];
+    var ql = q.toLowerCase();
+    var digits = /^\d+$/.test(q);
+    var inSet = {};
+    filtered().forEach(function (e) { if (e && e.id) inSet[e.id] = 1; });
+    var hits = [];
+    allLoadedEntries().forEach(function (e) {
+      var idl = e.id.toLowerCase();
+      var num = mapNum(e);
+      var rank = null;
+      if (idl === ql) rank = 0;
+      else if (digits && num === q) rank = 1;
+      else if (digits && num.indexOf(q) === 0) rank = 2;
+      else if (idl.indexOf(ql) !== -1) rank = 3;
+      else if (digits && num.indexOf(q) !== -1) rank = 4;
+      if (rank === null) return;
+      hits.push({ e: e, rank: rank, inFilter: !!inSet[e.id] });
+    });
+    hits.sort(function (a, b) {
+      var ae = a.rank <= 1 ? 0 : 1, be = b.rank <= 1 ? 0 : 1;
+      if (ae !== be) return ae - be;
+      if (a.inFilter !== b.inFilter) return a.inFilter ? -1 : 1;
+      if (a.rank !== b.rank) return a.rank - b.rank;
+      return natCmp(a.e, b.e);
+    });
+    return hits;
+  }
+  function sayMapNote(text) {
+    if (!mapNote) return;
+    mapNote.textContent = text || "";
+    if (sayMapNote.timer) clearTimeout(sayMapNote.timer);
+    sayMapNote.timer = null;
+    if (text) sayMapNote.timer = setTimeout(function () { mapNote.textContent = ""; }, 2400);
+  }
+  function hideSuggest() {
+    if (!suggestBox) return;
+    suggestBox.hidden = true;
+    suggestBox.innerHTML = "";
+    suggestItems = [];
+    suggestIdx = -1;
+    if (mapId) {
+      mapId.setAttribute("aria-expanded", "false");
+      mapId.removeAttribute("aria-activedescendant");
+    }
+  }
+  function paintSuggest() {
+    if (!suggestBox) return;
+    var nodes = suggestBox.children;
+    for (var i = 0; i < nodes.length; i++) {
+      var on = i === suggestIdx;
+      nodes[i].setAttribute("aria-selected", on ? "true" : "false");
+      if (on && nodes[i].scrollIntoView) nodes[i].scrollIntoView({ block: "nearest" });
+    }
+    if (!mapId) return;
+    if (suggestIdx >= 0) mapId.setAttribute("aria-activedescendant", "mapid-opt-" + suggestIdx);
+    else mapId.removeAttribute("aria-activedescendant");
+  }
+  function renderSuggest(hits) {
+    if (!suggestBox) return;
+    suggestBox.innerHTML = "";
+    suggestItems = hits.slice(0, 8);
+    suggestIdx = -1;
+    if (!suggestItems.length) { hideSuggest(); return; }
+    suggestItems.forEach(function (h, idx) {
+      var li = document.createElement("li");
+      li.id = "mapid-opt-" + idx;
+      li.setAttribute("role", "option");
+      li.setAttribute("data-i", String(idx));
+      li.setAttribute("aria-selected", "false");
+      var idSpan = document.createElement("span");
+      idSpan.className = "sg-id";
+      idSpan.textContent = mapNum(h.e) || h.e.id;
+      var nameSpan = document.createElement("span");
+      nameSpan.className = "sg-name";
+      nameSpan.textContent = h.e.id;
+      var meta = document.createElement("span");
+      meta.className = "sg-type";
+      var typeName = (TYPES[entryType(h.e)] || {}).name || "";
+      meta.textContent = typeName + (h.inFilter ? "" : " · other view");
+      li.appendChild(idSpan);
+      li.appendChild(nameSpan);
+      li.appendChild(meta);
+      suggestBox.appendChild(li);
+    });
+    suggestBox.hidden = false;
+    if (mapId) mapId.setAttribute("aria-expanded", "true");
+  }
+  function refreshSuggest() {
+    if (!mapId) return;
+    var q = normQuery(mapId.value);
+    var gen = ++suggestGen;
+    if (!q) { hideSuggest(); sayMapNote(""); return; }
+    sayMapNote("");
+    var apply = function () {
+      if (gen !== suggestGen) return;
+      if (normQuery(mapId.value) !== q) return;
+      renderSuggest(rankMatches(q));
+    };
+    apply();
+    if (!allTypesLoaded()) ensureAllTypesOnce().then(apply).catch(function () {});
+  }
+  function openMap(e) {
+    if (!e) return;
+    var list = filtered();
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === e.id) { show(i); return; }
+    }
+    var t = entryType(e);
+    var nextType = cur.type;
+    if (cur.type === "favorites" || (cur.type !== "any" && cur.type !== t)) nextType = t;
+    load(nextType, "any", 0, e.id);
+  }
+  function commitMap() {
+    if (!mapId) return;
+    var q = normQuery(mapId.value);
+    if (!q) { hideSuggest(); sayMapNote(""); return; }
+    var gen = ++suggestGen;
+    var run = function () {
+      if (gen !== suggestGen && normQuery(mapId.value) !== q) return;
+      if (normQuery(mapId.value) !== q) return;
+      if (suggestIdx >= 0 && suggestItems[suggestIdx]) {
+        var picked = suggestItems[suggestIdx].e;
+        hideSuggest();
+        openMap(picked);
+        return;
+      }
+      var hits = rankMatches(q);
+      renderSuggest(hits);
+      var exact = hits.filter(function (h) { return h.rank <= 1; });
+      var pool = exact.length ? exact : (hits.length === 1 ? hits : []);
+      var inF = pool.filter(function (h) { return h.inFilter; });
+      var chosen = null;
+      if (inF.length === 1) chosen = inF[0];
+      else if (inF.length > 1) {
+        sayMapNote(inF.length + " maps with that id");
+        suggestIdx = 0;
+        paintSuggest();
+        return;
+      } else if (pool.length === 1) chosen = pool[0];
+      else if (exact.length > 1) {
+        sayMapNote(exact.length + " maps with that id");
+        suggestIdx = 0;
+        paintSuggest();
+        return;
+      } else if (!hits.length) {
+        hideSuggest();
+        sayMapNote("not found");
+        return;
+      }
+      if (!chosen) return;
+      hideSuggest();
+      openMap(chosen.e);
+    };
+    if (!allTypesLoaded()) ensureAllTypesOnce().then(run).catch(function () { run(); });
+    else run();
+  }
+  function syncPos(n) {
+    if (!pos) return;
+    var total = n || 0;
+    pos.disabled = total < 1;
+    if (document.activeElement !== pos) pos.value = total ? String(cur.i + 1) : "";
+    if (posTotal) posTotal.textContent = "/ " + total;
+  }
+  function commitPos() {
+    if (!pos) return;
+    var n = filtered().length;
+    if (!n) { syncPos(0); return; }
+    var v = parseInt(String(pos.value).replace(/^\s+|\s+$/g, ""), 10);
+    if (isNaN(v)) { pos.value = String(cur.i + 1); return; }
+    if (v < 1) v = 1;
+    if (v > n) v = n;
+    pos.value = String(v);
+    if (v - 1 !== cur.i) show(v - 1);
   }
 
   sel.addEventListener("change", function () {
@@ -860,9 +1072,61 @@
     toggleSlide();
   });
   $("slide-secs").addEventListener("change", function () { if (playing) scheduleAdvance(); });
-  go.addEventListener("change", function () {
-    var v = parseInt(go.value, 10); if (!isNaN(v)) show(v - 1);
+  if (mapId) {
+    mapId.addEventListener("input", refreshSuggest);
+    mapId.addEventListener("focus", refreshSuggest);
+    mapId.addEventListener("keydown", function (ev) {
+      if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+        if (!suggestBox || suggestBox.hidden || !suggestItems.length) return;
+        ev.preventDefault();
+        if (ev.key === "ArrowDown") suggestIdx = Math.min(suggestItems.length - 1, suggestIdx + 1);
+        else suggestIdx = Math.max(-1, suggestIdx - 1);
+        paintSuggest();
+      } else if (ev.key === "Enter") {
+        ev.preventDefault();
+        commitMap();
+      } else if (ev.key === "Escape") {
+        if (suggestBox && !suggestBox.hidden) { ev.preventDefault(); hideSuggest(); }
+      }
+    });
+  }
+  if (suggestBox) {
+    suggestBox.addEventListener("mousedown", function (ev) { ev.preventDefault(); });
+    suggestBox.addEventListener("click", function (ev) {
+      var n = ev.target;
+      while (n && n !== suggestBox && n.tagName !== "LI") n = n.parentNode;
+      if (!n || n === suggestBox) return;
+      var idx = parseInt(n.getAttribute("data-i"), 10);
+      if (!suggestItems[idx]) return;
+      var picked = suggestItems[idx].e;
+      hideSuggest();
+      openMap(picked);
+    });
+  }
+  document.addEventListener("click", function (ev) {
+    var n = ev.target;
+    while (n) {
+      if (n === mapId || n === suggestBox) return;
+      if (n.classList && n.classList.contains("field-mapid")) return;
+      n = n.parentNode;
+    }
+    hideSuggest();
   });
+  if (pos) {
+    pos.addEventListener("focus", function () { pos.select(); });
+    pos.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter") { ev.preventDefault(); commitPos(); return; }
+      if (ev.key.length === 1 && !ev.ctrlKey && !ev.metaKey && !ev.altKey && !/^\d$/.test(ev.key)) {
+        ev.preventDefault();
+      }
+    });
+    pos.addEventListener("input", function () {
+      var cleaned = pos.value.replace(/[^\d]/g, "");
+      if (cleaned !== pos.value) pos.value = cleaned;
+    });
+    pos.addEventListener("change", commitPos);
+    pos.addEventListener("blur", commitPos);
+  }
   document.addEventListener("keydown", function (ev) {
     var tg = ev.target && ev.target.tagName;
     if (tg === "INPUT" || tg === "SELECT" || tg === "TEXTAREA" || ev.altKey || ev.ctrlKey || ev.metaKey) return;

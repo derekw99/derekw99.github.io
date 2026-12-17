@@ -90,12 +90,15 @@ code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; 
 .nav-author { color: var(--muted); }
 
 body.gallery-page main { max-width: 1680px; padding: 8px 16px 28px; }
-.gallery-top { padding-bottom: 0; }
+.gallery-top { padding-bottom: 0; position: relative; z-index: 5; }
 .gallery-top .top-bar {
   max-width: 1680px; margin: 0 auto; padding: 5px 12px;
-  display: flex; gap: 6px 14px; justify-content: space-between;
-  align-items: center; flex-wrap: wrap;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px; row-gap: 4px; align-items: center;
 }
+.gallery-top .brand { grid-column: 1; grid-row: 1; }
+.gallery-top .pos-field { grid-column: 2; grid-row: 1; justify-self: end; align-self: center; }
+.gallery-top .controls { grid-column: 1 / -1; grid-row: 2; }
 .gallery-top .brand {
   display: flex; align-items: baseline; gap: 8px 10px;
   flex: 0 1 auto; min-width: 0; flex-wrap: wrap;
@@ -131,6 +134,43 @@ body.gallery-page main { max-width: 1680px; padding: 8px 16px 28px; }
 
 .gallery-top .field select { min-width: 0; }
 .gallery-top .field input { min-width: 0; width: 64px; padding: 3px 6px; }
+.gallery-top .field-mapid { position: relative; }
+.gallery-top .field-mapid input { width: 8.6em; }
+.gallery-top .mapid-note {
+  font-size: 12px; color: #ffd2d2; white-space: nowrap;
+}
+.gallery-top .mapid-note:empty { display: none; }
+.gallery-top .suggest {
+  position: absolute; z-index: 30; left: 0; top: calc(100% + 4px);
+  min-width: max(100%, 280px); width: max-content; max-width: min(440px, calc(100vw - 16px));
+  max-height: 260px; overflow: auto; margin: 0; padding: 4px; list-style: none;
+  background: #fbfcfa; color: #1a2421; border: 1px solid #d3ddd8; border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(26,36,33,.18);
+}
+.gallery-top .suggest[hidden] { display: none; }
+.gallery-top .suggest li {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px;
+  align-items: baseline; padding: 6px 8px; border-radius: 6px; cursor: pointer;
+  font-size: 13px; line-height: 1.3;
+}
+.gallery-top .suggest li[aria-selected="true"], .gallery-top .suggest li:hover { background: #e3f0ed; }
+.gallery-top .suggest .sg-id { font-weight: 650; font-variant-numeric: tabular-nums; }
+.gallery-top .suggest .sg-name {
+  font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.gallery-top .suggest .sg-type { color: #5d6b66; font-size: 11px; white-space: nowrap; }
+.gallery-top .pos-field {
+  display: flex; align-items: center; gap: 4px; flex: 0 0 auto;
+  color: #d5e7e3; font-size: 13px; font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.gallery-top .pos-field input {
+  width: 4.2em; text-align: right;
+  background: #f4fbfa; border: 1px solid #8eb8b2; color: var(--ink);
+  padding: 3px 6px; font-size: 13px; border-radius: 6px; line-height: 1.3;
+}
+.gallery-top #pos-total { min-width: 4.5em; }
 .gallery-top #slide-secs { min-width: 4.4em !important; width: auto; padding: 2px 6px; }
 .gallery-top .btn-random { padding: 3px 10px; font-size: 13px; }
 .gallery-top .save-favs-row {
@@ -184,8 +224,8 @@ body.gallery-page main { max-width: 1680px; padding: 8px 16px 28px; }
   white-space: nowrap; font-size: 13px; font-variant-numeric: tabular-nums;
 }
 
-@media (min-width: 1320px) {
-  .gallery-top .top-bar, .gallery-top .controls, .gallery-top .brand { flex-wrap: nowrap; }
+@media (min-width: 900px) {
+  .gallery-top .brand { flex-wrap: nowrap; }
 }
 .gallery-top .field input[type=number] { appearance: textfield; -moz-appearance: textfield; }
 .gallery-top .field input[type=number]::-webkit-inner-spin-button,
@@ -195,11 +235,14 @@ body.gallery-page main { max-width: 1680px; padding: 8px 16px 28px; }
 
 @media (max-width: 700px) {
   .gallery-top .top-bar { padding: 6px 10px; gap: 6px; }
-  .gallery-top .brand { width: 100%; }
+  .gallery-top .pos-field { align-self: start; margin-top: 1px; }
+  .gallery-top .brand { width: auto; flex-wrap: wrap; }
   .gallery-top .byline { white-space: normal; }
   .gallery-top .top-filename { max-width: 16ch; }
   .gallery-top .controls { flex: 1 1 100%; }
+  .gallery-top .field-mapid input { width: 7em; }
   .gallery-top .status { margin-left: 0; }
+  .gallery-top .suggest { min-width: min(100%, 280px); max-width: calc(100vw - 20px); }
   body.gallery-page main { padding: 8px 10px 24px; }
 }
 
