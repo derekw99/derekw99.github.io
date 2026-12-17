@@ -41,6 +41,10 @@ list entry as "analysis", and gallery.js shows it at the bottom of the descripti
 This is refreshed for every listed map on every run, also with --new-only; the line
 "ANALYSIS_CHANGED <n>" tells the runner whether anything changed. --analysis-only skips
 the image work and only refreshes that text. --colors-only skips images and analysis.
+
+fractal/selected/ is the HiRes Selected page (selected.json and thumbs). This
+script does not write or delete that directory. A rebuild only replaces
+fractal/data/<type>.json and the JPEGs under fractal/img/.
 """
 import argparse, datetime, json, os, re, sys
 from concurrent.futures import ProcessPoolExecutor
@@ -235,8 +239,10 @@ def bump_version():
     new = datetime.datetime.now().strftime("%Y%m%d%H%M%S")
     pats = [
         (OUT / "gallery.js", r'(ASSET_VER = ")[^"]*(")'),
+        (OUT / "selected.js", r'(ASSET_VER = ")[^"]*(")'),
         (OUT / "index.html", r"(\?v=)[0-9A-Za-z]+"),
         (OUT / "maps.html", r"(\?v=)[0-9A-Za-z]+"),
+        (OUT / "selected.html", r"(\?v=)[0-9A-Za-z]+"),
         (ROOT / "index.html", r"(fractal/style\.css\?v=)[0-9A-Za-z]+"),
     ]
     for path, pat in pats:
@@ -330,6 +336,7 @@ def main():
     n_colors = attach_colors(entries, a.repo)
     print("COLORS_CHANGED", n_colors)
 
+    # Only the three list files are replaced. fractal/selected/ stays as it is.
     (OUT / "data").mkdir(parents=True, exist_ok=True)
     for t, d in entries.items():
         lst = sorted(d.values(), key=lambda e: natural(e["id"]))

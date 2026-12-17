@@ -1,0 +1,54 @@
+{
+  "generated": "2026-12-17T04:30:00Z",
+  "count": 6,
+  "items": [
+    {
+      "id": "117556",
+      "name": "NewtonPoly6_117556",
+      "title": "Newton polynomial, green and gold",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonPoly6_117556.jpg"
+    },
+    {
+      "id": "851287",
+      "name": "NewtonExp1Sym1_Poly5Sym1_851287",
+      "title": "Newton map, white core",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonExp1Sym1_Poly5Sym1_851287.jpg"
+    },
+    {
+      "id": "921070",
+      "name": "ManPoly2Exp1_B0_921070",
+      "title": "Mandelbrot on B0",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly2Exp1_B0_921070.jpg"
+    },
+    {
+      "id": "348112",
+      "name": "ManExp1Sym1_LP2Sym1_A1_348112",
+      "title": "Mandelbrot on A1",
+      "type": "Mandelbrot",
+      "orientation": "portrait",
+      "thumb": "selected/thumbs/ManExp1Sym1_LP2Sym1_A1_348112.jpg"
+    },
+    {
+      "id": "160374",
+      "name": "JuliaPoly2Exp1_160374",
+      "title": "Julia polynomial",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaPoly2Exp1_160374.jpg"
+    },
+    {
+      "id": "837423",
+      "name": "NewtonPoly6_837423",
+      "title": "Newton Fractal Map in Red and Green",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonPoly6_837423.jpg"
+    }
+  ]
+}

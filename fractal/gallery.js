@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   // Bump ASSET_VER (and the ?v= query on script/css in index.html) on every asset edit.
-  var ASSET_VER = "20261217042000";
+  var ASSET_VER = "20261217043000";
   var TYPES = {
     newton:     { name: "Newton",     anchor: "newton" },
     mandelbrot: { name: "Mandelbrot", anchor: "mandelbrot" },
@@ -435,12 +435,59 @@
     return '<table class="params">' + rows.join("") + "</table>";
   }
 
+  function searchWithoutId() {
+    var parts = String(location.search || "").replace(/^\?/, "").split("&").filter(function (p) {
+      return p && p.slice(0, 3) !== "id=";
+    });
+    return parts.length ? "?" + parts.join("&") : "";
+  }
   function setHash() {
     var f = funcMeta(cur.func);
     var h = "#" + cur.type;
     if (f.slug) h += "/" + f.slug;
     if (filtered().length) h += "/" + (cur.i + 1);
-    if (location.hash !== h) history.replaceState(null, "", h);
+    var next = location.pathname + searchWithoutId() + h;
+    if (location.pathname + location.search + location.hash !== next) history.replaceState(null, "", next);
+  }
+  function requestedId() {
+    var search = /(?:^|[?&])id=([^&#]+)/.exec(location.search || "");
+    var raw = search ? search[1] : "";
+    if (!raw) {
+      var hash = /^#id=([^&/]+)/.exec(location.hash || "");
+      raw = hash ? hash[1] : "";
+    }
+    if (!raw) return "";
+    try { return decodeURIComponent(raw).replace(/^\s+|\s+$/g, ""); }
+    catch (e) { return raw.replace(/^\s+|\s+$/g, ""); }
+  }
+  function findRequested(want) {
+    var q = String(want || "");
+    var ql = q.toLowerCase();
+    var all = [];
+    TYPE_ORDER.forEach(function (t) {
+      (cache[t] || []).forEach(function (e) { if (e && e.id) all.push(e); });
+    });
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].id === q || all[i].id.toLowerCase() === ql) return all[i];
+    }
+    if (/^\d+$/.test(q)) {
+      for (var j = 0; j < all.length; j++) if (mapNum(all[j]) === q) return all[j];
+    }
+    return null;
+  }
+  function openRequestedId(want) {
+    if (posTotal) posTotal.textContent = "Loading\u2026";
+    ensureAllTypesOnce().then(function () {
+      var hit = findRequested(want);
+      if (!hit) {
+        load("newton", "any", 0);
+        sayMapNote("not found");
+        return;
+      }
+      load(entryType(hit), "any", 0, hit.id);
+    }).catch(function (err) {
+      desc.innerHTML = '<p class="err">Could not load the map list (' + esc(err.message) + ').</p>';
+    });
   }
 
   function fillFuncOptions() {
@@ -1174,6 +1221,8 @@
     if (Math.abs(dx) > 50) show(cur.i + (dx < 0 ? 1 : -1));
   });
   window.addEventListener("hashchange", function () {
+    var want = requestedId();
+    if (want) { openRequestedId(want); return; }
     var h = fromHash();
     if (h.type !== cur.type || h.func !== cur.func || h.i !== cur.i) load(h.type, h.func, h.i);
   });
@@ -1186,8 +1235,12 @@
     loadFavs();
     fillTypeLabel();
     syncHeaderVar();
-    var h = fromHash();
-    load(h.type, h.func, h.i);
+    var want = requestedId();
+    if (want) openRequestedId(want);
+    else {
+      var h = fromHash();
+      load(h.type, h.func, h.i);
+    }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
