@@ -240,6 +240,7 @@ def bump_version():
     pats = [
         (OUT / "gallery.js", r'(ASSET_VER = ")[^"]*(")'),
         (OUT / "selected.js", r'(ASSET_VER = ")[^"]*(")'),
+        (OUT / "selected-menu.js", r'(ASSET_VER = ")[^"]*(")'),
         (OUT / "index.html", r"(\?v=)[0-9A-Za-z]+"),
         (OUT / "maps.html", r"(\?v=)[0-9A-Za-z]+"),
         (OUT / "selected.html", r"(\?v=)[0-9A-Za-z]+"),

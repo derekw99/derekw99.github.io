@@ -109,6 +109,27 @@ body.gallery-page main { max-width: 1680px; padding: 8px 16px 28px; }
   line-height: 1.2; white-space: nowrap;
 }
 .gallery-top .by-nav { margin-left: 0; font-size: 12px; }
+.sel-menu { position: relative; display: inline-block; vertical-align: baseline; }
+.sel-menu-fallback, .sel-menu-btn { white-space: nowrap; }
+.sel-menu-btn {
+  background: none; border: 0; padding: 0; margin: 0; cursor: pointer;
+  font: inherit; line-height: inherit; color: #bfe6e0;
+}
+.nav .sel-menu-btn { color: var(--accent); font-size: 14px; }
+.sel-menu-btn:focus-visible { outline: 2px solid #bfe6e0; outline-offset: 2px; }
+.sel-menu-list {
+  position: absolute; z-index: 40; top: calc(100% + 4px); left: 0;
+  min-width: 11em; margin: 0; padding: 4px; list-style: none;
+  background: #fbfcfa; color: #1a2421; border: 1px solid #d3ddd8;
+  border-radius: 8px; box-shadow: 0 10px 30px rgba(26,36,33,.18);
+}
+.sel-menu-list[hidden], .sel-menu-btn[hidden], .sel-menu-fallback[hidden] { display: none; }
+.sel-menu-list a {
+  display: block; padding: 6px 10px; border-radius: 6px; text-decoration: none;
+  color: inherit; white-space: nowrap;
+}
+.sel-menu-list a:hover, .sel-menu-list a:focus-visible { background: #e3f0ed; outline: none; }
+.sel-menu-list a[aria-current="page"] { background: #e3f0ed; font-weight: 650; }
 .gallery-top .controls {
   margin: 0; flex: 1 1 auto; min-width: 0;
   display: flex; gap: 4px 6px; align-items: center; flex-wrap: wrap;
