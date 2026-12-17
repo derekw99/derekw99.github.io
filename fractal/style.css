@@ -253,6 +253,34 @@ body.gallery-page main { max-width: 1680px; padding: 8px 16px 28px; }
   color: var(--muted); font-size: 13px;
 }
 
+/* Selected HiRes page */
+.sel-count { font-variant-numeric: tabular-nums; }
+.sel-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+.sel-tile {
+  display: flex; flex-direction: column;
+  background: var(--paper); color: inherit; text-decoration: none;
+  border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.sel-tile:hover, .sel-tile:focus-visible { border-color: var(--accent); outline: none; }
+.sel-tile img {
+  width: 100%; height: auto; aspect-ratio: 1; object-fit: cover;
+  display: block; background: #111;
+}
+.sel-cap { padding: 8px 12px 12px; }
+.sel-id { font-weight: 650; font-variant-numeric: tabular-nums; }
+.sel-title { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+.sel-type { margin-left: 8px; font-size: 12px; color: var(--muted); font-weight: 500; }
+@media (max-width: 700px) {
+  .sel-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+  .sel-cap { padding: 6px 8px 10px; }
+  .sel-title { font-size: 13px; }
+}
+
 /* explanation page */
 article { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 8px 28px 24px;
   box-shadow: var(--shadow); max-width: 860px; margin: 0 auto; }
