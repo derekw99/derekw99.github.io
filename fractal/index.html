@@ -7,10 +7,10 @@
   <meta name="description" content="Gallery of Newton, Mandelbrot and Julia Fractal Maps generated from one family of complex functions.">
   <link rel="icon" href="data:,">
   <!-- Bump ?v= here and ASSET_VER in gallery.js whenever these assets change. -->
-  <link rel="stylesheet" href="style.css?v=20261215110138">
+  <link rel="stylesheet" href="style.css?v=20261217034500">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="gallery.js?v=20261215110138"></script>
+  <script defer src="gallery.js?v=20261217034500"></script>
 </head>
 <body class="gallery-page">
   <header class="top gallery-top">
@@ -38,8 +38,13 @@
         <label class="field"><span>Function</span>
           <select id="func"></select>
         </label>
-        <label class="field"><span>Go to #</span>
-          <input id="goto" type="number" min="1" value="1" inputmode="numeric">
+        <label class="field field-mapid"><span>#</span>
+          <input id="mapid" type="text" inputmode="text" autocomplete="off" spellcheck="false"
+            autocapitalize="off" placeholder="map id" aria-label="Map id"
+            title="Map id or file name. Enter jumps to that map."
+            role="combobox" aria-autocomplete="list" aria-controls="mapid-suggest" aria-expanded="false">
+          <ul id="mapid-suggest" class="suggest" role="listbox" hidden></ul>
+          <span class="mapid-note" id="mapid-note" role="status"></span>
         </label>
         <div class="goto-row">
           <button type="button" class="btn-random" id="rand" title="Random map (R)">Random</button>
@@ -64,9 +69,13 @@
             </svg>
           </button>
           <span class="top-filename" id="top-filename"></span>
-          <div class="counter" id="counter">&nbsp;</div>
         </div>
       </div>
+      <label class="pos-field">
+        <input id="pos" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"
+          aria-label="Position in this list" title="Position in this list. Enter jumps there." value="">
+        <span id="pos-total">/ 0</span>
+      </label>
     </div>
   </header>
   <main>
@@ -86,7 +95,7 @@
       </button>
       <section class="desc" id="desc" aria-live="polite"></section>
     </div>
-    <p class="hint">Left/right arrow keys (or swipe) move between maps. Press R for a random map, F to favorite, or Space for a slideshow. <a id="full" href="#" target="_blank" rel="noopener">Open this image full size</a></p>
+    <p class="hint">Left/right arrow keys (or swipe) move between maps. Type a map id (or a full file name) in # and press Enter to jump to it. The box at the right is the place in this list. Press R for a random map, F to favorite, or Space for a slideshow. <a id="full" href="#" target="_blank" rel="noopener">Open this image full size</a></p>
     <noscript><p class="err">This gallery needs JavaScript.</p></noscript>
   </main>
 </body>
