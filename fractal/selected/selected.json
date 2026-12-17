@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17T04:36:10Z",
+  "generated": "2026-12-17T16:03:49Z",
   "count": 187,
   "items": [
     {
@@ -13,7 +13,7 @@
     {
       "id": "101396",
       "name": "ManLP3Sym1LE3Sym1_A1_101396",
-      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "title": "Mandelbrot Fractal Map in Grey and White",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManLP3Sym1LE3Sym1_A1_101396.jpg"
@@ -21,7 +21,7 @@
     {
       "id": "102568",
       "name": "NewtonLE1Sym1_Poly6Sym1_102568",
-      "title": "Newton Fractal Map in White To Grey and Yellow-Green",
+      "title": "Newton Fractal Map in Grey and Yellow",
       "type": "Newton",
       "orientation": "landscape",
       "thumb": "selected/thumbs/NewtonLE1Sym1_Poly6Sym1_102568.jpg"
@@ -45,7 +45,7 @@
     {
       "id": "108451",
       "name": "ManLP4Exp1_B0_108451",
-      "title": "Mandelbrot Fractal Map in Black and Crimson",
+      "title": "Mandelbrot Fractal Map in Black and Dark Red",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManLP4Exp1_B0_108451.jpg"
@@ -53,7 +53,7 @@
     {
       "id": "111949",
       "name": "NewtonLE1_LP3_111949",
-      "title": "Newton Fractal Map in Red and Amber",
+      "title": "Newton Fractal Map in Red and Orange",
       "type": "Newton",
       "orientation": "landscape",
       "thumb": "selected/thumbs/NewtonLE1_LP3_111949.jpg"
@@ -61,7 +61,7 @@
     {
       "id": "117221",
       "name": "ManPoly2_LE4_C1_117221",
-      "title": "Mandelbrot Fractal Map in Black and Cobalt",
+      "title": "Mandelbrot Fractal Map in Black and Blue",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly2_LE4_C1_117221.jpg"
@@ -69,7 +69,7 @@
     {
       "id": "117754",
       "name": "NewtonLE3_Poly3_117754",
-      "title": "Newton Fractal Map in White To Grey and Red",
+      "title": "Newton Fractal Map in White and Grey",
       "type": "Newton",
       "orientation": "landscape",
       "thumb": "selected/thumbs/NewtonLE3_Poly3_117754.jpg"
@@ -93,7 +93,7 @@
     {
       "id": "121152",
       "name": "ManPoly6_A4_121152",
-      "title": "Mandelbrot Fractal Map in White To Grey and Pink",
+      "title": "Mandelbrot Fractal Map in White and Grey",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly6_A4_121152.jpg"
@@ -109,7 +109,7 @@
     {
       "id": "124681",
       "name": "ManPoly2_LE1_A2_124681",
-      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "title": "Mandelbrot Fractal Map in Grey and Black",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly2_LE1_A2_124681.jpg"
@@ -117,7 +117,7 @@
     {
       "id": "126063",
       "name": "ManPoly6Sym1_A0_126063",
-      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "title": "Mandelbrot Fractal Map in White and Grey",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly6Sym1_A0_126063.jpg"
@@ -125,7 +125,7 @@
     {
       "id": "126647",
       "name": "ManPoly6xExp4_A4_126647",
-      "title": "Mandelbrot Fractal Map in White To Grey and Sea Green",
+      "title": "Mandelbrot Fractal Map in White and Cyan",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly6xExp4_A4_126647.jpg"
@@ -133,7 +133,7 @@
     {
       "id": "136824",
       "name": "NewtonLE1_Poly2_136824",
-      "title": "Newton Fractal Map in Rose and Indigo",
+      "title": "Newton Fractal Map in Blue and Magenta",
       "type": "Newton",
       "orientation": "landscape",
       "thumb": "selected/thumbs/NewtonLE1_Poly2_136824.jpg"
@@ -173,7 +173,7 @@
     {
       "id": "150774",
       "name": "ManPoly2_Exp2_B1_150774",
-      "title": "Mandelbrot Fractal Map in Green and Black",
+      "title": "Mandelbrot Fractal Map in Black and Dark Green",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly2_Exp2_B1_150774.jpg"
@@ -205,7 +205,7 @@
     {
       "id": "166370",
       "name": "NewtonLE1_Poly5_166370",
-      "title": "Newton Fractal Map in Lavender and Crimson",
+      "title": "Newton Fractal Map in Purple and Dark Red",
       "type": "Newton",
       "orientation": "landscape",
       "thumb": "selected/thumbs/NewtonLE1_Poly5_166370.jpg"
@@ -213,7 +213,7 @@
     {
       "id": "168292",
       "name": "NewtonPoly5Exp3_168292",
-      "title": "Newton Fractal Map in Gold and Orange",
+      "title": "Newton Fractal Map in Red and Red-Orange",
       "type": "Newton",
       "orientation": "landscape",
       "thumb": "selected/thumbs/NewtonPoly5Exp3_168292.jpg"
@@ -221,7 +221,7 @@
     {
       "id": "168903",
       "name": "ManLP3LE2_B1_168903",
-      "title": "Mandelbrot Fractal Map in Sea Green and Cyan",
+      "title": "Mandelbrot Fractal Map in Bright Green and Cyan",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManLP3LE2_B1_168903.jpg"
@@ -229,7 +229,7 @@
     {
       "id": "173276",
       "name": "ManLP2LE4_C3_173276",
-      "title": "Mandelbrot Fractal Map in Cyan and Turquoise",
+      "title": "Mandelbrot Fractal Map in Cyan and Dark Green",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManLP2LE4_C3_173276.jpg"
@@ -237,7 +237,7 @@
     {
       "id": "176298",
       "name": "NewtonLE2_Poly7_176298",
-      "title": "Newton Fractal Map in White To Grey and Sea Green",
+      "title": "Newton Fractal Map in Grey and Dark Blue",
       "type": "Newton",
       "orientation": "landscape",
       "thumb": "selected/thumbs/NewtonLE2_Poly7_176298.jpg"
@@ -269,7 +269,7 @@
     {
       "id": "189857",
       "name": "NewtonExp2_Poly3_189857",
-      "title": "Newton Fractal Map in Violet and Green",
+      "title": "Newton Fractal Map in Purple and Bright Green",
       "type": "Newton",
       "orientation": "landscape",
       "thumb": "selected/thumbs/NewtonExp2_Poly3_189857.jpg"
@@ -277,7 +277,7 @@
     {
       "id": "190051",
       "name": "NewtonLE2_Poly3_190051",
-      "title": "Newton Fractal Map in Azure and White To Grey",
+      "title": "Newton Fractal Map in Blue and Grey",
       "type": "Newton",
       "orientation": "landscape",
       "thumb": "selected/thumbs/NewtonLE2_Poly3_190051.jpg"
@@ -285,7 +285,7 @@
     {
       "id": "190361",
       "name": "ManPoly2Exp4_B0_190361",
-      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "title": "Mandelbrot Fractal Map in White and Grey",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly2Exp4_B0_190361.jpg"
@@ -301,7 +301,7 @@
     {
       "id": "192234",
       "name": "NewtonLE1Sym1_Poly3Sym1_192234",
-      "title": "Newton Fractal Map in Lavender and Fuchsia",
+      "title": "Newton Fractal Map in Purple and Magenta",
       "type": "Newton",
       "orientation": "landscape",
       "thumb": "selected/thumbs/NewtonLE1Sym1_Poly3Sym1_192234.jpg"
@@ -317,7 +317,7 @@
     {
       "id": "196801",
       "name": "ManPoly6_LE1_A4_196801",
-      "title": "Mandelbrot Fractal Map in White To Grey and Turquoise",
+      "title": "Mandelbrot Fractal Map in White and Cyan",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly6_LE1_A4_196801.jpg"
@@ -325,7 +325,7 @@
     {
       "id": "217088",
       "name": "ManPoly6Sym1Exp1Sym1_A0_217088",
-      "title": "Mandelbrot Fractal Map in White To Grey and Sea Green",
+      "title": "Mandelbrot Fractal Map in White and Grey",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly6Sym1Exp1Sym1_A0_217088.jpg"
@@ -333,7 +333,7 @@
     {
       "id": "217664",
       "name": "ManPoly2_Exp2_B1_217664",
-      "title": "Mandelbrot Fractal Map in Black and Amber",
+      "title": "Mandelbrot Fractal Map in Black and Dark Gold",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly2_Exp2_B1_217664.jpg"
@@ -341,7 +341,7 @@
     {
       "id": "221049",
       "name": "ManPoly3LE1_B0_221049",
-      "title": "Mandelbrot Fractal Map in White To Grey and Bright Green",
+      "title": "Mandelbrot Fractal Map in Grey and White",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly3LE1_B0_221049.jpg"
@@ -349,7 +349,7 @@
     {
       "id": "223478",
       "name": "ManLP5xExp2_A4_223478",
-      "title": "Mandelbrot Fractal Map in Black and White To Grey",
+      "title": "Mandelbrot Fractal Map in Black and Dark Gold",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManLP5xExp2_A4_223478.jpg"
@@ -365,7 +365,7 @@
     {
       "id": "227209",
       "name": "NewtonLE4Sym1_LP7Sym1_227209",
-      "title": "Newton Fractal Map in Red and Red-Orange",
+      "title": "Newton Fractal Map in Red and Dark Red",
       "type": "Newton",
       "orientation": "landscape",
       "thumb": "selected/thumbs/NewtonLE4Sym1_LP7Sym1_227209.jpg"
@@ -381,7 +381,7 @@
     {
       "id": "242881",
       "name": "ManPoly6xExp2_A0_242881",
-      "title": "Mandelbrot Fractal Map in White To Grey and Magenta",
+      "title": "Mandelbrot Fractal Map in White and Dark Magenta",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly6xExp2_A0_242881.jpg"
@@ -413,7 +413,7 @@
     {
       "id": "260023",
       "name": "ManPoly7_LE2_B0_260023",
-      "title": "Mandelbrot Fractal Map in White To Grey and Magenta",
+      "title": "Mandelbrot Fractal Map in White and Grey",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly7_LE2_B0_260023.jpg"
@@ -421,7 +421,7 @@
     {
       "id": "269493",
       "name": "ManLP6Sym1_Exp3Sym1_B2_269493",
-      "title": "Mandelbrot Fractal Map in Black and White To Grey",
+      "title": "Mandelbrot Fractal Map in Black and White",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManLP6Sym1_Exp3Sym1_B2_269493.jpg"
@@ -437,7 +437,7 @@
     {
       "id": "277601",
       "name": "ManPoly7Sym1_A0_277601",
-      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "title": "Mandelbrot Fractal Map in White and Grey",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly7Sym1_A0_277601.jpg"
@@ -461,7 +461,7 @@
     {
       "id": "297856",
       "name": "NewtonPoly2Sym1xLE2Sym1_297856",
-      "title": "Newton Fractal Map in Red and Gold",
+      "title": "Newton Fractal Map in Red and Orange",
       "type": "Newton",
       "orientation": "landscape",
       "thumb": "selected/thumbs/NewtonPoly2Sym1xLE2Sym1_297856.jpg"
@@ -469,7 +469,7 @@
     {
       "id": "299067",
       "name": "ManPoly3_LE2_B1_299067",
-      "title": "Mandelbrot Fractal Map in Bright Green and White To Grey",
+      "title": "Mandelbrot Fractal Map in Dark Green and White",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly3_LE2_B1_299067.jpg"
@@ -477,7 +477,7 @@
     {
       "id": "332525",
       "name": "NewtonLP4xExp3_332525",
-      "title": "Newton Fractal Map in Red and Amber",
+      "title": "Newton Fractal Map in Orange and Red",
       "type": "Newton",
       "orientation": "landscape",
       "thumb": "selected/thumbs/NewtonLP4xExp3_332525.jpg"
@@ -501,7 +501,7 @@
     {
       "id": "356364",
       "name": "NewtonLE2Sym1_LP3Sym1_356364",
-      "title": "Newton Fractal Map in Chartreuse and Red-Orange",
+      "title": "Newton Fractal Map in Bright Green and Olive",
       "type": "Newton",
       "orientation": "landscape",
       "thumb": "selected/thumbs/NewtonLE2Sym1_LP3Sym1_356364.jpg"
@@ -517,7 +517,7 @@
     {
       "id": "369208",
       "name": "ManLE4Sym1_Poly6Sym1_A2_369208",
-      "title": "Mandelbrot Fractal Map in Black and White To Grey",
+      "title": "Mandelbrot Fractal Map in Black and White",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManLE4Sym1_Poly6Sym1_A2_369208.jpg"
@@ -525,7 +525,7 @@
     {
       "id": "373826",
       "name": "ManPoly7Exp1_A0_373826",
-      "title": "Mandelbrot Fractal Map in White To Grey and Yellow-Green",
+      "title": "Mandelbrot Fractal Map in White and Grey",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly7Exp1_A0_373826.jpg"
@@ -541,7 +541,7 @@
     {
       "id": "375781",
       "name": "ManPoly5Exp1_A0_375781",
-      "title": "Mandelbrot Fractal Map in White To Grey and Amber",
+      "title": "Mandelbrot Fractal Map in White and Grey",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly5Exp1_A0_375781.jpg"
@@ -549,7 +549,7 @@
     {
       "id": "377715",
       "name": "NewtonPoly4_LE2_377715",
-      "title": "Newton Fractal Map in Violet and Chartreuse",
+      "title": "Newton Fractal Map in Purple and Red",
       "type": "Newton",
       "orientation": "landscape",
       "thumb": "selected/thumbs/NewtonPoly4_LE2_377715.jpg"
@@ -581,7 +581,7 @@
     {
       "id": "395247",
       "name": "ManLP4xExp1_A0_395247",
-      "title": "Mandelbrot Fractal Map in Black and Violet",
+      "title": "Mandelbrot Fractal Map in Black and Purple",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManLP4xExp1_A0_395247.jpg"
@@ -589,7 +589,7 @@
     {
       "id": "395937",
       "name": "NewtonPoly3LE3_395937",
-      "title": "Newton Fractal Map in Chartreuse and Red",
+      "title": "Newton Fractal Map in Red and Bright Green",
       "type": "Newton",
       "orientation": "landscape",
       "thumb": "selected/thumbs/NewtonPoly3LE3_395937.jpg"
@@ -597,7 +597,7 @@
     {
       "id": "397258",
       "name": "ManLP5Exp3_A0_397258",
-      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "title": "Mandelbrot Fractal Map in Grey and White",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManLP5Exp3_A0_397258.jpg"
@@ -605,7 +605,7 @@
     {
       "id": "399658",
       "name": "ManPoly10Sym1_A10_399658",
-      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "title": "Mandelbrot Fractal Map in White and Black",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly10Sym1_A10_399658.jpg"
@@ -613,7 +613,7 @@
     {
       "id": "409061",
       "name": "ManPoly6Sym1_A2_409061",
-      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "title": "Mandelbrot Fractal Map in White and Black",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly6Sym1_A2_409061.jpg"
@@ -621,7 +621,7 @@
     {
       "id": "410014",
       "name": "ManLP4xExp2_A2_410014",
-      "title": "Mandelbrot Fractal Map in White To Grey and Lime",
+      "title": "Mandelbrot Fractal Map in Olive and White",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManLP4xExp2_A2_410014.jpg"
@@ -629,7 +629,7 @@
     {
       "id": "415429",
       "name": "ManPoly5Sym1_LE4Sym1_A4_415429",
-      "title": "Mandelbrot Fractal Map in Black and White To Grey",
+      "title": "Mandelbrot Fractal Map in Black and White",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly5Sym1_LE4Sym1_A4_415429.jpg"
@@ -637,7 +637,7 @@
     {
       "id": "415685",
       "name": "ManPoly11_A11_415685",
-      "title": "Mandelbrot Fractal Map in White To Grey and Pink",
+      "title": "Mandelbrot Fractal Map in White and Grey",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly11_A11_415685.jpg"
@@ -645,7 +645,7 @@
     {
       "id": "424780",
       "name": "NewtonLP5Sym1xExp2Sym1_424780",
-      "title": "Newton Fractal Map in Purple and White To Grey",
+      "title": "Newton Fractal Map in Purple and Yellow",
       "type": "Newton",
       "orientation": "landscape",
       "thumb": "selected/thumbs/NewtonLP5Sym1xExp2Sym1_424780.jpg"
@@ -653,7 +653,7 @@
     {
       "id": "427220",
       "name": "ManPoly6Exp2_A3_427220",
-      "title": "Mandelbrot Fractal Map in White To Grey and Turquoise",
+      "title": "Mandelbrot Fractal Map in Cyan and White",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly6Exp2_A3_427220.jpg"
@@ -677,7 +677,7 @@
     {
       "id": "447852",
       "name": "ManPoly5Sym1xExp3Sym1_B1_447852",
-      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "title": "Mandelbrot Fractal Map in White and Black",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly5Sym1xExp3Sym1_B1_447852.jpg"
@@ -693,7 +693,7 @@
     {
       "id": "460759",
       "name": "ManLE4_Poly8_C3_460759",
-      "title": "Mandelbrot Fractal Map in Black and Gold",
+      "title": "Mandelbrot Fractal Map in Black and Yellow",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManLE4_Poly8_C3_460759.jpg"
@@ -701,7 +701,7 @@
     {
       "id": "462234",
       "name": "NewtonLE1Sym1_Poly5Sym1_462234",
-      "title": "Newton Fractal Map in Lavender and Crimson",
+      "title": "Newton Fractal Map in Purple and Red",
       "type": "Newton",
       "orientation": "landscape",
       "thumb": "selected/thumbs/NewtonLE1Sym1_Poly5Sym1_462234.jpg"
@@ -709,7 +709,7 @@
     {
       "id": "464931",
       "name": "ManLP4Exp1_A1_464931",
-      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "title": "Mandelbrot Fractal Map in Grey and Black",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManLP4Exp1_A1_464931.jpg"
@@ -725,7 +725,7 @@
     {
       "id": "484992",
       "name": "ManPoly6xExp3_B1_484992",
-      "title": "Mandelbrot Fractal Map in White To Grey and Purple",
+      "title": "Mandelbrot Fractal Map in White and Grey",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly6xExp3_B1_484992.jpg"
@@ -733,7 +733,7 @@
     {
       "id": "485774",
       "name": "NewtonLP6xExp2_485774",
-      "title": "Newton Fractal Map in Sea Green and Turquoise",
+      "title": "Newton Fractal Map in Bright Green and Green",
       "type": "Newton",
       "orientation": "landscape",
       "thumb": "selected/thumbs/NewtonLP6xExp2_485774.jpg"
@@ -741,7 +741,7 @@
     {
       "id": "489765",
       "name": "ManLP4Sym1LE1Sym1_B0_489765",
-      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "title": "Mandelbrot Fractal Map in Grey and White",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManLP4Sym1LE1Sym1_B0_489765.jpg"
@@ -765,7 +765,7 @@
     {
       "id": "507501",
       "name": "ManLP3Sym1LE3Sym1_A3_507501",
-      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "title": "Mandelbrot Fractal Map in Grey and Dark Red",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManLP3Sym1LE3Sym1_A3_507501.jpg"
@@ -773,7 +773,7 @@
     {
       "id": "512818",
       "name": "ManLP5Sym1_Exp3Sym1_A5_512818",
-      "title": "Mandelbrot Fractal Map in Black and White To Grey",
+      "title": "Mandelbrot Fractal Map in Black and White",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManLP5Sym1_Exp3Sym1_A5_512818.jpg"
@@ -781,7 +781,7 @@
     {
       "id": "515693",
       "name": "NewtonLE4_Poly6_515693",
-      "title": "Newton Fractal Map in White To Grey and Bright Green",
+      "title": "Newton Fractal Map in Grey and White",
       "type": "Newton",
       "orientation": "landscape",
       "thumb": "selected/thumbs/NewtonLE4_Poly6_515693.jpg"
@@ -789,7 +789,7 @@
     {
       "id": "518138",
       "name": "ManPoly7Sym1_LE1Sym1_A1_518138",
-      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "title": "Mandelbrot Fractal Map in Grey and Black",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly7Sym1_LE1Sym1_A1_518138.jpg"
@@ -797,7 +797,7 @@
     {
       "id": "518280",
       "name": "ManLP5LE1_A2_518280",
-      "title": "Mandelbrot Fractal Map in Cyan and Turquoise",
+      "title": "Mandelbrot Fractal Map in Cyan and Blue",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManLP5LE1_A2_518280.jpg"
@@ -805,7 +805,7 @@
     {
       "id": "524687",
       "name": "ManPoly2Sym1Exp4Sym1_C2_524687",
-      "title": "Mandelbrot Fractal Map in Violet and White To Grey",
+      "title": "Mandelbrot Fractal Map in Purple and Black",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly2Sym1Exp4Sym1_C2_524687.jpg"
@@ -821,7 +821,7 @@
     {
       "id": "529577",
       "name": "ManLP3Exp1_A1_529577",
-      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "title": "Mandelbrot Fractal Map in Grey and White",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManLP3Exp1_A1_529577.jpg"
@@ -837,7 +837,7 @@
     {
       "id": "531057",
       "name": "NewtonLP2Sym1_Exp1Sym1_531057",
-      "title": "Newton Fractal Map in White To Grey and Cyan",
+      "title": "Newton Fractal Map in Cyan and Red",
       "type": "Newton",
       "orientation": "landscape",
       "thumb": "selected/thumbs/NewtonLP2Sym1_Exp1Sym1_531057.jpg"
@@ -853,7 +853,7 @@
     {
       "id": "542594",
       "name": "ManLP5Exp1_C0_542594",
-      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "title": "Mandelbrot Fractal Map in Grey and White",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManLP5Exp1_C0_542594.jpg"
@@ -861,7 +861,7 @@
     {
       "id": "556560",
       "name": "NewtonPoly2Sym1xLE1Sym1_556560",
-      "title": "Newton Fractal Map in Red-Orange and Red",
+      "title": "Newton Fractal Map in Red and Dark Red",
       "type": "Newton",
       "orientation": "landscape",
       "thumb": "selected/thumbs/NewtonPoly2Sym1xLE1Sym1_556560.jpg"
@@ -869,7 +869,7 @@
     {
       "id": "559062",
       "name": "NewtonLE3_LP8_559062",
-      "title": "Newton Fractal Map in Black and Red",
+      "title": "Newton Fractal Map in Black and Orange",
       "type": "Newton",
       "orientation": "landscape",
       "thumb": "selected/thumbs/NewtonLE3_LP8_559062.jpg"
@@ -877,7 +877,7 @@
     {
       "id": "564489",
       "name": "ManPoly2Sym1xLE4Sym1_B2_564489",
-      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "title": "Mandelbrot Fractal Map in White and Grey",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly2Sym1xLE4Sym1_B2_564489.jpg"
@@ -885,7 +885,7 @@
     {
       "id": "568737",
       "name": "ManPoly5_LE1_C0_568737",
-      "title": "Mandelbrot Fractal Map in White To Grey and Azure",
+      "title": "Mandelbrot Fractal Map in Grey and Dark Blue",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly5_LE1_C0_568737.jpg"
@@ -909,7 +909,7 @@
     {
       "id": "585738",
       "name": "ManPoly4xExp3_B2_585738",
-      "title": "Mandelbrot Fractal Map in Gold and Black",
+      "title": "Mandelbrot Fractal Map in Dark Gold and Black",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly4xExp3_B2_585738.jpg"
@@ -917,7 +917,7 @@
     {
       "id": "587696",
       "name": "ManLP2_Exp4_B1_587696",
-      "title": "Mandelbrot Fractal Map in Black and Crimson",
+      "title": "Mandelbrot Fractal Map in Black and Dark Red",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManLP2_Exp4_B1_587696.jpg"
@@ -925,7 +925,7 @@
     {
       "id": "587903",
       "name": "ManPoly4_LE1_A0_587903",
-      "title": "Mandelbrot Fractal Map in White To Grey and Rose",
+      "title": "Mandelbrot Fractal Map in Grey and Dark Magenta",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly4_LE1_A0_587903.jpg"
@@ -941,7 +941,7 @@
     {
       "id": "603174",
       "name": "NewtonLE1Sym1_LP4Sym1_603174",
-      "title": "Newton Fractal Map in Red and Gold",
+      "title": "Newton Fractal Map in Red and Orange",
       "type": "Newton",
       "orientation": "landscape",
       "thumb": "selected/thumbs/NewtonLE1Sym1_LP4Sym1_603174.jpg"
@@ -949,7 +949,7 @@
     {
       "id": "616909",
       "name": "ManPoly2_LE2_C0_616909",
-      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "title": "Mandelbrot Fractal Map in Grey and Black",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly2_LE2_C0_616909.jpg"
@@ -957,7 +957,7 @@
     {
       "id": "622688",
       "name": "ManPoly4Sym1xExp4Sym1_B0_622688",
-      "title": "Mandelbrot Fractal Map in Black and White To Grey",
+      "title": "Mandelbrot Fractal Map in Black and White",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly4Sym1xExp4Sym1_B0_622688.jpg"
@@ -973,7 +973,7 @@
     {
       "id": "639007",
       "name": "NewtonLE1_LP8_639007",
-      "title": "Newton Fractal Map in Yellow-Green and Yellow",
+      "title": "Newton Fractal Map in Yellow and Olive",
       "type": "Newton",
       "orientation": "landscape",
       "thumb": "selected/thumbs/NewtonLE1_LP8_639007.jpg"
@@ -981,7 +981,7 @@
     {
       "id": "642959",
       "name": "ManPoly3_LE2_C0_642959",
-      "title": "Mandelbrot Fractal Map in White To Grey and Azure",
+      "title": "Mandelbrot Fractal Map in White and Blue",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly3_LE2_C0_642959.jpg"
@@ -989,7 +989,7 @@
     {
       "id": "646144",
       "name": "ManPoly2_Exp2_A0_646144",
-      "title": "Mandelbrot Fractal Map in Black and White To Grey",
+      "title": "Mandelbrot Fractal Map in Black and White",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly2_Exp2_A0_646144.jpg"
@@ -997,7 +997,7 @@
     {
       "id": "646597",
       "name": "ManLP5Sym1_Exp2Sym1_C1_646597",
-      "title": "Mandelbrot Fractal Map in Black and Indigo",
+      "title": "Mandelbrot Fractal Map in Black and Blue",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManLP5Sym1_Exp2Sym1_C1_646597.jpg"
@@ -1021,7 +1021,7 @@
     {
       "id": "662729",
       "name": "NewtonLP6xExp2_662729",
-      "title": "Newton Fractal Map in Gold and Red",
+      "title": "Newton Fractal Map in Orange and Red",
       "type": "Newton",
       "orientation": "landscape",
       "thumb": "selected/thumbs/NewtonLP6xExp2_662729.jpg"
@@ -1029,7 +1029,7 @@
     {
       "id": "673858",
       "name": "ManPoly7_LE2_A5_673858",
-      "title": "Mandelbrot Fractal Map in White To Grey and Magenta",
+      "title": "Mandelbrot Fractal Map in Grey and White",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly7_LE2_A5_673858.jpg"
@@ -1045,7 +1045,7 @@
     {
       "id": "677458",
       "name": "ManPoly6_LE4_A2_677458",
-      "title": "Mandelbrot Fractal Map in White To Grey and Rose",
+      "title": "Mandelbrot Fractal Map in White and Magenta",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly6_LE4_A2_677458.jpg"
@@ -1053,7 +1053,7 @@
     {
       "id": "681396",
       "name": "ManPoly2Sym1Exp1Sym1_A2_681396",
-      "title": "Mandelbrot Fractal Map in White To Grey and Lime",
+      "title": "Mandelbrot Fractal Map in White and Grey",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly2Sym1Exp1Sym1_A2_681396.jpg"
@@ -1069,7 +1069,7 @@
     {
       "id": "690588",
       "name": "ManPoly6_LE3_C0_690588",
-      "title": "Mandelbrot Fractal Map in White To Grey and Magenta",
+      "title": "Mandelbrot Fractal Map in White and Grey",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly6_LE3_C0_690588.jpg"
@@ -1085,7 +1085,7 @@
     {
       "id": "740699",
       "name": "NewtonExp2_Poly2_740699",
-      "title": "Newton Fractal Map in Amber and Red",
+      "title": "Newton Fractal Map in Orange and Red",
       "type": "Newton",
       "orientation": "landscape",
       "thumb": "selected/thumbs/NewtonExp2_Poly2_740699.jpg"
@@ -1109,7 +1109,7 @@
     {
       "id": "753459",
       "name": "ManPoly2_Exp2_A1_753459",
-      "title": "Mandelbrot Fractal Map in Black and White To Grey",
+      "title": "Mandelbrot Fractal Map in Black and White",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly2_Exp2_A1_753459.jpg"
@@ -1117,7 +1117,7 @@
     {
       "id": "754011",
       "name": "ManLP2Sym1Exp2Sym1_C1_754011",
-      "title": "Mandelbrot Fractal Map in Black and White To Grey",
+      "title": "Mandelbrot Fractal Map in Black and White",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManLP2Sym1Exp2Sym1_C1_754011.jpg"
@@ -1133,7 +1133,7 @@
     {
       "id": "756937",
       "name": "ManLE3_Poly2_A2_756937",
-      "title": "Mandelbrot Fractal Map in Black and Indigo",
+      "title": "Mandelbrot Fractal Map in Black and Dark Red",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManLE3_Poly2_A2_756937.jpg"
@@ -1141,7 +1141,7 @@
     {
       "id": "768926",
       "name": "ManLP2Sym1Exp2Sym1_A2_768926",
-      "title": "Mandelbrot Fractal Map in Black and White To Grey",
+      "title": "Mandelbrot Fractal Map in Black and Grey",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManLP2Sym1Exp2Sym1_A2_768926.jpg"
@@ -1149,7 +1149,7 @@
     {
       "id": "769519",
       "name": "ManPoly5xExp3_A0_769519",
-      "title": "Mandelbrot Fractal Map in White To Grey and Sea Green",
+      "title": "Mandelbrot Fractal Map in White and Blue",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly5xExp3_A0_769519.jpg"
@@ -1181,7 +1181,7 @@
     {
       "id": "776206",
       "name": "ManPoly2Exp4_A0_776206",
-      "title": "Mandelbrot Fractal Map in White To Grey and Fuchsia",
+      "title": "Mandelbrot Fractal Map in Grey and White",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly2Exp4_A0_776206.jpg"
@@ -1189,7 +1189,7 @@
     {
       "id": "780796",
       "name": "ManPoly4Sym1xExp4Sym1_B0_780796",
-      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "title": "Mandelbrot Fractal Map in White and Black",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly4Sym1xExp4Sym1_B0_780796.jpg"
@@ -1197,7 +1197,7 @@
     {
       "id": "781499",
       "name": "ManPoly2_LE2_B1_781499",
-      "title": "Mandelbrot Fractal Map in White To Grey and Indigo",
+      "title": "Mandelbrot Fractal Map in Grey and Dark Blue",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly2_LE2_B1_781499.jpg"
@@ -1205,7 +1205,7 @@
     {
       "id": "782724",
       "name": "ManPoly2Sym1Exp3Sym1_A1_782724",
-      "title": "Mandelbrot Fractal Map in White To Grey and Red",
+      "title": "Mandelbrot Fractal Map in Grey and White",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly2Sym1Exp3Sym1_A1_782724.jpg"
@@ -1213,7 +1213,7 @@
     {
       "id": "786669",
       "name": "ManPoly2Sym1xExp2Sym1_C0_786669",
-      "title": "Mandelbrot Fractal Map in Black and White To Grey",
+      "title": "Mandelbrot Fractal Map in Black and White",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly2Sym1xExp2Sym1_C0_786669.jpg"
@@ -1229,7 +1229,7 @@
     {
       "id": "815544",
       "name": "ManPoly7Sym1_LE1Sym1_A4_815544",
-      "title": "Mandelbrot Fractal Map in Black and White To Grey",
+      "title": "Mandelbrot Fractal Map in Black and White",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly7Sym1_LE1Sym1_A4_815544.jpg"
@@ -1237,7 +1237,7 @@
     {
       "id": "815904",
       "name": "ManPoly3LE1_B0_815904",
-      "title": "Mandelbrot Fractal Map in White To Grey and Yellow",
+      "title": "Mandelbrot Fractal Map in White and Grey",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly3LE1_B0_815904.jpg"
@@ -1245,7 +1245,7 @@
     {
       "id": "818806",
       "name": "NewtonLE4_Poly3_818806",
-      "title": "Newton Fractal Map in White To Grey and Bright Green",
+      "title": "Newton Fractal Map in White and Grey",
       "type": "Newton",
       "orientation": "landscape",
       "thumb": "selected/thumbs/NewtonLE4_Poly3_818806.jpg"
@@ -1261,7 +1261,7 @@
     {
       "id": "829361",
       "name": "ManLE4_Poly6_A2_829361",
-      "title": "Mandelbrot Fractal Map in Black and Gold",
+      "title": "Mandelbrot Fractal Map in Black and Dark Gold",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManLE4_Poly6_A2_829361.jpg"
@@ -1269,7 +1269,7 @@
     {
       "id": "835977",
       "name": "ManPoly5Exp1_A0_835977",
-      "title": "Mandelbrot Fractal Map in White To Grey and Emerald",
+      "title": "Mandelbrot Fractal Map in White and Grey",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly5Exp1_A0_835977.jpg"
@@ -1277,7 +1277,7 @@
     {
       "id": "842442",
       "name": "ManPoly7Sym1_A0_842442",
-      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "title": "Mandelbrot Fractal Map in White and Grey",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly7Sym1_A0_842442.jpg"
@@ -1293,7 +1293,7 @@
     {
       "id": "869426",
       "name": "ManPoly10_A1_869426",
-      "title": "Mandelbrot Fractal Map in White To Grey and Sea Green",
+      "title": "Mandelbrot Fractal Map in Grey and White",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly10_A1_869426.jpg"
@@ -1301,7 +1301,7 @@
     {
       "id": "870797",
       "name": "ManPoly7Sym1_A5_870797",
-      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "title": "Mandelbrot Fractal Map in White and Black",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly7Sym1_A5_870797.jpg"
@@ -1317,7 +1317,7 @@
     {
       "id": "882703",
       "name": "ManLP6Sym1xExp2Sym1_A3_882703",
-      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "title": "Mandelbrot Fractal Map in Dark Red and Black",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManLP6Sym1xExp2Sym1_A3_882703.jpg"
@@ -1325,7 +1325,7 @@
     {
       "id": "883269",
       "name": "ManPoly2Sym1xLE3Sym1_A2_883269",
-      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "title": "Mandelbrot Fractal Map in White and Grey",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly2Sym1xLE3Sym1_A2_883269.jpg"
@@ -1333,7 +1333,7 @@
     {
       "id": "884924",
       "name": "ManLP4Exp1_A2_884924",
-      "title": "Mandelbrot Fractal Map in Black and Amber",
+      "title": "Mandelbrot Fractal Map in Black and Dark Gold",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManLP4Exp1_A2_884924.jpg"
@@ -1341,7 +1341,7 @@
     {
       "id": "886421",
       "name": "ManPoly7_LE2_A7_886421",
-      "title": "Mandelbrot Fractal Map in White To Grey and Lime",
+      "title": "Mandelbrot Fractal Map in White and Olive",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly7_LE2_A7_886421.jpg"
@@ -1349,7 +1349,7 @@
     {
       "id": "886938",
       "name": "NewtonPoly6Sym1Exp1Sym1_886938",
-      "title": "Newton Fractal Map in Orange and Bright Green",
+      "title": "Newton Fractal Map in Bright Green and Dark Gold",
       "type": "Newton",
       "orientation": "landscape",
       "thumb": "selected/thumbs/NewtonPoly6Sym1Exp1Sym1_886938.jpg"
@@ -1357,7 +1357,7 @@
     {
       "id": "887807",
       "name": "NewtonLE1_Poly8_887807",
-      "title": "Newton Fractal Map in White To Grey and Red",
+      "title": "Newton Fractal Map in Grey and Dark Red",
       "type": "Newton",
       "orientation": "landscape",
       "thumb": "selected/thumbs/NewtonLE1_Poly8_887807.jpg"
@@ -1365,7 +1365,7 @@
     {
       "id": "905274",
       "name": "ManLP4Exp3_A2_905274",
-      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "title": "Mandelbrot Fractal Map in White and Grey",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManLP4Exp3_A2_905274.jpg"
@@ -1381,7 +1381,7 @@
     {
       "id": "912085",
       "name": "NewtonLP4xExp4_912085",
-      "title": "Newton Fractal Map in Red and Amber",
+      "title": "Newton Fractal Map in Red and Orange",
       "type": "Newton",
       "orientation": "landscape",
       "thumb": "selected/thumbs/NewtonLP4xExp4_912085.jpg"
@@ -1405,7 +1405,7 @@
     {
       "id": "921245",
       "name": "ManPoly4Sym1Exp4Sym1_A1_921245",
-      "title": "Mandelbrot Fractal Map in White To Grey and Red",
+      "title": "Mandelbrot Fractal Map in White and Dark Red",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly4Sym1Exp4Sym1_A1_921245.jpg"
@@ -1421,7 +1421,7 @@
     {
       "id": "935715",
       "name": "ManPoly2Exp4_C3_935715",
-      "title": "Mandelbrot Fractal Map in White To Grey and Pink",
+      "title": "Mandelbrot Fractal Map in White and Dark Magenta",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManPoly2Exp4_C3_935715.jpg"
@@ -1429,7 +1429,7 @@
     {
       "id": "939704",
       "name": "NewtonLE3_LP7_939704",
-      "title": "Newton Fractal Map in Lime and Red",
+      "title": "Newton Fractal Map in Dark Gold and Green",
       "type": "Newton",
       "orientation": "landscape",
       "thumb": "selected/thumbs/NewtonLE3_LP7_939704.jpg"
@@ -1437,7 +1437,7 @@
     {
       "id": "944494",
       "name": "NewtonLE1_LP5_944494",
-      "title": "Newton Fractal Map in Red and Amber",
+      "title": "Newton Fractal Map in Red and Red-Orange",
       "type": "Newton",
       "orientation": "landscape",
       "thumb": "selected/thumbs/NewtonLE1_LP5_944494.jpg"
@@ -1461,7 +1461,7 @@
     {
       "id": "965642",
       "name": "NewtonLE1_Poly7_965642",
-      "title": "Newton Fractal Map in White To Grey and Lime",
+      "title": "Newton Fractal Map in Grey and Dark Green",
       "type": "Newton",
       "orientation": "landscape",
       "thumb": "selected/thumbs/NewtonLE1_Poly7_965642.jpg"
@@ -1469,7 +1469,7 @@
     {
       "id": "972235",
       "name": "ManLP5Exp2_C1_972235",
-      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "title": "Mandelbrot Fractal Map in Grey and White",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManLP5Exp2_C1_972235.jpg"
@@ -1477,7 +1477,7 @@
     {
       "id": "972713",
       "name": "NewtonLE3_Poly2_972713",
-      "title": "Newton Fractal Map in Amber and Spring Green",
+      "title": "Newton Fractal Map in Orange and Bright Green",
       "type": "Newton",
       "orientation": "landscape",
       "thumb": "selected/thumbs/NewtonLE3_Poly2_972713.jpg"
@@ -1485,7 +1485,7 @@
     {
       "id": "977479",
       "name": "ManLE4Sym1_Poly3Sym1_B3_977479",
-      "title": "Mandelbrot Fractal Map in Black and White To Grey",
+      "title": "Mandelbrot Fractal Map in Black and White",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "thumb": "selected/thumbs/ManLE4Sym1_Poly3Sym1_B3_977479.jpg"
