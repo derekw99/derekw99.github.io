@@ -1,54 +1,1502 @@
 {
-  "generated": "2026-12-17T04:30:00Z",
-  "count": 6,
+  "generated": "2026-12-17T04:36:10Z",
+  "count": 187,
   "items": [
     {
-      "id": "117556",
-      "name": "NewtonPoly6_117556",
-      "title": "Newton polynomial, green and gold",
-      "type": "Newton",
-      "orientation": "landscape",
-      "thumb": "selected/thumbs/NewtonPoly6_117556.jpg"
-    },
-    {
-      "id": "851287",
-      "name": "NewtonExp1Sym1_Poly5Sym1_851287",
-      "title": "Newton map, white core",
-      "type": "Newton",
-      "orientation": "landscape",
-      "thumb": "selected/thumbs/NewtonExp1Sym1_Poly5Sym1_851287.jpg"
-    },
-    {
-      "id": "921070",
-      "name": "ManPoly2Exp1_B0_921070",
-      "title": "Mandelbrot on B0",
+      "id": "100092",
+      "name": "ManExp1_Poly2_A2_100092",
+      "title": "Mandelbrot Fractal Map in Black and Dark Magenta",
       "type": "Mandelbrot",
       "orientation": "landscape",
-      "thumb": "selected/thumbs/ManPoly2Exp1_B0_921070.jpg"
+      "thumb": "selected/thumbs/ManExp1_Poly2_A2_100092.jpg"
     },
     {
-      "id": "348112",
-      "name": "ManExp1Sym1_LP2Sym1_A1_348112",
-      "title": "Mandelbrot on A1",
+      "id": "101396",
+      "name": "ManLP3Sym1LE3Sym1_A1_101396",
+      "title": "Mandelbrot Fractal Map in White To Grey and Black",
       "type": "Mandelbrot",
-      "orientation": "portrait",
-      "thumb": "selected/thumbs/ManExp1Sym1_LP2Sym1_A1_348112.jpg"
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManLP3Sym1LE3Sym1_A1_101396.jpg"
     },
     {
-      "id": "160374",
-      "name": "JuliaPoly2Exp1_160374",
-      "title": "Julia polynomial",
+      "id": "102568",
+      "name": "NewtonLE1Sym1_Poly6Sym1_102568",
+      "title": "Newton Fractal Map in White To Grey and Yellow-Green",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonLE1Sym1_Poly6Sym1_102568.jpg"
+    },
+    {
+      "id": "105315",
+      "name": "JuliaPoly4_105315",
+      "title": "Julia Set Fractal Map in White and Grey",
       "type": "Julia",
       "orientation": "landscape",
-      "thumb": "selected/thumbs/JuliaPoly2Exp1_160374.jpg"
+      "thumb": "selected/thumbs/JuliaPoly4_105315.jpg"
     },
     {
-      "id": "837423",
-      "name": "NewtonPoly6_837423",
-      "title": "Newton Fractal Map in Red and Green",
+      "id": "106826",
+      "name": "JuliaExp2Sym1_Poly4Sym1_106826",
+      "title": "Julia Set Fractal Map in Black and Purple",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaExp2Sym1_Poly4Sym1_106826.jpg"
+    },
+    {
+      "id": "108451",
+      "name": "ManLP4Exp1_B0_108451",
+      "title": "Mandelbrot Fractal Map in Black and Crimson",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManLP4Exp1_B0_108451.jpg"
+    },
+    {
+      "id": "111949",
+      "name": "NewtonLE1_LP3_111949",
+      "title": "Newton Fractal Map in Red and Amber",
       "type": "Newton",
       "orientation": "landscape",
-      "thumb": "selected/thumbs/NewtonPoly6_837423.jpg"
+      "thumb": "selected/thumbs/NewtonLE1_LP3_111949.jpg"
+    },
+    {
+      "id": "117221",
+      "name": "ManPoly2_LE4_C1_117221",
+      "title": "Mandelbrot Fractal Map in Black and Cobalt",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly2_LE4_C1_117221.jpg"
+    },
+    {
+      "id": "117754",
+      "name": "NewtonLE3_Poly3_117754",
+      "title": "Newton Fractal Map in White To Grey and Red",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonLE3_Poly3_117754.jpg"
+    },
+    {
+      "id": "117796",
+      "name": "ManLP2_LE2_A2_117796",
+      "title": "Mandelbrot Fractal Map in Black and Olive",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManLP2_LE2_A2_117796.jpg"
+    },
+    {
+      "id": "120302",
+      "name": "JuliaPoly4Sym1Exp2Sym1_120302",
+      "title": "Julia Set Fractal Map in White and Grey",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaPoly4Sym1Exp2Sym1_120302.jpg"
+    },
+    {
+      "id": "121152",
+      "name": "ManPoly6_A4_121152",
+      "title": "Mandelbrot Fractal Map in White To Grey and Pink",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly6_A4_121152.jpg"
+    },
+    {
+      "id": "123093",
+      "name": "ManExp1Sym1_Poly7Sym1_A3_123093",
+      "title": "Mandelbrot Fractal Map in Black and Blue",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManExp1Sym1_Poly7Sym1_A3_123093.jpg"
+    },
+    {
+      "id": "124681",
+      "name": "ManPoly2_LE1_A2_124681",
+      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly2_LE1_A2_124681.jpg"
+    },
+    {
+      "id": "126063",
+      "name": "ManPoly6Sym1_A0_126063",
+      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly6Sym1_A0_126063.jpg"
+    },
+    {
+      "id": "126647",
+      "name": "ManPoly6xExp4_A4_126647",
+      "title": "Mandelbrot Fractal Map in White To Grey and Sea Green",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly6xExp4_A4_126647.jpg"
+    },
+    {
+      "id": "136824",
+      "name": "NewtonLE1_Poly2_136824",
+      "title": "Newton Fractal Map in Rose and Indigo",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonLE1_Poly2_136824.jpg"
+    },
+    {
+      "id": "146224",
+      "name": "JuliaExp3Sym1_Poly5Sym1_146224",
+      "title": "Julia Set Fractal Map in Black and Purple",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaExp3Sym1_Poly5Sym1_146224.jpg"
+    },
+    {
+      "id": "146314",
+      "name": "JuliaPoly7Sym1_Exp2Sym1_146314",
+      "title": "Julia Set Fractal Map in White and Black",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaPoly7Sym1_Exp2Sym1_146314.jpg"
+    },
+    {
+      "id": "147700",
+      "name": "JuliaPoly7xExp4_147700",
+      "title": "Julia Set Fractal Map in White and Purple",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaPoly7xExp4_147700.jpg"
+    },
+    {
+      "id": "150571",
+      "name": "JuliaPoly5xExp2_150571",
+      "title": "Julia Set Fractal Map in Grey and Green",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaPoly5xExp2_150571.jpg"
+    },
+    {
+      "id": "150774",
+      "name": "ManPoly2_Exp2_B1_150774",
+      "title": "Mandelbrot Fractal Map in Green and Black",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly2_Exp2_B1_150774.jpg"
+    },
+    {
+      "id": "155981",
+      "name": "ManExp1_Poly2_A2_155981",
+      "title": "Mandelbrot Fractal Map in Black",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManExp1_Poly2_A2_155981.jpg"
+    },
+    {
+      "id": "163613",
+      "name": "NewtonLP2xExp2_163613",
+      "title": "Newton Fractal Map in Red and Red-Orange",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonLP2xExp2_163613.jpg"
+    },
+    {
+      "id": "165763",
+      "name": "JuliaPoly5_LE2_165763",
+      "title": "Julia Set Fractal Map in Grey and White",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaPoly5_LE2_165763.jpg"
+    },
+    {
+      "id": "166370",
+      "name": "NewtonLE1_Poly5_166370",
+      "title": "Newton Fractal Map in Lavender and Crimson",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonLE1_Poly5_166370.jpg"
+    },
+    {
+      "id": "168292",
+      "name": "NewtonPoly5Exp3_168292",
+      "title": "Newton Fractal Map in Gold and Orange",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonPoly5Exp3_168292.jpg"
+    },
+    {
+      "id": "168903",
+      "name": "ManLP3LE2_B1_168903",
+      "title": "Mandelbrot Fractal Map in Sea Green and Cyan",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManLP3LE2_B1_168903.jpg"
+    },
+    {
+      "id": "173276",
+      "name": "ManLP2LE4_C3_173276",
+      "title": "Mandelbrot Fractal Map in Cyan and Turquoise",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManLP2LE4_C3_173276.jpg"
+    },
+    {
+      "id": "176298",
+      "name": "NewtonLE2_Poly7_176298",
+      "title": "Newton Fractal Map in White To Grey and Sea Green",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonLE2_Poly7_176298.jpg"
+    },
+    {
+      "id": "176492",
+      "name": "JuliaPoly7xExp4_176492",
+      "title": "Julia Set Fractal Map in Grey and Dark Red",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaPoly7xExp4_176492.jpg"
+    },
+    {
+      "id": "182095",
+      "name": "NewtonLP2Sym1xExp1Sym1_182095",
+      "title": "Newton Fractal Map in White and Red",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonLP2Sym1xExp1Sym1_182095.jpg"
+    },
+    {
+      "id": "189417",
+      "name": "JuliaPoly6xExp2_189417",
+      "title": "Julia Set Fractal Map in Grey and Dark Red",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaPoly6xExp2_189417.jpg"
+    },
+    {
+      "id": "189857",
+      "name": "NewtonExp2_Poly3_189857",
+      "title": "Newton Fractal Map in Violet and Green",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonExp2_Poly3_189857.jpg"
+    },
+    {
+      "id": "190051",
+      "name": "NewtonLE2_Poly3_190051",
+      "title": "Newton Fractal Map in Azure and White To Grey",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonLE2_Poly3_190051.jpg"
+    },
+    {
+      "id": "190361",
+      "name": "ManPoly2Exp4_B0_190361",
+      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly2Exp4_B0_190361.jpg"
+    },
+    {
+      "id": "191938",
+      "name": "JuliaPoly7xExp1_191938",
+      "title": "Julia Set Fractal Map in Purple and White",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaPoly7xExp1_191938.jpg"
+    },
+    {
+      "id": "192234",
+      "name": "NewtonLE1Sym1_Poly3Sym1_192234",
+      "title": "Newton Fractal Map in Lavender and Fuchsia",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonLE1Sym1_Poly3Sym1_192234.jpg"
+    },
+    {
+      "id": "196574",
+      "name": "NewtonPoly2_LE1_196574",
+      "title": "Newton Fractal Map in Cyan and Red",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonPoly2_LE1_196574.jpg"
+    },
+    {
+      "id": "196801",
+      "name": "ManPoly6_LE1_A4_196801",
+      "title": "Mandelbrot Fractal Map in White To Grey and Turquoise",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly6_LE1_A4_196801.jpg"
+    },
+    {
+      "id": "217088",
+      "name": "ManPoly6Sym1Exp1Sym1_A0_217088",
+      "title": "Mandelbrot Fractal Map in White To Grey and Sea Green",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly6Sym1Exp1Sym1_A0_217088.jpg"
+    },
+    {
+      "id": "217664",
+      "name": "ManPoly2_Exp2_B1_217664",
+      "title": "Mandelbrot Fractal Map in Black and Amber",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly2_Exp2_B1_217664.jpg"
+    },
+    {
+      "id": "221049",
+      "name": "ManPoly3LE1_B0_221049",
+      "title": "Mandelbrot Fractal Map in White To Grey and Bright Green",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly3LE1_B0_221049.jpg"
+    },
+    {
+      "id": "223478",
+      "name": "ManLP5xExp2_A4_223478",
+      "title": "Mandelbrot Fractal Map in Black and White To Grey",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManLP5xExp2_A4_223478.jpg"
+    },
+    {
+      "id": "223702",
+      "name": "JuliaExp2Sym1_Poly4Sym1_223702",
+      "title": "Julia Set Fractal Map in Black and Purple",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaExp2Sym1_Poly4Sym1_223702.jpg"
+    },
+    {
+      "id": "227209",
+      "name": "NewtonLE4Sym1_LP7Sym1_227209",
+      "title": "Newton Fractal Map in Red and Red-Orange",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonLE4Sym1_LP7Sym1_227209.jpg"
+    },
+    {
+      "id": "234366",
+      "name": "JuliaPoly2_LE4_234366",
+      "title": "Julia Set Fractal Map in Red and Dark Red",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaPoly2_LE4_234366.jpg"
+    },
+    {
+      "id": "242881",
+      "name": "ManPoly6xExp2_A0_242881",
+      "title": "Mandelbrot Fractal Map in White To Grey and Magenta",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly6xExp2_A0_242881.jpg"
+    },
+    {
+      "id": "243971",
+      "name": "JuliaPoly2Sym1Exp3Sym1_243971",
+      "title": "Julia Set Fractal Map in White and Black",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaPoly2Sym1Exp3Sym1_243971.jpg"
+    },
+    {
+      "id": "245509",
+      "name": "ManLP2_Exp2_C0_245509",
+      "title": "Mandelbrot Fractal Map in Black and Cyan",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManLP2_Exp2_C0_245509.jpg"
+    },
+    {
+      "id": "252967",
+      "name": "JuliaPoly5xExp1_252967",
+      "title": "Julia Set Fractal Map in Purple and White",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaPoly5xExp1_252967.jpg"
+    },
+    {
+      "id": "260023",
+      "name": "ManPoly7_LE2_B0_260023",
+      "title": "Mandelbrot Fractal Map in White To Grey and Magenta",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly7_LE2_B0_260023.jpg"
+    },
+    {
+      "id": "269493",
+      "name": "ManLP6Sym1_Exp3Sym1_B2_269493",
+      "title": "Mandelbrot Fractal Map in Black and White To Grey",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManLP6Sym1_Exp3Sym1_B2_269493.jpg"
+    },
+    {
+      "id": "277165",
+      "name": "ManExp4_Poly3_C0_277165",
+      "title": "Mandelbrot Fractal Map in Dark Magenta and Black",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManExp4_Poly3_C0_277165.jpg"
+    },
+    {
+      "id": "277601",
+      "name": "ManPoly7Sym1_A0_277601",
+      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly7Sym1_A0_277601.jpg"
+    },
+    {
+      "id": "283911",
+      "name": "JuliaLP6_Exp1_283911",
+      "title": "Julia Set Fractal Map in Black and White",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaLP6_Exp1_283911.jpg"
+    },
+    {
+      "id": "284853",
+      "name": "ManExp4_Poly3_A0_284853",
+      "title": "Mandelbrot Fractal Map in Cyan and Dark Green",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManExp4_Poly3_A0_284853.jpg"
+    },
+    {
+      "id": "297856",
+      "name": "NewtonPoly2Sym1xLE2Sym1_297856",
+      "title": "Newton Fractal Map in Red and Gold",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonPoly2Sym1xLE2Sym1_297856.jpg"
+    },
+    {
+      "id": "299067",
+      "name": "ManPoly3_LE2_B1_299067",
+      "title": "Mandelbrot Fractal Map in Bright Green and White To Grey",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly3_LE2_B1_299067.jpg"
+    },
+    {
+      "id": "332525",
+      "name": "NewtonLP4xExp3_332525",
+      "title": "Newton Fractal Map in Red and Amber",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonLP4xExp3_332525.jpg"
+    },
+    {
+      "id": "336902",
+      "name": "ManLP5xExp1_B0_336902",
+      "title": "Mandelbrot Fractal Map in Black and Cyan",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManLP5xExp1_B0_336902.jpg"
+    },
+    {
+      "id": "339529",
+      "name": "JuliaPoly7xExp4_339529",
+      "title": "Julia Set Fractal Map in White and Black",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaPoly7xExp4_339529.jpg"
+    },
+    {
+      "id": "356364",
+      "name": "NewtonLE2Sym1_LP3Sym1_356364",
+      "title": "Newton Fractal Map in Chartreuse and Red-Orange",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonLE2Sym1_LP3Sym1_356364.jpg"
+    },
+    {
+      "id": "367038",
+      "name": "JuliaPoly5xLE4_367038",
+      "title": "Julia Set Fractal Map in White and Dark Red",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaPoly5xLE4_367038.jpg"
+    },
+    {
+      "id": "369208",
+      "name": "ManLE4Sym1_Poly6Sym1_A2_369208",
+      "title": "Mandelbrot Fractal Map in Black and White To Grey",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManLE4Sym1_Poly6Sym1_A2_369208.jpg"
+    },
+    {
+      "id": "373826",
+      "name": "ManPoly7Exp1_A0_373826",
+      "title": "Mandelbrot Fractal Map in White To Grey and Yellow-Green",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly7Exp1_A0_373826.jpg"
+    },
+    {
+      "id": "375394",
+      "name": "NewtonLE4Sym1_LP6Sym1_375394",
+      "title": "Newton Fractal Map in Orange and Dark Gold",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonLE4Sym1_LP6Sym1_375394.jpg"
+    },
+    {
+      "id": "375781",
+      "name": "ManPoly5Exp1_A0_375781",
+      "title": "Mandelbrot Fractal Map in White To Grey and Amber",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly5Exp1_A0_375781.jpg"
+    },
+    {
+      "id": "377715",
+      "name": "NewtonPoly4_LE2_377715",
+      "title": "Newton Fractal Map in Violet and Chartreuse",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonPoly4_LE2_377715.jpg"
+    },
+    {
+      "id": "377829",
+      "name": "JuliaPoly2Sym1Exp4Sym1_377829",
+      "title": "Julia Set Fractal Map in White and Black",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaPoly2Sym1Exp4Sym1_377829.jpg"
+    },
+    {
+      "id": "381163",
+      "name": "JuliaPoly6Sym1_381163",
+      "title": "Julia Set Fractal Map in White and Black",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaPoly6Sym1_381163.jpg"
+    },
+    {
+      "id": "389813",
+      "name": "JuliaExp2Sym1_Poly6Sym1_389813",
+      "title": "Julia Set Fractal Map in Black and Purple",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaExp2Sym1_Poly6Sym1_389813.jpg"
+    },
+    {
+      "id": "395247",
+      "name": "ManLP4xExp1_A0_395247",
+      "title": "Mandelbrot Fractal Map in Black and Violet",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManLP4xExp1_A0_395247.jpg"
+    },
+    {
+      "id": "395937",
+      "name": "NewtonPoly3LE3_395937",
+      "title": "Newton Fractal Map in Chartreuse and Red",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonPoly3LE3_395937.jpg"
+    },
+    {
+      "id": "397258",
+      "name": "ManLP5Exp3_A0_397258",
+      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManLP5Exp3_A0_397258.jpg"
+    },
+    {
+      "id": "399658",
+      "name": "ManPoly10Sym1_A10_399658",
+      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly10Sym1_A10_399658.jpg"
+    },
+    {
+      "id": "409061",
+      "name": "ManPoly6Sym1_A2_409061",
+      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly6Sym1_A2_409061.jpg"
+    },
+    {
+      "id": "410014",
+      "name": "ManLP4xExp2_A2_410014",
+      "title": "Mandelbrot Fractal Map in White To Grey and Lime",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManLP4xExp2_A2_410014.jpg"
+    },
+    {
+      "id": "415429",
+      "name": "ManPoly5Sym1_LE4Sym1_A4_415429",
+      "title": "Mandelbrot Fractal Map in Black and White To Grey",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly5Sym1_LE4Sym1_A4_415429.jpg"
+    },
+    {
+      "id": "415685",
+      "name": "ManPoly11_A11_415685",
+      "title": "Mandelbrot Fractal Map in White To Grey and Pink",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly11_A11_415685.jpg"
+    },
+    {
+      "id": "424780",
+      "name": "NewtonLP5Sym1xExp2Sym1_424780",
+      "title": "Newton Fractal Map in Purple and White To Grey",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonLP5Sym1xExp2Sym1_424780.jpg"
+    },
+    {
+      "id": "427220",
+      "name": "ManPoly6Exp2_A3_427220",
+      "title": "Mandelbrot Fractal Map in White To Grey and Turquoise",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly6Exp2_A3_427220.jpg"
+    },
+    {
+      "id": "443149",
+      "name": "ManExp1Sym1_LP6Sym1_C0_443149",
+      "title": "Mandelbrot Fractal Map in Black and Dark Green",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManExp1Sym1_LP6Sym1_C0_443149.jpg"
+    },
+    {
+      "id": "444356",
+      "name": "NewtonExp3_LP8_444356",
+      "title": "Newton Fractal Map in Red and Dark Red",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonExp3_LP8_444356.jpg"
+    },
+    {
+      "id": "447852",
+      "name": "ManPoly5Sym1xExp3Sym1_B1_447852",
+      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly5Sym1xExp3Sym1_B1_447852.jpg"
+    },
+    {
+      "id": "450769",
+      "name": "JuliaPoly4_450769",
+      "title": "Julia Set Fractal Map in White and Grey",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaPoly4_450769.jpg"
+    },
+    {
+      "id": "460759",
+      "name": "ManLE4_Poly8_C3_460759",
+      "title": "Mandelbrot Fractal Map in Black and Gold",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManLE4_Poly8_C3_460759.jpg"
+    },
+    {
+      "id": "462234",
+      "name": "NewtonLE1Sym1_Poly5Sym1_462234",
+      "title": "Newton Fractal Map in Lavender and Crimson",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonLE1Sym1_Poly5Sym1_462234.jpg"
+    },
+    {
+      "id": "464931",
+      "name": "ManLP4Exp1_A1_464931",
+      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManLP4Exp1_A1_464931.jpg"
+    },
+    {
+      "id": "473768",
+      "name": "ManExp2_LP3_C1_473768",
+      "title": "Mandelbrot Fractal Map in Black and Dark Blue",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManExp2_LP3_C1_473768.jpg"
+    },
+    {
+      "id": "484992",
+      "name": "ManPoly6xExp3_B1_484992",
+      "title": "Mandelbrot Fractal Map in White To Grey and Purple",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly6xExp3_B1_484992.jpg"
+    },
+    {
+      "id": "485774",
+      "name": "NewtonLP6xExp2_485774",
+      "title": "Newton Fractal Map in Sea Green and Turquoise",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonLP6xExp2_485774.jpg"
+    },
+    {
+      "id": "489765",
+      "name": "ManLP4Sym1LE1Sym1_B0_489765",
+      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManLP4Sym1LE1Sym1_B0_489765.jpg"
+    },
+    {
+      "id": "505667",
+      "name": "ManExp1Sym1_Poly4Sym1_A4_505667",
+      "title": "Mandelbrot Fractal Map in Black and Blue",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManExp1Sym1_Poly4Sym1_A4_505667.jpg"
+    },
+    {
+      "id": "507148",
+      "name": "JuliaPoly8_LE1_507148",
+      "title": "Julia Set Fractal Map in White and Grey",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaPoly8_LE1_507148.jpg"
+    },
+    {
+      "id": "507501",
+      "name": "ManLP3Sym1LE3Sym1_A3_507501",
+      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManLP3Sym1LE3Sym1_A3_507501.jpg"
+    },
+    {
+      "id": "512818",
+      "name": "ManLP5Sym1_Exp3Sym1_A5_512818",
+      "title": "Mandelbrot Fractal Map in Black and White To Grey",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManLP5Sym1_Exp3Sym1_A5_512818.jpg"
+    },
+    {
+      "id": "515693",
+      "name": "NewtonLE4_Poly6_515693",
+      "title": "Newton Fractal Map in White To Grey and Bright Green",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonLE4_Poly6_515693.jpg"
+    },
+    {
+      "id": "518138",
+      "name": "ManPoly7Sym1_LE1Sym1_A1_518138",
+      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly7Sym1_LE1Sym1_A1_518138.jpg"
+    },
+    {
+      "id": "518280",
+      "name": "ManLP5LE1_A2_518280",
+      "title": "Mandelbrot Fractal Map in Cyan and Turquoise",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManLP5LE1_A2_518280.jpg"
+    },
+    {
+      "id": "524687",
+      "name": "ManPoly2Sym1Exp4Sym1_C2_524687",
+      "title": "Mandelbrot Fractal Map in Violet and White To Grey",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly2Sym1Exp4Sym1_C2_524687.jpg"
+    },
+    {
+      "id": "528830",
+      "name": "JuliaLE3_Poly8_528830",
+      "title": "Julia Set Fractal Map in Black and Purple",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaLE3_Poly8_528830.jpg"
+    },
+    {
+      "id": "529577",
+      "name": "ManLP3Exp1_A1_529577",
+      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManLP3Exp1_A1_529577.jpg"
+    },
+    {
+      "id": "529825",
+      "name": "JuliaLP6Sym1_Exp1Sym1_529825",
+      "title": "Julia Set Fractal Map in Black and White",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaLP6Sym1_Exp1Sym1_529825.jpg"
+    },
+    {
+      "id": "531057",
+      "name": "NewtonLP2Sym1_Exp1Sym1_531057",
+      "title": "Newton Fractal Map in White To Grey and Cyan",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonLP2Sym1_Exp1Sym1_531057.jpg"
+    },
+    {
+      "id": "541500",
+      "name": "NewtonExp3_LP7_541500",
+      "title": "Newton Fractal Map in Red and Dark Red",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonExp3_LP7_541500.jpg"
+    },
+    {
+      "id": "542594",
+      "name": "ManLP5Exp1_C0_542594",
+      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManLP5Exp1_C0_542594.jpg"
+    },
+    {
+      "id": "556560",
+      "name": "NewtonPoly2Sym1xLE1Sym1_556560",
+      "title": "Newton Fractal Map in Red-Orange and Red",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonPoly2Sym1xLE1Sym1_556560.jpg"
+    },
+    {
+      "id": "559062",
+      "name": "NewtonLE3_LP8_559062",
+      "title": "Newton Fractal Map in Black and Red",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonLE3_LP8_559062.jpg"
+    },
+    {
+      "id": "564489",
+      "name": "ManPoly2Sym1xLE4Sym1_B2_564489",
+      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly2Sym1xLE4Sym1_B2_564489.jpg"
+    },
+    {
+      "id": "568737",
+      "name": "ManPoly5_LE1_C0_568737",
+      "title": "Mandelbrot Fractal Map in White To Grey and Azure",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly5_LE1_C0_568737.jpg"
+    },
+    {
+      "id": "569402",
+      "name": "JuliaExp3_Poly2_569402",
+      "title": "Julia Set Fractal Map in Black and Red",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaExp3_Poly2_569402.jpg"
+    },
+    {
+      "id": "581507",
+      "name": "JuliaExp3Sym1_Poly3Sym1_581507",
+      "title": "Julia Set Fractal Map in Black and Purple",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaExp3Sym1_Poly3Sym1_581507.jpg"
+    },
+    {
+      "id": "585738",
+      "name": "ManPoly4xExp3_B2_585738",
+      "title": "Mandelbrot Fractal Map in Gold and Black",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly4xExp3_B2_585738.jpg"
+    },
+    {
+      "id": "587696",
+      "name": "ManLP2_Exp4_B1_587696",
+      "title": "Mandelbrot Fractal Map in Black and Crimson",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManLP2_Exp4_B1_587696.jpg"
+    },
+    {
+      "id": "587903",
+      "name": "ManPoly4_LE1_A0_587903",
+      "title": "Mandelbrot Fractal Map in White To Grey and Rose",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly4_LE1_A0_587903.jpg"
+    },
+    {
+      "id": "596044",
+      "name": "NewtonLE1Sym1_LP4Sym1_596044",
+      "title": "Newton Fractal Map in Black and Blue",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonLE1Sym1_LP4Sym1_596044.jpg"
+    },
+    {
+      "id": "603174",
+      "name": "NewtonLE1Sym1_LP4Sym1_603174",
+      "title": "Newton Fractal Map in Red and Gold",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonLE1Sym1_LP4Sym1_603174.jpg"
+    },
+    {
+      "id": "616909",
+      "name": "ManPoly2_LE2_C0_616909",
+      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly2_LE2_C0_616909.jpg"
+    },
+    {
+      "id": "622688",
+      "name": "ManPoly4Sym1xExp4Sym1_B0_622688",
+      "title": "Mandelbrot Fractal Map in Black and White To Grey",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly4Sym1xExp4Sym1_B0_622688.jpg"
+    },
+    {
+      "id": "622930",
+      "name": "JuliaPoly4_Exp1_622930",
+      "title": "Julia Set Fractal Map in Grey and White",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaPoly4_Exp1_622930.jpg"
+    },
+    {
+      "id": "639007",
+      "name": "NewtonLE1_LP8_639007",
+      "title": "Newton Fractal Map in Yellow-Green and Yellow",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonLE1_LP8_639007.jpg"
+    },
+    {
+      "id": "642959",
+      "name": "ManPoly3_LE2_C0_642959",
+      "title": "Mandelbrot Fractal Map in White To Grey and Azure",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly3_LE2_C0_642959.jpg"
+    },
+    {
+      "id": "646144",
+      "name": "ManPoly2_Exp2_A0_646144",
+      "title": "Mandelbrot Fractal Map in Black and White To Grey",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly2_Exp2_A0_646144.jpg"
+    },
+    {
+      "id": "646597",
+      "name": "ManLP5Sym1_Exp2Sym1_C1_646597",
+      "title": "Mandelbrot Fractal Map in Black and Indigo",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManLP5Sym1_Exp2Sym1_C1_646597.jpg"
+    },
+    {
+      "id": "653571",
+      "name": "NewtonExp2_Poly2_653571",
+      "title": "Newton Fractal Map in Dark Red and Dark Gold",
+      "type": "Newton",
+      "orientation": "portrait",
+      "thumb": "selected/thumbs/NewtonExp2_Poly2_653571.jpg"
+    },
+    {
+      "id": "656858",
+      "name": "JuliaPoly3Sym1Exp3Sym1_656858",
+      "title": "Julia Set Fractal Map in White and Black",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaPoly3Sym1Exp3Sym1_656858.jpg"
+    },
+    {
+      "id": "662729",
+      "name": "NewtonLP6xExp2_662729",
+      "title": "Newton Fractal Map in Gold and Red",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonLP6xExp2_662729.jpg"
+    },
+    {
+      "id": "673858",
+      "name": "ManPoly7_LE2_A5_673858",
+      "title": "Mandelbrot Fractal Map in White To Grey and Magenta",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly7_LE2_A5_673858.jpg"
+    },
+    {
+      "id": "676941",
+      "name": "JuliaPoly10_676941",
+      "title": "Julia Set Fractal Map in White and Red",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaPoly10_676941.jpg"
+    },
+    {
+      "id": "677458",
+      "name": "ManPoly6_LE4_A2_677458",
+      "title": "Mandelbrot Fractal Map in White To Grey and Rose",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly6_LE4_A2_677458.jpg"
+    },
+    {
+      "id": "681396",
+      "name": "ManPoly2Sym1Exp1Sym1_A2_681396",
+      "title": "Mandelbrot Fractal Map in White To Grey and Lime",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly2Sym1Exp1Sym1_A2_681396.jpg"
+    },
+    {
+      "id": "687269",
+      "name": "ManExp3_Poly3_B2_687269",
+      "title": "Mandelbrot Fractal Map in Black and Dark Blue",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManExp3_Poly3_B2_687269.jpg"
+    },
+    {
+      "id": "690588",
+      "name": "ManPoly6_LE3_C0_690588",
+      "title": "Mandelbrot Fractal Map in White To Grey and Magenta",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly6_LE3_C0_690588.jpg"
+    },
+    {
+      "id": "726558",
+      "name": "NewtonLE1_Poly8_726558",
+      "title": "Newton Fractal Map in Grey and Dark Green",
+      "type": "Newton",
+      "orientation": "portrait",
+      "thumb": "selected/thumbs/NewtonLE1_Poly8_726558.jpg"
+    },
+    {
+      "id": "740699",
+      "name": "NewtonExp2_Poly2_740699",
+      "title": "Newton Fractal Map in Amber and Red",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonExp2_Poly2_740699.jpg"
+    },
+    {
+      "id": "745194",
+      "name": "JuliaLE4_Poly3_745194",
+      "title": "Julia Set Fractal Map in Black and Dark Red",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaLE4_Poly3_745194.jpg"
+    },
+    {
+      "id": "750910",
+      "name": "ManExp4_Poly2_B2_750910",
+      "title": "Mandelbrot Fractal Map in White and Grey",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManExp4_Poly2_B2_750910.jpg"
+    },
+    {
+      "id": "753459",
+      "name": "ManPoly2_Exp2_A1_753459",
+      "title": "Mandelbrot Fractal Map in Black and White To Grey",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly2_Exp2_A1_753459.jpg"
+    },
+    {
+      "id": "754011",
+      "name": "ManLP2Sym1Exp2Sym1_C1_754011",
+      "title": "Mandelbrot Fractal Map in Black and White To Grey",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManLP2Sym1Exp2Sym1_C1_754011.jpg"
+    },
+    {
+      "id": "755165",
+      "name": "JuliaPoly8Sym1Exp4Sym1_755165",
+      "title": "Julia Set Fractal Map in Black and Grey",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaPoly8Sym1Exp4Sym1_755165.jpg"
+    },
+    {
+      "id": "756937",
+      "name": "ManLE3_Poly2_A2_756937",
+      "title": "Mandelbrot Fractal Map in Black and Indigo",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManLE3_Poly2_A2_756937.jpg"
+    },
+    {
+      "id": "768926",
+      "name": "ManLP2Sym1Exp2Sym1_A2_768926",
+      "title": "Mandelbrot Fractal Map in Black and White To Grey",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManLP2Sym1Exp2Sym1_A2_768926.jpg"
+    },
+    {
+      "id": "769519",
+      "name": "ManPoly5xExp3_A0_769519",
+      "title": "Mandelbrot Fractal Map in White To Grey and Sea Green",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly5xExp3_A0_769519.jpg"
+    },
+    {
+      "id": "771866",
+      "name": "ManLP7_Exp2_A2_771866",
+      "title": "Mandelbrot Fractal Map in Black",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManLP7_Exp2_A2_771866.jpg"
+    },
+    {
+      "id": "772689",
+      "name": "ManExp2_LP3_B0_772689",
+      "title": "Mandelbrot Fractal Map in Black and Grey",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManExp2_LP3_B0_772689.jpg"
+    },
+    {
+      "id": "774323",
+      "name": "JuliaPoly8Sym1Exp3Sym1_774323",
+      "title": "Julia Set Fractal Map in White and Black",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaPoly8Sym1Exp3Sym1_774323.jpg"
+    },
+    {
+      "id": "776206",
+      "name": "ManPoly2Exp4_A0_776206",
+      "title": "Mandelbrot Fractal Map in White To Grey and Fuchsia",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly2Exp4_A0_776206.jpg"
+    },
+    {
+      "id": "780796",
+      "name": "ManPoly4Sym1xExp4Sym1_B0_780796",
+      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly4Sym1xExp4Sym1_B0_780796.jpg"
+    },
+    {
+      "id": "781499",
+      "name": "ManPoly2_LE2_B1_781499",
+      "title": "Mandelbrot Fractal Map in White To Grey and Indigo",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly2_LE2_B1_781499.jpg"
+    },
+    {
+      "id": "782724",
+      "name": "ManPoly2Sym1Exp3Sym1_A1_782724",
+      "title": "Mandelbrot Fractal Map in White To Grey and Red",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly2Sym1Exp3Sym1_A1_782724.jpg"
+    },
+    {
+      "id": "786669",
+      "name": "ManPoly2Sym1xExp2Sym1_C0_786669",
+      "title": "Mandelbrot Fractal Map in Black and White To Grey",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly2Sym1xExp2Sym1_C0_786669.jpg"
+    },
+    {
+      "id": "796590",
+      "name": "JuliaPoly6xExp1_796590",
+      "title": "Julia Set Fractal Map in Purple and White",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaPoly6xExp1_796590.jpg"
+    },
+    {
+      "id": "815544",
+      "name": "ManPoly7Sym1_LE1Sym1_A4_815544",
+      "title": "Mandelbrot Fractal Map in Black and White To Grey",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly7Sym1_LE1Sym1_A4_815544.jpg"
+    },
+    {
+      "id": "815904",
+      "name": "ManPoly3LE1_B0_815904",
+      "title": "Mandelbrot Fractal Map in White To Grey and Yellow",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly3LE1_B0_815904.jpg"
+    },
+    {
+      "id": "818806",
+      "name": "NewtonLE4_Poly3_818806",
+      "title": "Newton Fractal Map in White To Grey and Bright Green",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonLE4_Poly3_818806.jpg"
+    },
+    {
+      "id": "827982",
+      "name": "ManExp2Sym1_Poly5Sym1_A0_827982",
+      "title": "Mandelbrot Fractal Map in Black and Dark Red",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManExp2Sym1_Poly5Sym1_A0_827982.jpg"
+    },
+    {
+      "id": "829361",
+      "name": "ManLE4_Poly6_A2_829361",
+      "title": "Mandelbrot Fractal Map in Black and Gold",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManLE4_Poly6_A2_829361.jpg"
+    },
+    {
+      "id": "835977",
+      "name": "ManPoly5Exp1_A0_835977",
+      "title": "Mandelbrot Fractal Map in White To Grey and Emerald",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly5Exp1_A0_835977.jpg"
+    },
+    {
+      "id": "842442",
+      "name": "ManPoly7Sym1_A0_842442",
+      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly7Sym1_A0_842442.jpg"
+    },
+    {
+      "id": "861181",
+      "name": "JuliaExp3_Poly4_861181",
+      "title": "Julia Set Fractal Map in Black and Red",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaExp3_Poly4_861181.jpg"
+    },
+    {
+      "id": "869426",
+      "name": "ManPoly10_A1_869426",
+      "title": "Mandelbrot Fractal Map in White To Grey and Sea Green",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly10_A1_869426.jpg"
+    },
+    {
+      "id": "870797",
+      "name": "ManPoly7Sym1_A5_870797",
+      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly7Sym1_A5_870797.jpg"
+    },
+    {
+      "id": "871725",
+      "name": "JuliaLP6_Exp2_871725",
+      "title": "Julia Set Fractal Map in Black and White",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaLP6_Exp2_871725.jpg"
+    },
+    {
+      "id": "882703",
+      "name": "ManLP6Sym1xExp2Sym1_A3_882703",
+      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManLP6Sym1xExp2Sym1_A3_882703.jpg"
+    },
+    {
+      "id": "883269",
+      "name": "ManPoly2Sym1xLE3Sym1_A2_883269",
+      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly2Sym1xLE3Sym1_A2_883269.jpg"
+    },
+    {
+      "id": "884924",
+      "name": "ManLP4Exp1_A2_884924",
+      "title": "Mandelbrot Fractal Map in Black and Amber",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManLP4Exp1_A2_884924.jpg"
+    },
+    {
+      "id": "886421",
+      "name": "ManPoly7_LE2_A7_886421",
+      "title": "Mandelbrot Fractal Map in White To Grey and Lime",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly7_LE2_A7_886421.jpg"
+    },
+    {
+      "id": "886938",
+      "name": "NewtonPoly6Sym1Exp1Sym1_886938",
+      "title": "Newton Fractal Map in Orange and Bright Green",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonPoly6Sym1Exp1Sym1_886938.jpg"
+    },
+    {
+      "id": "887807",
+      "name": "NewtonLE1_Poly8_887807",
+      "title": "Newton Fractal Map in White To Grey and Red",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonLE1_Poly8_887807.jpg"
+    },
+    {
+      "id": "905274",
+      "name": "ManLP4Exp3_A2_905274",
+      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManLP4Exp3_A2_905274.jpg"
+    },
+    {
+      "id": "908992",
+      "name": "JuliaPoly6Sym1Exp2Sym1_908992",
+      "title": "Julia Set Fractal Map in White and Grey",
+      "type": "Julia",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/JuliaPoly6Sym1Exp2Sym1_908992.jpg"
+    },
+    {
+      "id": "912085",
+      "name": "NewtonLP4xExp4_912085",
+      "title": "Newton Fractal Map in Red and Amber",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonLP4xExp4_912085.jpg"
+    },
+    {
+      "id": "912698",
+      "name": "NewtonLE1_LP4_912698",
+      "title": "Newton Fractal Map in Purple and Red",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonLE1_LP4_912698.jpg"
+    },
+    {
+      "id": "920117",
+      "name": "ManExp2_Poly2_A2_920117",
+      "title": "Mandelbrot Fractal Map in Black and Dark Magenta",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManExp2_Poly2_A2_920117.jpg"
+    },
+    {
+      "id": "921245",
+      "name": "ManPoly4Sym1Exp4Sym1_A1_921245",
+      "title": "Mandelbrot Fractal Map in White To Grey and Red",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly4Sym1Exp4Sym1_A1_921245.jpg"
+    },
+    {
+      "id": "926312",
+      "name": "ManExp1Sym1_LP7Sym1_A0_926312",
+      "title": "Mandelbrot Fractal Map in Black",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManExp1Sym1_LP7Sym1_A0_926312.jpg"
+    },
+    {
+      "id": "935715",
+      "name": "ManPoly2Exp4_C3_935715",
+      "title": "Mandelbrot Fractal Map in White To Grey and Pink",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManPoly2Exp4_C3_935715.jpg"
+    },
+    {
+      "id": "939704",
+      "name": "NewtonLE3_LP7_939704",
+      "title": "Newton Fractal Map in Lime and Red",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonLE3_LP7_939704.jpg"
+    },
+    {
+      "id": "944494",
+      "name": "NewtonLE1_LP5_944494",
+      "title": "Newton Fractal Map in Red and Amber",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonLE1_LP5_944494.jpg"
+    },
+    {
+      "id": "945703",
+      "name": "ManLE1Sym1_LP5Sym1_A0_945703",
+      "title": "Mandelbrot Fractal Map in White and Grey",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManLE1Sym1_LP5Sym1_A0_945703.jpg"
+    },
+    {
+      "id": "958028",
+      "name": "NewtonLE1_LP5_958028",
+      "title": "Newton Fractal Map in Red and Dark Red",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonLE1_LP5_958028.jpg"
+    },
+    {
+      "id": "965642",
+      "name": "NewtonLE1_Poly7_965642",
+      "title": "Newton Fractal Map in White To Grey and Lime",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonLE1_Poly7_965642.jpg"
+    },
+    {
+      "id": "972235",
+      "name": "ManLP5Exp2_C1_972235",
+      "title": "Mandelbrot Fractal Map in White To Grey and Black",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManLP5Exp2_C1_972235.jpg"
+    },
+    {
+      "id": "972713",
+      "name": "NewtonLE3_Poly2_972713",
+      "title": "Newton Fractal Map in Amber and Spring Green",
+      "type": "Newton",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/NewtonLE3_Poly2_972713.jpg"
+    },
+    {
+      "id": "977479",
+      "name": "ManLE4Sym1_Poly3Sym1_B3_977479",
+      "title": "Mandelbrot Fractal Map in Black and White To Grey",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManLE4Sym1_Poly3Sym1_B3_977479.jpg"
+    },
+    {
+      "id": "986450",
+      "name": "ManExp4Sym1_Poly2Sym1_B3_986450",
+      "title": "Mandelbrot Fractal Map in Black and White",
+      "type": "Mandelbrot",
+      "orientation": "landscape",
+      "thumb": "selected/thumbs/ManExp4Sym1_Poly2Sym1_B3_986450.jpg"
     }
   ]
 }
