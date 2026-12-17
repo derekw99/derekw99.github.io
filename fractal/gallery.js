@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   // Bump ASSET_VER (and the ?v= query on script/css in index.html) on every asset edit.
-  var ASSET_VER = "20261217040000";
+  var ASSET_VER = "20261217042000";
   var TYPES = {
     newton:     { name: "Newton",     anchor: "newton" },
     mandelbrot: { name: "Mandelbrot", anchor: "mandelbrot" },
@@ -45,6 +45,7 @@
   var sel = $("type"), funcSel = $("func"), mapId = $("mapid"), pos = $("pos"), favBtn = $("fav");
   var suggestBox = $("mapid-suggest"), mapNote = $("mapid-note"), posTotal = $("pos-total");
   var suggestItems = [], suggestIdx = -1, suggestGen = 0, allTypesPromise = null;
+  var mapIdLock = false, mapIdForceNext = false;
   var openDetails = false;
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) {
@@ -990,8 +991,7 @@
       if (normQuery(mapId.value) !== q) return;
       if (suggestIdx >= 0 && suggestItems[suggestIdx]) {
         var picked = suggestItems[suggestIdx].e;
-        hideSuggest();
-        openMap(picked);
+        revealMap(picked);
         return;
       }
       var hits = rankMatches(q);
@@ -1018,11 +1018,25 @@
         return;
       }
       if (!chosen) return;
-      hideSuggest();
-      openMap(chosen.e);
+      revealMap(chosen.e);
     };
     if (!allTypesLoaded()) ensureAllTypesOnce().then(run).catch(function () { run(); });
     else run();
+  }
+  function syncMapId(force) {
+    if (!mapId) return;
+    if (!force && mapIdLock && !mapIdForceNext) return;
+    mapIdForceNext = false;
+    var list = filtered();
+    var e = list.length ? list[cur.i] : null;
+    var next = e ? (mapNum(e) || e.id) : "";
+    if (mapId.value !== next) mapId.value = next;
+  }
+  function revealMap(e) {
+    mapIdForceNext = true;
+    hideSuggest();
+    openMap(e);
+    if (mapId && document.activeElement === mapId) mapId.select();
   }
   function syncPos(n) {
     if (!pos) return;
@@ -1030,6 +1044,7 @@
     pos.disabled = total < 1;
     if (document.activeElement !== pos) pos.value = total ? String(cur.i + 1) : "";
     if (posTotal) posTotal.textContent = "/ " + total;
+    syncMapId(false);
   }
   function commitPos() {
     if (!pos) return;
@@ -1074,7 +1089,16 @@
   $("slide-secs").addEventListener("change", function () { if (playing) scheduleAdvance(); });
   if (mapId) {
     mapId.addEventListener("input", refreshSuggest);
-    mapId.addEventListener("focus", refreshSuggest);
+    mapId.addEventListener("focus", function () {
+      mapIdLock = true;
+      setTimeout(function () { if (document.activeElement === mapId) mapId.select(); }, 0);
+    });
+    mapId.addEventListener("blur", function () {
+      mapIdLock = false;
+      hideSuggest();
+      sayMapNote("");
+      syncMapId(true);
+    });
     mapId.addEventListener("keydown", function (ev) {
       if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
         if (!suggestBox || suggestBox.hidden || !suggestItems.length) return;
@@ -1098,9 +1122,7 @@
       if (!n || n === suggestBox) return;
       var idx = parseInt(n.getAttribute("data-i"), 10);
       if (!suggestItems[idx]) return;
-      var picked = suggestItems[idx].e;
-      hideSuggest();
-      openMap(picked);
+      revealMap(suggestItems[idx].e);
     });
   }
   document.addEventListener("click", function (ev) {
