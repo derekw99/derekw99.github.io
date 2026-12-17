@@ -6,21 +6,28 @@
   <title>Selected — Fractal Maps</title>
   <meta name="description" content="Thumbnails of selected high-resolution Fractal Maps.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css?v=20261217181744">
-  <script defer src="selected.js?v=20261217181744"></script>
+  <link rel="stylesheet" href="style.css?v=20261217235000">
+  <script defer src="selected.js?v=20261217235000"></script>
+  <script defer src="selected-menu.js?v=20261217235000"></script>
 </head>
 <body class="gallery-page">
   <header class="top gallery-top">
     <div class="top-bar">
       <div class="brand">
-        <h1>Selected</h1>
-        <p class="byline by-nav">
+        <h1 id="sel-heading">Selected</h1>
+        <div class="byline by-nav">
           <a href="../">Home</a>
           &middot;
           <a href="./">Gallery</a>
           &middot;
           <a href="maps.html">What are these maps?</a>
-        </p>
+          &middot;
+          <span class="sel-menu" data-selected-menu>
+            <a class="sel-menu-fallback" href="selected.html">Selected</a>
+            <button type="button" class="sel-menu-btn" hidden aria-haspopup="true" aria-expanded="false" aria-controls="sel-menu-list">Selected <span aria-hidden="true">▾</span></button>
+            <ul id="sel-menu-list" class="sel-menu-list" role="menu" hidden></ul>
+          </span>
+        </div>
       </div>
       <div class="controls">
         <label class="field"><span>Type</span>

@@ -1,10 +1,11 @@
 (function () {
   "use strict";
   // Bump ASSET_VER (and the ?v= query in selected.html) when this file changes.
-  var ASSET_VER = "20261217181744";
+  var ASSET_VER = "20261217235000";
   var TYPE_ORDER = ["Newton", "Mandelbrot", "Julia"];
   var $ = function (id) { return document.getElementById(id); };
   var data = null;
+  var group = null;
   var byName = {};
   var byNum = {};
 
@@ -20,6 +21,50 @@
   function numKey(id) {
     var n = parseInt(id, 10);
     return isNaN(n) ? 0 : n;
+  }
+  function decode(raw) {
+    if (!raw) return "";
+    try { return decodeURIComponent(String(raw).replace(/\+/g, " ")); }
+    catch (e) { return String(raw); }
+  }
+  function requestedGroup() {
+    var search = /(?:^|[?&])group=([^&#]+)/.exec(location.search || "");
+    if (search) return decode(search[1]);
+    var hash = /(?:^|#|&)group=([^&/]+)/.exec(location.hash || "");
+    return hash ? decode(hash[1]) : "";
+  }
+  // Older lists have no groups and no item.group. Those are one HiRes folder.
+  function normalize(raw) {
+    var items = (raw && raw.items) ? raw.items.slice() : [];
+    var groups = raw && raw.groups;
+    if (!groups || !groups.length) {
+      groups = [{ id: "HiRes", label: "HiRes", count: items.length }];
+      items.forEach(function (it) { it.group = "HiRes"; });
+    } else {
+      var known = {};
+      groups.forEach(function (g) { if (g && g.id) known[g.id] = 1; });
+      var fallback = groups[0].id;
+      items.forEach(function (it) {
+        if (!it.group || !known[it.group]) it.group = fallback;
+      });
+      groups.forEach(function (g) {
+        if (typeof g.count !== "number") {
+          g.count = items.filter(function (it) { return it.group === g.id; }).length;
+        }
+      });
+    }
+    return {
+      generated: raw && raw.generated,
+      count: raw && typeof raw.count === "number" ? raw.count : items.length,
+      groups: groups,
+      items: items
+    };
+  }
+  function pickGroup(doc) {
+    var want = requestedGroup();
+    var groups = doc.groups || [];
+    for (var i = 0; i < groups.length; i++) if (groups[i].id === want) return groups[i];
+    return groups[0];
   }
 
   function indexLists(lists) {
@@ -51,7 +96,9 @@
     var items = (data && data.items) || [];
     var type = $("sel-type").value;
     var sort = $("sel-sort").value;
+    var gid = group && group.id;
     var out = items.filter(function (item) {
+      if (gid && item.group !== gid) return false;
       if (!type || type === "any") return true;
       return item.type === type;
     });
@@ -71,12 +118,18 @@
   }
 
   function render() {
-    var all = (data && data.items) || [];
+    var label = (group && (group.label || group.id)) || "Selected";
+    var heading = "Selected — " + label;
+    document.title = heading + " — Fractal Maps";
+    if ($("sel-heading")) $("sel-heading").textContent = heading;
+    var pool = (data && data.items || []).filter(function (item) {
+      return !group || item.group === group.id;
+    });
     var items = visibleItems();
     var count = $("sel-count");
-    count.textContent = items.length === all.length
-      ? String(items.length)
-      : items.length + " / " + all.length;
+    count.textContent = items.length === pool.length
+      ? String(pool.length)
+      : items.length + " / " + pool.length;
     var grid = $("sel-grid");
     if (!items.length) {
       grid.innerHTML = '<p class="err">No selected maps for this filter.</p>';
@@ -118,8 +171,8 @@
       loadJson("data/mandelbrot.json?v=" + ASSET_VER).catch(function () { return []; }),
       loadJson("data/julia.json?v=" + ASSET_VER).catch(function () { return []; })
     ]).then(function (parts) {
-      data = parts[0] || { items: [] };
-      if (!data.items) data.items = [];
+      data = normalize(parts[0] || { items: [] });
+      group = pickGroup(data);
       indexLists({ newton: parts[1], mandelbrot: parts[2], julia: parts[3] });
       render();
     }).catch(function (err) {
