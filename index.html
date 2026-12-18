@@ -14,6 +14,12 @@
     .card:hover, .card:focus-visible { border-color: var(--accent); outline: none; }
     .card h2 { margin: 0 0 6px; font-size: 22px; color: var(--accent); }
     .card p { margin: 0; color: var(--muted); }
+    .stores { background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+      padding: 20px 22px; box-shadow: var(--shadow); margin-top: 20px; }
+    .stores h2 { margin: 0 0 6px; font-size: 22px; color: var(--accent); }
+    .stores p { margin: 0 0 10px; color: var(--muted); }
+    .stores ul { margin: 0; padding-left: 20px; }
+    .stores li { margin: 6px 0; }
   </style>
 </head>
 <body>
@@ -56,7 +62,16 @@
         <h2>Options</h2>
         <p>Daily stock price history for TSLA, SPCX, NVDA and other tracked stocks, with splits and dividends; implied volatility from option prices to follow.</p>
       </a>
-</div>
+    </div>
+    <section class="stores" aria-labelledby="stores-heading">
+      <h2 id="stores-heading">Fractal Art Stores</h2>
+      <p>See all 25 algorithmic fractal artworks by Huangxin (Derek) Wang at these stores.</p>
+      <ul>
+        <li><strong>Fine Art America / Pixels:</strong> <a href="https://fineartamerica.com/profiles/huangxin-wang">Artist profile &amp; artworks</a> &middot; <a href="https://fineartamerica.com/profiles/huangxin-wang/shop">Shop</a></li>
+        <li><strong>ArtPal:</strong> <a href="https://www.artpal.com/huangxin-wang">Artist gallery</a></li>
+        <li><strong>Zazzle:</strong> <a href="https://www.zazzle.com/store/huangxinwangfractals">Storefront</a> &middot; <a href="https://www.zazzle.com/store/huangxinwangfractals/products">All products</a></li>
+      </ul>
+    </section>
   </main>
 </body>
 </html>
