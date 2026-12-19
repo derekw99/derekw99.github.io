@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   // Bump ASSET_VER (and the ?v= query in selected.html) when this file changes.
-  var ASSET_VER = "20261218202858";
+  var ASSET_VER = "20261218203255";
   var TYPE_ORDER = ["Newton", "Mandelbrot", "Julia"];
   var $ = function (id) { return document.getElementById(id); };
   var data = null;
