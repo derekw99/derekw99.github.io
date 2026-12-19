@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   // Bump ASSET_VER (and the ?v= query on script/css in index.html) on every asset edit.
-  var ASSET_VER = "20261218232238";
+  var ASSET_VER = "20261219180000";
   var TYPES = {
     newton:     { name: "Newton",     anchor: "newton" },
     mandelbrot: { name: "Mandelbrot", anchor: "mandelbrot" },
@@ -39,6 +39,12 @@
   FUNCS.forEach(function (f) { if (f.slug) SLUG[f.slug.toLowerCase()] = f.id; });
 
   var cache = {};
+  // Published Selected batches (Batch1, Batch2, ...). HiRes is the working
+  // folder, so it is never a Map type. Membership is by gallery file name.
+  var batchGroups = [];
+  var batchById = {};
+  var selectedReady = false;
+  var selectedPromise = null;
   var cur = { type: "newton", func: "any", i: 0 };
   var $ = function (id) { return document.getElementById(id); };
   var img = $("img"), desc = $("desc"), topFile = $("top-filename");
@@ -236,6 +242,7 @@
   function fillTypeLabel() {
     var opt = sel && sel.querySelector('option[value="favorites"]');
     if (opt) opt.textContent = "Favorites (" + favIds.length + ")";
+    fillBatchOptions();
     updateSaveButton();
   }
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
@@ -307,14 +314,134 @@
       saySaveNote("Could not save favorites.");
     }
   }
+  function looksLikeBatch(t) {
+    return /^Batch[A-Za-z0-9_-]*$/i.test(String(t || ""));
+  }
+  function isBatchType(t) {
+    return !!(t && batchById[t]);
+  }
+  function isCombinedView(t) {
+    return t === "favorites" || t === "any" || isBatchType(t) || looksLikeBatch(t);
+  }
+  function decodeParam(raw) {
+    if (!raw) return "";
+    try { return decodeURIComponent(String(raw).replace(/\+/g, " ")); }
+    catch (e) { return String(raw); }
+  }
+  function batchNatCmp(a, b) {
+    var as = String((a && (a.id || a.label)) || a || "");
+    var bs = String((b && (b.id || b.label)) || b || "");
+    var x = as.split(/(\d+)/).map(function (t, i) { return i % 2 ? parseInt(t, 10) : t.toLowerCase(); });
+    var y = bs.split(/(\d+)/).map(function (t, i) { return i % 2 ? parseInt(t, 10) : t.toLowerCase(); });
+    var n = Math.min(x.length, y.length);
+    for (var i = 0; i < n; i++) {
+      if (x[i] < y[i]) return -1;
+      if (x[i] > y[i]) return 1;
+    }
+    return x.length - y.length;
+  }
+  function isPublishedBatchGroup(g) {
+    var id = (g && (g.id || g.label)) || "";
+    if (!id || /^HiRes/i.test(id)) return false;
+    return /^Batch/i.test(id);
+  }
+  function canonicalType(t) {
+    if (!t) return "";
+    var raw = String(t);
+    if (raw === "favorites" || raw === "any" || TYPES[raw]) return raw;
+    var tl = raw.toLowerCase();
+    if (tl === "favorites" || tl === "any" || TYPES[tl]) return tl;
+    if (batchById[raw]) return raw;
+    for (var i = 0; i < batchGroups.length; i++) {
+      if (String(batchGroups[i].id).toLowerCase() === tl) return batchGroups[i].id;
+    }
+    // Keep a Batch* token until selected.json arrives so a shared URL can restore it.
+    if (!selectedReady && looksLikeBatch(raw)) return raw;
+    return "";
+  }
+  function fillBatchOptions() {
+    if (!sel) return;
+    var keep = sel.value;
+    Array.prototype.slice.call(sel.querySelectorAll("option[data-batch]")).forEach(function (o) {
+      if (o.parentNode) o.parentNode.removeChild(o);
+    });
+    batchGroups.forEach(function (g) {
+      var o = document.createElement("option");
+      o.value = g.id;
+      o.textContent = g.label || g.id;
+      o.setAttribute("data-batch", "1");
+      sel.appendChild(o);
+    });
+    if (keep) sel.value = keep;
+    if (sel.selectedIndex < 0 && cur.type) sel.value = cur.type;
+  }
+  function ingestSelected(data) {
+    var items = (data && data.items) || [];
+    var groups = data && data.groups;
+    if (!groups || !groups.length) groups = [];
+    var published = [];
+    groups.forEach(function (g) {
+      if (!isPublishedBatchGroup(g)) return;
+      var id = g.id || g.label;
+      var names = {};
+      items.forEach(function (it) {
+        if (!it || it.group !== id) return;
+        // Match the regular gallery file name. HiRes sale files are never used.
+        if (it.name) names[it.name] = 1;
+      });
+      published.push({ id: id, label: g.label || id, names: names });
+    });
+    published.sort(batchNatCmp);
+    batchGroups = published;
+    batchById = {};
+    published.forEach(function (g) { batchById[g.id] = g; });
+    selectedReady = true;
+    fillBatchOptions();
+  }
+  function fetchSelected() {
+    return fetch("selected/selected.json?v=" + ASSET_VER).then(function (r) {
+      if (!r.ok) throw new Error(String(r.status));
+      return r.json();
+    }).then(function (data) {
+      ingestSelected(data);
+    }).catch(function () {
+      selectedReady = true;
+      batchGroups = [];
+      batchById = {};
+    });
+  }
+  function ensureSelectedOnce() {
+    if (selectedReady) return Promise.resolve();
+    if (!selectedPromise) {
+      selectedPromise = fetchSelected().then(function () {
+        selectedPromise = null;
+      });
+    }
+    return selectedPromise;
+  }
+  function batchEntries(batchId) {
+    var batch = batchById[batchId];
+    if (!batch) return [];
+    var names = batch.names || {};
+    var seen = {}, out = [];
+    TYPE_ORDER.forEach(function (t) {
+      (cache[t] || []).forEach(function (e) {
+        if (!e || !e.id || seen[e.id]) return;
+        if (!names[e.id]) return;
+        seen[e.id] = 1;
+        out.push(e);
+      });
+    });
+    return out;
+  }
   function entryType(e) {
-    if (!e) return (cur.type === "favorites" || cur.type === "any") ? "newton" : cur.type;
+    if (!e) return isCombinedView(cur.type) ? "newton" : (TYPES[cur.type] ? cur.type : "newton");
     if (e._type && TYPES[e._type]) return e._type;
     var id = e.id || "";
     if (id.indexOf("Newton") === 0) return "newton";
     if (id.indexOf("Man") === 0) return "mandelbrot";
     if (id.indexOf("Julia") === 0) return "julia";
-    return (cur.type !== "favorites" && cur.type !== "any") ? cur.type : "newton";
+    return TYPES[cur.type] ? cur.type : "newton";
   }
   function rememberType(t, list) {
     (list || []).forEach(function (e) { e._type = t; });
@@ -343,11 +470,13 @@
   function sourceList() {
     if (cur.type === "favorites") return favoriteEntries();
     if (cur.type === "any") return anyEntries();
+    if (isBatchType(cur.type)) return batchEntries(cur.type);
     return cache[cur.type] || [];
   }
   function viewLabel() {
     if (cur.type === "any") return "Any";
     if (cur.type === "favorites") return "Favorites";
+    if (isBatchType(cur.type)) return (batchById[cur.type].label || cur.type);
     return (TYPES[cur.type] || TYPES.newton).name;
   }
   function filtered() {
@@ -437,8 +566,12 @@
 
   function searchWithoutId() {
     var parts = String(location.search || "").replace(/^\?/, "").split("&").filter(function (p) {
-      return p && p.slice(0, 3) !== "id=";
+      if (!p || p.slice(0, 3) === "id=") return false;
+      // Batch views also keep ?type= so a shared query URL restores the Map type.
+      if (p.slice(0, 5) === "type=" || p.slice(0, 8) === "maptype=") return false;
+      return true;
     });
+    if (isBatchType(cur.type)) parts.push("type=" + encodeURIComponent(cur.type));
     return parts.length ? "?" + parts.join("&") : "";
   }
   function setHash() {
@@ -527,14 +660,16 @@
   // ---- Slideshow across categories -------------------------------------
   // Slideshow order = the Map type dropdown order (Newton, Mandelbrot, Julia, Favorites).
   // Any is the combined view, so it is not a step in that loop. Favorites is skipped
-  // while it is empty. The function filter still applies in each category.
-  // While Any itself is selected, the slideshow stays inside that combined list.
+  // while it is empty. Published batches stay out of that loop so Newton still
+  // advances to Mandelbrot, Julia, then Favorites. The function filter still
+  // applies in each category. While Any or a batch is selected, the slideshow
+  // stays inside that combined list.
   function slideOrder() {
     var out = [];
     if (sel && sel.options) {
       for (var i = 0; i < sel.options.length; i++) {
         var v = sel.options[i].value;
-        if (v === "any") continue;
+        if (v === "any" || isBatchType(v) || looksLikeBatch(v)) continue;
         if (isType(v) && out.indexOf(v) < 0) out.push(v);
       }
     }
@@ -559,7 +694,7 @@
     return allTypesPromise;
   }
   function catList(t) {
-    var list = t === "favorites" ? favoriteEntries() : (cache[t] || []);
+    var list = t === "favorites" ? favoriteEntries() : (isBatchType(t) ? batchEntries(t) : (cache[t] || []));
     var f = funcMeta(cur.func);
     if (!f.key) return list;
     return list.filter(function (e) { return e.func_type === f.key; });
@@ -571,6 +706,7 @@
     });
   }
   function slideTotal() {
+    if (isBatchType(cur.type) || looksLikeBatch(cur.type)) return filtered().length;
     var n = 0;
     slideCategories().forEach(function (t) { n += catList(t).length; });
     return n;
@@ -578,10 +714,10 @@
   // The next slideshow step from the current position: {type, i} or null.
   function nextSlidePos() {
     var list = filtered();
-    // Any is one combined list. Advance inside it and wrap, instead of
-    // stepping into Newton and showing the same maps a second time.
-    if (cur.type === "any" && list.length >= 2) {
-      return { type: "any", i: (cur.i + 1) % list.length };
+    // Any and a published batch are combined lists. Advance inside them and wrap,
+    // instead of stepping into Newton and showing the same maps a second time.
+    if ((cur.type === "any" || isBatchType(cur.type) || looksLikeBatch(cur.type)) && list.length >= 2) {
+      return { type: cur.type, i: (cur.i + 1) % list.length };
     }
     var cats = slideCategories();
     if (!cats.length) return null;
@@ -818,7 +954,7 @@
   }
 
   function isType(t) {
-    return t === "favorites" || t === "any" || !!TYPES[t];
+    return t === "favorites" || t === "any" || !!TYPES[t] || isBatchType(t) || looksLikeBatch(t);
   }
   function fetchType(t) {
     return fetch("data/" + t + ".json?v=" + ASSET_VER).then(function (r) {
@@ -830,10 +966,25 @@
       cache[t] = d;
     });
   }
+  function resolveType(type) {
+    var canon = canonicalType(type);
+    if (canon && (TYPES[canon] || canon === "favorites" || canon === "any" || isBatchType(canon))) return canon;
+    if (looksLikeBatch(type) && !selectedReady) return type;
+    return "newton";
+  }
   function load(type, func, idx, preferId) {
-    cur.type = isType(type) ? type : "newton";
+    if ((looksLikeBatch(type) || !selectedReady) && !selectedReady) {
+      if (posTotal) posTotal.textContent = "Loading\u2026";
+      ensureSelectedOnce().then(function () { load(type, func, idx, preferId); }).catch(function () {
+        load(type, func, idx, preferId);
+      });
+      return;
+    }
+    cur.type = resolveType(type);
     cur.func = funcMeta(func).id;
+    fillBatchOptions();
     sel.value = cur.type;
+    if (sel.selectedIndex < 0) { cur.type = "newton"; sel.value = "newton"; }
     var apply = function () {
       // Drop stale ids only once every map list is in memory, so a
       // not-yet-loaded type cannot look like a deleted map.
@@ -861,7 +1012,7 @@
       }
       render();
     };
-    var needed = (cur.type === "favorites" || cur.type === "any") ? TYPE_ORDER.slice() : [cur.type];
+    var needed = (cur.type === "favorites" || cur.type === "any" || isBatchType(cur.type)) ? TYPE_ORDER.slice() : [cur.type];
     var missing = needed.filter(function (t) { return !cache[t]; });
     if (!missing.length) return apply();
     if (posTotal) posTotal.textContent = "Loading\u2026";
@@ -872,15 +1023,32 @@
     });
   }
 
-  function fromHash() {
-    var m = /^#(newton|mandelbrot|julia|favorites|any)(?:\/([A-Za-z][A-Za-z0-9]*))?(?:\/(\d+))?$/.exec(location.hash);
-    if (!m) return { type: "newton", func: "any", i: 0 };
-    var func = "any", rest = m[2], idx = m[3];
+  function requestedQueryType() {
+    var search = /(?:^|[?&])(?:type|maptype)=([^&#]+)/.exec(location.search || "");
+    return search ? decodeParam(search[1]).replace(/^\s+|\s+$/g, "") : "";
+  }
+  function parseViewToken(token, rest, idx) {
+    var type = canonicalType(token) || (looksLikeBatch(token) ? token : "");
+    if (!type) return null;
+    var func = "any";
     if (rest) {
       if (/^\d+$/.test(rest)) { idx = rest; }
       else if (SLUG[rest.toLowerCase()]) { func = SLUG[rest.toLowerCase()]; }
     }
-    return { type: m[1], func: func, i: idx ? parseInt(idx, 10) - 1 : 0 };
+    return { type: type, func: func, i: idx ? parseInt(idx, 10) - 1 : 0 };
+  }
+  function fromHash() {
+    var m = /^#([^\/]+)(?:\/([A-Za-z][A-Za-z0-9]*))?(?:\/(\d+))?$/.exec(location.hash || "");
+    if (m && m[1] && m[1].indexOf("id=") !== 0) {
+      var fromH = parseViewToken(m[1], m[2], m[3]);
+      if (fromH) return fromH;
+    }
+    var qType = requestedQueryType();
+    if (qType) {
+      var fromQ = parseViewToken(qType, "", "");
+      if (fromQ) return fromQ;
+    }
+    return { type: "newton", func: "any", i: 0 };
   }
 
   function randomMap() {
@@ -1025,7 +1193,8 @@
     }
     var t = entryType(e);
     var nextType = cur.type;
-    if (cur.type === "favorites" || (cur.type !== "any" && cur.type !== t)) nextType = t;
+    if (cur.type === "favorites" || isBatchType(cur.type) || looksLikeBatch(cur.type) ||
+        (cur.type !== "any" && cur.type !== t)) nextType = t;
     load(nextType, "any", 0, e.id);
   }
   function commitMap() {
@@ -1235,12 +1404,15 @@
     loadFavs();
     fillTypeLabel();
     syncHeaderVar();
-    var want = requestedId();
-    if (want) openRequestedId(want);
-    else {
-      var h = fromHash();
-      load(h.type, h.func, h.i);
-    }
+    ensureSelectedOnce().then(function () {
+      fillBatchOptions();
+      var want = requestedId();
+      if (want) openRequestedId(want);
+      else {
+        var h = fromHash();
+        load(h.type, h.func, h.i);
+      }
+    });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
   else start();
