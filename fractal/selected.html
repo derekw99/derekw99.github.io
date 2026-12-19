@@ -6,8 +6,8 @@
   <title>Selected — Fractal Maps</title>
   <meta name="description" content="Thumbnails of selected high-resolution Fractal Maps.">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css?v=20261218232238">
-  <script defer src="selected.js?v=20261218232238"></script>
+  <link rel="stylesheet" href="style.css?v=20261219133711">
+  <script defer src="selected.js?v=20261219133711"></script>
   <script defer src="selected-menu.js?v=20261218232238"></script>
 </head>
 <body class="gallery-page">
@@ -50,6 +50,16 @@
   </header>
   <main>
     <p class="hint" id="sel-note">Thumbnails of selected high-resolution maps. Click a picture for the full image.</p>
+    <div class="sel-batch" id="sel-batch" hidden>
+      <span class="sel-picked" id="sel-picked" aria-live="polite">0 selected</span>
+      <label class="sel-batch-field"><span>Batch</span>
+        <input id="sel-batch-name" type="text" value="Batch1" autocomplete="off" spellcheck="false"
+          autocapitalize="off" aria-label="Batch name" title="Name used for the downloaded list file">
+      </label>
+      <button type="button" class="btn-random" id="sel-save-list" disabled title="Select maps to save a batch list">Save list</button>
+      <button type="button" class="btn-random" id="sel-clear" disabled title="Clear selected maps">Clear</button>
+      <span class="sel-save-note" id="sel-save-note" role="status"></span>
+    </div>
     <div class="sel-grid" id="sel-grid"></div>
     <noscript><p class="err">This page needs JavaScript.</p></noscript>
   </main>
