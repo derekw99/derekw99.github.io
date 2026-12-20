@@ -30,9 +30,10 @@
   section.stock { background:var(--paper); border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow); padding:14px 16px 10px; margin-bottom:18px; scroll-margin-top:calc(var(--topbar-h, 48px) + 8px); }
   .shead { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 20px; align-items:baseline; }
   .shead h2 { margin:0; font-size:22px; }
-  .shead .mcap { color:var(--muted); font-size:13px; margin-top:1px; }
+  .shead h2 .mcap { color:var(--muted); font-size:13px; font-weight:normal; margin-left:10px; white-space:nowrap; }
   .shead h2 small { font-weight:normal; color:var(--muted); font-size:15px; margin-left:6px; }
-  .stats { display:flex; flex-wrap:wrap; gap:4px 18px; font-size:14px; color:var(--muted); }
+  .stats { font-size:14px; color:var(--muted); line-height:1.5; }
+  .stats > span { margin-right:18px; }
   .stats b { color:var(--ink); font-weight:600; }
   .up { color:#157a3a; } .down { color:#b3261e; }
   .chartwrap { position:relative; margin-top:8px; }
@@ -64,7 +65,7 @@
     <div class="toolbar">
       <span class="seg" id="range">
         <button data-r="1M">1M</button><button data-r="6M">6M</button><button data-r="YTD">YTD</button>
-        <button data-r="1Y">1Y</button><button data-r="5Y">5Y</button><button data-r="MAX" class="on">Max</button>
+        <button data-r="1Y" class="on">1Y</button><button data-r="5Y">5Y</button><button data-r="MAX">Max</button>
       </span>
       <span class="seg" id="scale"><button data-s="lin" class="on">Linear</button><button data-s="log">Log</button></span>
       <label class="chk"><input type="checkbox" id="adj" checked> Split-adjusted</label>
@@ -91,7 +92,7 @@
 (function () {
   const DATA = JSON.parse(document.getElementById('data').textContent);
   document.getElementById('asof').textContent = DATA.asof;
-  const state = { range: 'MAX', log: false, adj: true };
+  const state = { range: '1Y', log: false, adj: true };
   const charts = [];
   const smalls = [];
   function pct(v, d) { return v === null || v === undefined ? '–' : (100 * v).toFixed(d === undefined ? 1 : d) + '%'; }
@@ -219,12 +220,12 @@
     }
     const splits = sym.splits.length ? sym.splits.map(s => s.date + ' ' + s.split).join(', ') : 'none';
     sec.innerHTML =
-      '<div class="shead"><div><h2>' + sym.symb + '<small>' + (sym.name || '') + '</small></h2>' +
-      (sym.mcap ? '<div class="mcap" title="' + (sym.mcapKind === 'AUM' ? 'Fund assets (ETF: Yahoo totalAssets)' : 'Market cap (Yahoo)') + '">' +
-        (sym.mcapKind === 'AUM' ? 'AUM ' : 'Mkt cap ') + fmtMcap(sym.mcap) + '</div>' : '') + '</div>' +
+      '<div class="shead"><h2>' + sym.symb + '<small>' + (sym.name || '') + '</small>' +
+      (sym.mcap ? '<span class="mcap" title="' + (sym.mcapKind === 'AUM' ? 'Fund assets (ETF: Yahoo totalAssets)' : 'Market cap (Yahoo)') + '">' +
+        (sym.mcapKind === 'AUM' ? 'AUM ' : 'Mkt cap ') + fmtMcap(sym.mcap) + '</span>' : '') + '</h2>' +
       '<div class="stats">' +
       '<span>Close <b>' + fmt(sym.last) + '</b> <span class="' + cls + '">' + sign + fmt(chg) + ' (' + sign + fmt(pct) + '%)</span> on ' + sym.curTD + '</span>' +
-      '<span>Dividend: <b>' + divTxt + '</b></span>' +
+      '<span>Dividend: <b>' + divTxt + '</b></span> ' +
       '<span>Splits: <b>' + splits + '</b></span>' +
       '<span>History: <b>' + sym.dates[0] + ' → ' + sym.curTD + '</b> (' + sym.dates.length.toLocaleString() + ' days)</span>' +
       '</div></div>' +
