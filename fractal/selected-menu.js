@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   // Bump ASSET_VER (and the ?v= query on this script) when the menu changes.
-  var ASSET_VER = "20261221003029";
+  var ASSET_VER = "20261221003847";
 
   function decode(raw) {
     if (!raw) return "";
