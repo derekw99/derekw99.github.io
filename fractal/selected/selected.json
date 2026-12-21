@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-21T01:38:44Z",
+  "generated": "2026-12-21T03:50:20Z",
   "count": 454,
   "groups": [
     {
@@ -346,9 +346,9 @@
     {
       "id": "140461",
       "name": "NewtonLP5Sym1Exp4Sym1_140461",
-      "title": "Newton Fractal Map in Orange and Red - Kaleidoscopic",
+      "title": "Newton Fractal Map in Red and Yellow - Kaleidoscopic",
       "type": "Newton",
-      "orientation": "landscape",
+      "orientation": "portrait",
       "group": "HiRes",
       "thumb": "selected/thumbs/NewtonLP5Sym1Exp4Sym1_140461.jpg"
     },
@@ -634,7 +634,7 @@
     {
       "id": "184170",
       "name": "JuliaLP5_LE4_184170",
-      "title": "Julia Set Fractal Map in Black and Crimson - Scarlet",
+      "title": "Julia Set Fractal Map in Crimson and Black - Volcanic",
       "type": "Julia",
       "orientation": "landscape",
       "group": "HiRes",
@@ -886,7 +886,7 @@
     {
       "id": "223478",
       "name": "ManLP5xExp2_A4_223478",
-      "title": "Mandelbrot Fractal Map in Black and Dark Gold - Emerald",
+      "title": "Mandelbrot Fractal Map in Black and Dark Gold - Copper",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "group": "HiRes",
@@ -1579,7 +1579,7 @@
     {
       "id": "395937",
       "name": "NewtonPoly3LE3_395937",
-      "title": "Newton Fractal Map in Red and Bright Green - Sunburst",
+      "title": "Newton Fractal Map in Red and Green",
       "type": "Newton",
       "orientation": "landscape",
       "group": "HiRes",
@@ -1660,7 +1660,7 @@
     {
       "id": "416284",
       "name": "NewtonLP2Sym1xExp1Sym1_416284",
-      "title": "Newton Fractal Map in Cyan and Red - Aurora",
+      "title": "Newton Fractal Map in Grey and Cyan",
       "type": "Newton",
       "orientation": "landscape",
       "group": "HiRes",
@@ -1966,7 +1966,7 @@
     {
       "id": "486232",
       "name": "JuliaPoly2_LE1_486232",
-      "title": "Julia Set Fractal Map in Crimson and Grey",
+      "title": "Julia Set Fractal Map in Crimson and Grey - Volcanic",
       "type": "Julia",
       "orientation": "landscape",
       "group": "HiRes",
@@ -2209,7 +2209,7 @@
     {
       "id": "541500",
       "name": "NewtonExp3_LP7_541500",
-      "title": "Newton Fractal Map in Red and Crimson",
+      "title": "Newton Fractal Map in Red and Crimson - Volcanic",
       "type": "Newton",
       "orientation": "landscape",
       "group": "HiRes",
@@ -2389,7 +2389,7 @@
     {
       "id": "585045",
       "name": "ManExp2Sym1_LP2Sym1_A1_585045",
-      "title": "Mandelbrot Fractal Map in Black and Crimson",
+      "title": "Mandelbrot Fractal Map in Black and Crimson - Futuristic",
       "type": "Mandelbrot",
       "orientation": "portrait",
       "group": "HiRes",
@@ -2551,7 +2551,7 @@
     {
       "id": "625711",
       "name": "ManLE3Sym1_LP6Sym1_A2_625711",
-      "title": "Mandelbrot Fractal Map in Black and Crimson - Cosmic",
+      "title": "Mandelbrot Fractal Map in Crimson and Black - Obsidian",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "group": "HiRes",
@@ -3244,7 +3244,7 @@
     {
       "id": "801547",
       "name": "NewtonLE1_LP8_801547",
-      "title": "Newton Fractal Map in Red and Orange - Solar",
+      "title": "Newton Fractal Map in Orange and Red - Aurora",
       "type": "Newton",
       "orientation": "landscape",
       "group": "HiRes",
@@ -3577,7 +3577,7 @@
     {
       "id": "886938",
       "name": "NewtonPoly6Sym1Exp1Sym1_886938",
-      "title": "Newton Fractal Map in Bright Green and Dark Gold",
+      "title": "Newton Fractal Map in Bright Green and Red-Orange",
       "type": "Newton",
       "orientation": "landscape",
       "group": "HiRes",
@@ -3705,7 +3705,7 @@
       "name": "NewtonLP4xExp4_912085",
       "title": "Newton Fractal Map in Red and Orange - Aurora",
       "type": "Newton",
-      "orientation": "landscape",
+      "orientation": "portrait",
       "group": "HiRes",
       "thumb": "selected/thumbs/NewtonLP4xExp4_912085.jpg"
     },
@@ -3739,7 +3739,7 @@
     {
       "id": "914866",
       "name": "NewtonPoly4_LE3_914866",
-      "title": "Newton Fractal Map in Purple and Bright Green - Sunburst",
+      "title": "Newton Fractal Map in Purple and Green",
       "type": "Newton",
       "orientation": "landscape",
       "group": "HiRes",
@@ -3928,7 +3928,7 @@
     {
       "id": "963416",
       "name": "NewtonPoly3Sym1LE3Sym1_963416",
-      "title": "Newton Fractal Map in Bright Green and Red",
+      "title": "Newton Fractal Map in Green and Red",
       "type": "Newton",
       "orientation": "landscape",
       "group": "HiRes",
