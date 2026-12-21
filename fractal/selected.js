@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   // Bump ASSET_VER (and the ?v= query in selected.html) when this file changes.
-  var ASSET_VER = "20261221002822";
+  var ASSET_VER = "20261221002920";
   var TYPE_ORDER = ["Newton", "Mandelbrot", "Julia"];
   var PICK_PREFIX = "fractal-selected-picks:";
   var $ = function (id) { return document.getElementById(id); };
