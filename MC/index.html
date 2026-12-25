@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monte Carlo Water Clusters — Huangxin (Derek) Wang</title>
+  <meta name="description" content="Rigid-body Metropolis Monte Carlo simulated annealing of SML water clusters for N = 100 and N = 150, with cooling movies, a comparison chart, case results, and a review paper. By Huangxin (Derek) Wang.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../fractal/style.css?v=20261223003844">
+  <style>
+    .lede { max-width: 38rem; }
+    .toc { margin: 0 0 1.4em; padding: 0; list-style: none; color: var(--muted); font-size: 15px; }
+    .toc li { display: inline; }
+    .toc li + li::before { content: " · "; color: #8eb8b2; }
+    h2 { margin: 1.6em 0 .4em; font-size: 22px; }
+    h3 { margin: 1.2em 0 .35em; font-size: 17px; }
+    .note, .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+      padding: 16px 20px; box-shadow: var(--shadow); margin: 0 0 22px; }
+    .note p, .panel p { margin: 0 0 .7em; }
+    .note p:last-child, .panel p:last-child { margin-bottom: 0; }
+    .panel ul { margin: .2em 0 .7em; padding-left: 1.2em; }
+    .panel li { margin: .25em 0; }
+    figure.movie, figure.chart { margin: 0 0 22px; background: var(--paper); border: 1px solid var(--line);
+      border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
+    figure.movie video, figure.chart img { display: block; width: 100%; height: auto; background: #0b1211; }
+    figure.movie figcaption, figure.chart figcaption { color: var(--muted); font-size: 13px; line-height: 1.45;
+      padding: 10px 14px 14px; }
+    figure.movie figcaption p, figure.chart figcaption p { margin: 0 0 .45em; }
+    figure.movie figcaption p:last-child, figure.chart figcaption p:last-child { margin-bottom: 0; }
+    .table-wrap { overflow-x: auto; background: var(--paper); border: 1px solid var(--line);
+      border-radius: 12px; box-shadow: var(--shadow); margin: 0 0 22px; }
+    table.results { border-collapse: collapse; width: 100%; font-size: 13.5px;
+      font-variant-numeric: tabular-nums; }
+    table.results caption { caption-side: bottom; text-align: left; padding: 10px 14px 14px;
+      color: var(--muted); font-size: 13px; line-height: 1.45; }
+    table.results th, table.results td { text-align: left; padding: 6px 10px;
+      border-bottom: 1px solid var(--line); vertical-align: top; }
+    table.results thead th { position: sticky; top: 0; background: #eef4f2; color: var(--muted);
+      font-weight: 600; font-size: 12px; letter-spacing: .02em; white-space: nowrap;
+      border-bottom: 1px solid #c5d4cf; }
+    table.results tbody tr:last-child td { border-bottom: 0; }
+    table.results td.num { white-space: nowrap; }
+    table.results td.rings { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .paper-actions { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: 8px; }
+    .paper-actions a.btn { display: inline-block; background: var(--accent); color: var(--accent-ink);
+      text-decoration: none; border-radius: 8px; padding: 8px 14px; font-size: 15px; }
+    .paper-actions a.btn:hover, .paper-actions a.btn:focus-visible { background: #14756d; outline: none; }
+    .footnote { color: var(--muted); font-size: 13px; line-height: 1.45; margin: 8px 0 0; }
+    @media (max-width: 700px) {
+      .note, .panel { padding: 14px 14px; }
+      table.results { font-size: 12.5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div>
+        <h1>Monte Carlo Water Clusters</h1>
+        <p class="byline">Huangxin (Derek) Wang &middot; <a href="../">Home</a></p>
+      </div>
+      <p class="lede">Rigid-body Metropolis Monte Carlo simulated annealing of SML water clusters (<code>water.json</code>) for N&nbsp;=&nbsp;100 and N&nbsp;=&nbsp;150, cooled from 500&nbsp;K to 50&nbsp;K.</p>
+    </div>
+  </header>
+  <main>
+    <ul class="toc">
+      <li><a href="#movies">Movies</a></li>
+      <li><a href="#chart">Summary chart</a></li>
+      <li><a href="#results">Case summary</a></li>
+      <li><a href="#paper">Research review paper</a></li>
+    </ul>
+
+    <section class="note">
+      <p>Each run is a rigid-body Metropolis walk of water molecules: a trial move translates and rotates one molecule, and the SML potential from <code>water.json</code> supplies the Lennard-Jones and hydrogen-bond energies. A spherical wall keeps the cluster together. The question is how the cooling pathway changes the hydrogen-bond network that remains at 50&nbsp;K.</p>
+      <p>Three schedules are compared at N&nbsp;=&nbsp;100 (10,000 sweeps). At N&nbsp;=&nbsp;150 (6,000 sweeps) the fast quench is compared with the stepped cyclic schedule. Oxygen atoms in the movies are coloured by the ring motif they sit in: emerald for 6-rings, cyan for 5-rings, amber for 4-rings, and slate for molecules that are not in a ring.</p>
+    </section>
+
+    <h2 id="movies">Movies</h2>
+
+    <figure class="movie">
+      <video controls autoplay muted loop playsinline preload="metadata" width="1600" height="900">
+        <source src="media/water_mc_annealing_N100.mp4" type="video/mp4">
+        Your browser does not support the video tag. <a href="media/water_mc_annealing_N100.mp4">Download the N&nbsp;=&nbsp;100 movie</a>.
+      </video>
+      <figcaption>
+        <p><strong>N&nbsp;=&nbsp;100.</strong> Three pathways cool together from 500&nbsp;K to 50&nbsp;K: A&nbsp;Fast Quench (red), B&nbsp;Slow Geometric (blue), and C&nbsp;Stepped&nbsp;+&nbsp;Cyclic (green). Live plots track temperature, U/N, mean H-bond coordination, and the count of 6-membered rings.</p>
+        <p>Fast Quench drops to about 50&nbsp;K in the first fifth of the run and then sits there. The cluster stays more open (larger Rg) and finishes with fewer 6-rings. Slow Geometric cools along a smooth curve and packs more tightly. Stepped&nbsp;+&nbsp;Cyclic holds dwell plateaus near 310&nbsp;K and 215&nbsp;K, then reheats to 285&nbsp;K mid-run so the network can rearrange before the final cool-down. Watch Pathway&nbsp;C for compaction and for the growth of a connected 4/5/6-ring network, while Pathway&nbsp;A stays kinetically trapped.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="movie">
+      <video controls autoplay muted loop playsinline preload="metadata" width="1280" height="720">
+        <source src="media/water_mc_annealing_N150.mp4" type="video/mp4">
+        Your browser does not support the video tag. <a href="media/water_mc_annealing_N150.mp4">Download the N&nbsp;=&nbsp;150 movie</a>.
+      </video>
+      <figcaption>
+        <p><strong>N&nbsp;=&nbsp;150.</strong> Fast Quench (left) versus Stepped&nbsp;+&nbsp;Cyclic (right), with the same live plots. The larger cluster starts denser, so the contrast is in how far the hydrogen-bond network can still rearrange.</p>
+        <p>Fast Quench freezes early: coordination and 6-ring counts level off while the temperature is already low. Stepped&nbsp;+&nbsp;Cyclic keeps the cluster warmer through the plateaus and the 285&nbsp;K reheat, then finishes more compact, with higher coordination and a denser 6-ring core. Look for emerald 6-ring patches spreading through the right-hand cluster as the run proceeds.</p>
+      </figcaption>
+    </figure>
+
+    <h2 id="chart">Summary chart</h2>
+    <figure class="chart">
+      <a href="media/annealing_comparison.png" target="_blank" rel="noopener">
+        <img src="media/annealing_comparison.png" alt="Six-panel comparison of SML water-cluster Monte Carlo annealing: temperature schedules, U/N, H-bond coordination and Rg, core tetrahedral order, chordless ring formation, and final ring density." width="2790" height="1584">
+      </a>
+      <figcaption>
+        <p>Temperature schedules, potential energy per molecule, H-bond coordination and radius of gyration, core tetrahedral order parameter q<sub>core</sub>, chordless H-bond ring counts at N&nbsp;=&nbsp;100, and final 4/5/6-ring density per 100 molecules for all five cases. Click the chart to open the full-resolution image.</p>
+      </figcaption>
+    </figure>
+
+    <h2 id="results">Case summary and quantitative results</h2>
+    <div class="table-wrap">
+      <table class="results">
+        <caption>Final-frame values from the five annealing runs. Rings are chordless 4-, 5-, and 6-membered hydrogen-bond rings. q<sub>core</sub> is the tetrahedral order of molecules in the cluster core.</caption>
+        <thead>
+          <tr>
+            <th>N</th>
+            <th>Pathway</th>
+            <th>Sweeps</th>
+            <th>T range</th>
+            <th>Final U/N (kJ/mol)</th>
+            <th>H-bonds/mol</th>
+            <th>Mean coordination</th>
+            <th>Rg (&Aring;)</th>
+            <th>4/5/6-membered rings</th>
+            <th>q<sub>core</sub></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num">100</td>
+            <td>Fast Quench</td>
+            <td class="num">10000</td>
+            <td class="num">500 &rarr; 50 K</td>
+            <td class="num">&minus;70.595</td>
+            <td class="num">3.77</td>
+            <td class="num">5.28</td>
+            <td class="num">8.253</td>
+            <td class="rings">48 / 30 / 50</td>
+            <td class="num">0.1861</td>
+          </tr>
+          <tr>
+            <td class="num">100</td>
+            <td>Slow Geometric</td>
+            <td class="num">10000</td>
+            <td class="num">500 &rarr; 50 K</td>
+            <td class="num">&minus;75.302</td>
+            <td class="num">4.05</td>
+            <td class="num">5.6</td>
+            <td class="num">7.909</td>
+            <td class="rings">59 / 42 / 70</td>
+            <td class="num">0.1214</td>
+          </tr>
+          <tr>
+            <td class="num">100</td>
+            <td>Stepped + Cyclic</td>
+            <td class="num">10000</td>
+            <td class="num">500 &rarr; 50 K</td>
+            <td class="num">&minus;77.333</td>
+            <td class="num">4.16</td>
+            <td class="num">5.72</td>
+            <td class="num">7.853</td>
+            <td class="rings">78 / 34 / 75</td>
+            <td class="num">0.1755</td>
+          </tr>
+          <tr>
+            <td class="num">150</td>
+            <td>Fast Quench</td>
+            <td class="num">6000</td>
+            <td class="num">500 &rarr; 50 K</td>
+            <td class="num">&minus;73.277</td>
+            <td class="num">3.98</td>
+            <td class="num">5.533</td>
+            <td class="num">9.289</td>
+            <td class="rings">113 / 51 / 93</td>
+            <td class="num">0.1704</td>
+          </tr>
+          <tr>
+            <td class="num">150</td>
+            <td>Stepped + Cyclic</td>
+            <td class="num">6000</td>
+            <td class="num">500 &rarr; 50 K</td>
+            <td class="num">&minus;78.053</td>
+            <td class="num">4.34</td>
+            <td class="num">6.067</td>
+            <td class="num">9.151</td>
+            <td class="rings">117 / 68 / 132</td>
+            <td class="num">0.1942</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="panel">
+      <h3>Pathway A: Fast Quench</h3>
+      <p>Temperature falls quickly from 500&nbsp;K to 50&nbsp;K and then stays cold for most of the sweep budget. Hydrogen-bond rearrangements freeze in, so the cluster keeps a higher energy, a larger Rg, and fewer 6-rings. At N&nbsp;=&nbsp;100 the final energy is &minus;70.595&nbsp;kJ/mol per molecule, with 50 six-rings and Rg&nbsp;=&nbsp;8.253&nbsp;&Aring;. At N&nbsp;=&nbsp;150 the same schedule ends at &minus;73.277&nbsp;kJ/mol per molecule, with 93 six-rings.</p>
+
+      <h3>Pathway B: Slow Geometric</h3>
+      <p>The geometric schedule spends more sweeps at intermediate temperature, giving the network time to trade strained contacts for additional hydrogen bonds. At N&nbsp;=&nbsp;100 this run reaches &minus;75.302&nbsp;kJ/mol per molecule, 70 six-rings, and Rg&nbsp;=&nbsp;7.909&nbsp;&Aring;. Mean coordination rises to 5.6, and the cluster is more compact than after the fast quench. The core tetrahedral order q<sub>core</sub>&nbsp;=&nbsp;0.1214 is the lowest of the N&nbsp;=&nbsp;100 set: the extra bonds pack the cluster without producing a strongly tetrahedral ice-like core.</p>
+
+      <h3>Pathway C: Stepped + Cyclic</h3>
+      <p>The stepped schedule cools in stages, with dwell plateaus near 310&nbsp;K and 215&nbsp;K, then a mid-run reheat to 285&nbsp;K before the final descent to 50&nbsp;K. The plateaus let rings form while molecules can still reorient; the reheat anneals defects that the earlier cool-down locked in. At N&nbsp;=&nbsp;100 the run finishes at &minus;77.333&nbsp;kJ/mol per molecule, with 4.16 hydrogen bonds per molecule, 78 four-rings, 75 six-rings, and Rg&nbsp;=&nbsp;7.853&nbsp;&Aring;. At N&nbsp;=&nbsp;150 it finishes at &minus;78.053&nbsp;kJ/mol per molecule, mean coordination 6.067, and 132 six-rings.</p>
+
+      <h3>Pattern-formation findings</h3>
+      <p>At N&nbsp;=&nbsp;100, Stepped&nbsp;+&nbsp;Cyclic ends 6.7&nbsp;kJ/mol per molecule deeper than Fast Quench (&minus;77.333 versus &minus;70.595) and forms 50% more 6-rings (75 versus 50). Slow Geometric sits between the two. At N&nbsp;=&nbsp;150, Stepped&nbsp;+&nbsp;Cyclic is 4.8&nbsp;kJ/mol per molecule deeper than Fast Quench (&minus;78.053 versus &minus;73.277) and finishes with 132 six-rings against 93. In both sizes the slower, cyclic schedule also raises the hydrogen-bond count and shrinks Rg.</p>
+      <p>The SML potential used here produces a densely coordinated network: final mean coordination runs from 5.28 to 6.067 across the five cases. Tetrahedral TIP4P water and ice I sit nearer 3.5&ndash;4.0 neighbours. The 6-ring counts still rise when cooling is slower, and q<sub>core</sub> stays modest (0.12&ndash;0.19). These clusters compact into a hydrogen-bonded glass with growing ring populations.</p>
+    </section>
+
+    <h2 id="paper">Research review paper</h2>
+    <section class="panel">
+      <p>The accompanying 18-page review, <em>Monte Carlo Studies of Water Clusters: Pattern Formation, Cluster-Size Scaling, and Open Issues</em>, surveys the literature behind these runs (79 verified references).</p>
+      <ul>
+        <li>Cluster sizes in the literature run from exhaustive global optimisation at N&nbsp;=&nbsp;2&ndash;30, through medium clusters up to about N&nbsp;=&nbsp;55&ndash;105, to large clusters and nanoparticles at N&nbsp;=&nbsp;100&ndash;1000+, where the question becomes whether a crystalline core forms.</li>
+        <li>The structural sequence is robust in outline: rings at N&nbsp;=&nbsp;3&ndash;5, cages and cubes through N&nbsp;=&nbsp;7&ndash;16, interior molecules near N&nbsp;=&nbsp;17&ndash;25, compact amorphous clusters with structured cores for N&nbsp;&asymp;&nbsp;25&ndash;100, and ice-I cores with disordered surfaces somewhere between about 90 and a few hundred molecules.</li>
+        <li>Open issues include quasi-ergodicity of single-molecule Monte Carlo moves, sensitivity of the patterns to the water potential, nuclear quantum effects, artefacts from confining boundaries, and the gap between computation and experiment for large neutral clusters.</li>
+      </ul>
+      <div class="paper-actions">
+        <a class="btn" href="media/water_cluster_mc_pattern_formation.pdf" target="_blank" rel="noopener">View the PDF</a>
+        <a href="media/water_cluster_mc_pattern_formation.pdf" download>Download the 18-page review</a>
+      </div>
+    </section>
+
+    <p class="footnote">The simulation code (<code>sml_mc.py</code>, <code>run_annealing_study.py</code>, <code>make_mc_video.py</code>) and inputs (<code>water.json</code>) live in the private <code>derekw99/MC</code> repository.</p>
+  </main>
+</body>
+</html>
