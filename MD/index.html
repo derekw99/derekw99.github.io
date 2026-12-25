@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Molecular Dynamics — SML Large-System Studies — Huangxin (Derek) Wang</title>
+  <meta name="description" content="Large-system rigid-body molecular dynamics simulations with SML (sml_md.py): water vapor condensation at N = 1,000 and N = 4,000, and water–acetic acid liquid mixtures at N = 512, with movies, charts, case summaries, and a research paper. By Huangxin (Derek) Wang.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../fractal/style.css?v=20261223003844">
+  <style>
+    .lede { max-width: 40rem; }
+    code { word-break: normal; overflow-wrap: anywhere; }
+    .toc { margin: 0 0 1.4em; padding: 0; list-style: none; color: var(--muted); font-size: 15px; }
+    .toc li { display: inline; }
+    .toc li + li::before { content: " · "; color: #8eb8b2; }
+    h2 { margin: 1.7em 0 .45em; font-size: 22px; }
+    h3 { margin: 1.2em 0 .35em; font-size: 17px; }
+    .badge { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .03em;
+      padding: 2px 9px; border-radius: 999px; vertical-align: middle; margin-left: 8px; }
+    .badge-done { background: #dff2ec; color: #0f5c56; border: 1px solid #b5dcd1; }
+    .badge-prog { background: #fbf1df; color: #8c5311; border: 1px solid #e6cb9c; }
+    .note, .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+      padding: 16px 20px; box-shadow: var(--shadow); margin: 0 0 22px; }
+    .note p, .panel p { margin: 0 0 .7em; }
+    .note p:last-child, .panel p:last-child { margin-bottom: 0; }
+    .panel ul { margin: .2em 0 .7em; padding-left: 1.2em; }
+    .panel li { margin: .25em 0; }
+    .media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 18px; margin: 0 0 22px; }
+    figure.movie, figure.chart { margin: 0 0 22px; background: var(--paper); border: 1px solid var(--line);
+      border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
+    .media-grid figure.movie, .media-grid figure.chart { margin: 0; }
+    figure.movie video, figure.chart img { display: block; width: 100%; height: auto; background: #0b1211; }
+    figure.chart img { background: #fbfcfa; }
+    figure.movie figcaption, figure.chart figcaption { color: var(--muted); font-size: 13px; line-height: 1.45;
+      padding: 10px 14px 14px; }
+    figure.movie figcaption p, figure.chart figcaption p { margin: 0 0 .45em; }
+    figure.movie figcaption p:last-child, figure.chart figcaption p:last-child { margin-bottom: 0; }
+    .table-wrap { overflow-x: auto; background: var(--paper); border: 1px solid var(--line);
+      border-radius: 12px; box-shadow: var(--shadow); margin: 0 0 22px; }
+    table.results { border-collapse: collapse; width: 100%; font-size: 13.5px;
+      font-variant-numeric: tabular-nums; }
+    table.results caption { caption-side: bottom; text-align: left; padding: 10px 14px 14px;
+      color: var(--muted); font-size: 13px; line-height: 1.45; }
+    table.results th, table.results td { text-align: left; padding: 6px 10px;
+      border-bottom: 1px solid var(--line); vertical-align: top; }
+    table.results thead th { position: sticky; top: 0; background: #eef4f2; color: var(--muted);
+      font-weight: 600; font-size: 12px; letter-spacing: .02em; white-space: nowrap;
+      border-bottom: 1px solid #c5d4cf; }
+    table.results tbody tr:last-child td { border-bottom: 0; }
+    table.results td.num { white-space: nowrap; text-align: right; }
+    table.results th.num { text-align: right; }
+    .paper-actions { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: 8px; }
+    .paper-actions a.btn { display: inline-block; background: var(--accent); color: var(--accent-ink);
+      text-decoration: none; border-radius: 8px; padding: 8px 14px; font-size: 15px; }
+    .paper-actions a.btn:hover, .paper-actions a.btn:focus-visible { background: #14756d; outline: none; }
+    .footnote { color: var(--muted); font-size: 13px; line-height: 1.45; margin: 8px 0 0; }
+    @media (max-width: 700px) {
+      .media-grid { grid-template-columns: 1fr; }
+      .note, .panel { padding: 14px 14px; }
+      table.results { font-size: 12.5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div>
+        <h1>Molecular Dynamics (SML)</h1>
+        <p class="byline">Huangxin (Derek) Wang &middot; <a href="../">Home</a></p>
+      </div>
+      <p class="lede">Large-system rigid-body molecular dynamics with <code>sml_md.py</code>: homogeneous water vapor condensation at N&nbsp;=&nbsp;1,000 and N&nbsp;=&nbsp;4,000, and aqueous acetic acid liquid mixtures at N&nbsp;=&nbsp;512.</p>
+    </div>
+  </header>
+
+  <main>
+    <ul class="toc">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#condensation-movies">Water condensation movies</a></li>
+      <li><a href="#condensation-summary">Condensation case summary</a></li>
+      <li><a href="#condensation-charts">Condensation charts</a></li>
+      <li><a href="#paper">Research paper (PDF)</a></li>
+      <li><a href="#mixtures">Water–acetic acid mixtures</a></li>
+    </ul>
+
+    <section id="overview" class="note">
+      <p>These simulations use SML's rigid-body molecular dynamics engine (<code>sml_md.py</code>) with Lennard-Jones dispersion/repulsion and the directional SML P5 10–12 hydrogen-bond potential. All trajectory movies below hold the final configuration and HUD state for 4 seconds at the end for inspection.</p>
+      <p><strong>Study 1 (Completed):</strong> Large-scale homogeneous condensation of water vapor (N&nbsp;=&nbsp;1,000 and N&nbsp;=&nbsp;4,000 molecules at n<sub>v</sub>&nbsp;=&nbsp;0.050&nbsp;nm<sup>&minus;3</sup>, cooled from 400&nbsp;K toward 250&nbsp;K thermal walls over 2,000&nbsp;ps) compared against the high-density N&nbsp;=&nbsp;100 baseline.</p>
+      <p><strong>Study 2 (In Progress — 6 of 14 boxes complete):</strong> Liquid water–acetic acid mixtures at N&nbsp;=&nbsp;512 and 298.15&nbsp;K (periodic NVT with the Bussi/CSVR bulk thermostat, 3,000&nbsp;ps per box) across the experimental González (2004) density grid from pure water (x<sub>AcOH</sub>&nbsp;=&nbsp;0) to pure acetic acid (x<sub>AcOH</sub>&nbsp;=&nbsp;1).</p>
+    </section>
+
+    <h2 id="condensation-movies">Study 1: Large-Scale Water Condensation <span class="badge badge-done">Completed</span></h2>
+
+    <div class="media-grid">
+      <figure class="movie">
+        <video controls playsinline preload="metadata">
+          <source src="media/condense_1000.mp4" type="video/mp4">
+        </video>
+        <figcaption>
+          <p><strong>N = 1,000 water vapor condensation (0–2,000 ps).</strong> Box L = 271.442&nbsp;&Aring; (n<sub>v</sub> = 0.050&nbsp;nm<sup>&minus;3</sup>, &rho; = 1.50&nbsp;kg/m<sup>3</sup>), thermal wall T<sub>out</sub> = 250&nbsp;K, &alpha; = 0.5. Centered on the largest droplet and colored by cluster size (final i<sub>max</sub> = 45, condensed fraction 50.1%). Turntable rotation with 4&nbsp;s final-frame hold.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="movie">
+        <video controls playsinline preload="metadata">
+          <source src="media/condense_4000.mp4" type="video/mp4">
+        </video>
+        <figcaption>
+          <p><strong>N = 4,000 water vapor condensation (0–2,000 ps).</strong> Box L = 430.887&nbsp;&Aring; (same vapor density n<sub>v</sub> = 0.050&nbsp;nm<sup>&minus;3</sup>), wall coupling scaled to &alpha; = 0.8 to match the 1.59&times; smaller surface-to-volume ratio. Oxygen-center view colored by cluster size (final i<sub>max</sub> = 75, peak i<sub>max</sub> = 82, condensed fraction 53.1%). Turntable rotation with 4&nbsp;s final-frame hold.</p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <h3 id="condensation-summary">Case Comparison Summary</h3>
+    <div class="table-wrap">
+      <table class="results">
+        <caption>Comparison of the high-density N = 100 baseline against the two large-scale runs at n<sub>v</sub> = 0.050&nbsp;nm<sup>&minus;3</sup>. Scaling &alpha; from 0.5 to 0.8 kept per-molecule wall heat removal, thermal evolution, condensed fraction, and Yasuoka–Matsumoto nucleation rates J(n<sub>th</sub>) closely converged between N = 1,000 and N = 4,000.</caption>
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th class="num"><code>cool_100</code> (500 ps)</th>
+            <th class="num"><code>condense_1000</code> (2,000 ps)</th>
+            <th class="num"><code>condense_4000</code> (2,000 ps)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>System size N / Box L (&Aring;)</td><td class="num">100 / 50.0</td><td class="num">1,000 / 271.442</td><td class="num">4,000 / 430.887</td></tr>
+          <tr><td>Vapor density n<sub>v</sub> (nm<sup>&minus;3</sup>) / &rho; (kg/m<sup>3</sup>)</td><td class="num">0.800 / 23.93</td><td class="num">0.050 / 1.50</td><td class="num">0.050 / 1.50</td></tr>
+          <tr><td>Wall thermostat T<sub>out</sub> (K) / &alpha;</td><td class="num">200 / 0.3</td><td class="num">250 / 0.5</td><td class="num">250 / 0.8</td></tr>
+          <tr><td>Minimum temperature T<sub>min</sub> (K) @ t (ps)</td><td class="num">400.0 @ 0</td><td class="num">295.6 @ 153</td><td class="num">304.2 @ 172</td></tr>
+          <tr><td>Final temperature T<sub>end</sub> (T<sub>tr</sub> / T<sub>rot</sub>, K)</td><td class="num">628.9 (635.7 / 622.1)</td><td class="num">417.0 (392.6 / 441.4)</td><td class="num">404.3 (381.0 / 427.6)</td></tr>
+          <tr><td>&Delta;U<sub>HB</sub> / N (kJ/mol)</td><td class="num">&minus;68.79</td><td class="num">&minus;39.04</td><td class="num">&minus;38.55</td></tr>
+          <tr><td>&Delta;U<sub>LJ</sub> / N (kJ/mol)</td><td class="num">+0.81</td><td class="num">+0.51</td><td class="num">+0.46</td></tr>
+          <tr><td>Wall heat removed Q<sub>wall</sub> / N (kJ/mol)</td><td class="num">&minus;67.35</td><td class="num">&minus;43.87</td><td class="num">&minus;43.70</td></tr>
+          <tr><td>Final monomer / condensed fraction (i &ge; 5)</td><td class="num">0.080 / 0.900</td><td class="num">0.311 / 0.501</td><td class="num">0.293 / 0.531</td></tr>
+          <tr><td>Final largest droplet i<sub>max</sub> (peak i<sub>max</sub>)</td><td class="num">82 (89)</td><td class="num">45 (49)</td><td class="num">75 (82)</td></tr>
+          <tr><td>Active H-bonds per molecule N<sub>HB</sub> / N</td><td class="num">4.440</td><td class="num">2.407</td><td class="num">2.398</td></tr>
+          <tr><td>Nucleation rate J(n<sub>th</sub> = 10) (cm<sup>&minus;3</sup> s<sup>&minus;1</sup>)</td><td class="num">4.3 &times; 10<sup>29</sup></td><td class="num">1.53 &times; 10<sup>27</sup> (R<sup>2</sup>=0.91)</td><td class="num">1.20 &times; 10<sup>27</sup> (R<sup>2</sup>=0.97)</td></tr>
+          <tr><td>Nucleation rate J(n<sub>th</sub> = 20) (cm<sup>&minus;3</sup> s<sup>&minus;1</sup>)</td><td class="num">3.3 &times; 10<sup>29</sup></td><td class="num">4.76 &times; 10<sup>26</sup> (R<sup>2</sup>=0.83)</td><td class="num">4.62 &times; 10<sup>26</sup> (R<sup>2</sup>=0.95)</td></tr>
+          <tr><td>Nucleation rate J(n<sub>th</sub> = 30) (cm<sup>&minus;3</sup> s<sup>&minus;1</sup>)</td><td class="num">&mdash;</td><td class="num">2.34 &times; 10<sup>26</sup> (R<sup>2</sup>=0.72)</td><td class="num">2.70 &times; 10<sup>26</sup> (R<sup>2</sup>=0.87)</td></tr>
+          <tr><td>Nucleation rate J(n<sub>th</sub> = 50) (cm<sup>&minus;3</sup> s<sup>&minus;1</sup>)</td><td class="num">&mdash;</td><td class="num">&mdash; (0 clusters &ge; 50)</td><td class="num">1.15 &times; 10<sup>26</sup> (R<sup>2</sup>=0.75)</td></tr>
+          <tr><td>Droplet core density &rho;<sub>l</sub> (tanh fit, g/cm<sup>3</sup>)</td><td class="num">1.51 (R<sub>0</sub>=7.1 &Aring;)</td><td class="num">1.55 (R<sub>0</sub>=5.8 &Aring;)</td><td class="num">1.46 (R<sub>0</sub>=6.9 &Aring;)</td></tr>
+          <tr><td>Intra-droplet g<sub>OO</sub> r<sub>1</sub> (&Aring;) / N<sub>c</sub>(r<sub>min</sub>)</td><td class="num">2.95 / 11.64</td><td class="num">2.95 / 9.85</td><td class="num">2.95 / 9.87</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="panel">
+      <h3>Key Physical Findings</h3>
+      <ul>
+        <li><strong>System-size convergence:</strong> Scaling wall coupling &alpha; from 0.5 to 0.8 (1.60&times;) compensated for the 1.59&times; smaller surface-to-volume ratio between N = 1,000 and N = 4,000, yielding matching wall cooling (Q<sub>wall</sub>/N &approx; &minus;43.8&nbsp;kJ/mol), condensed fractions (50.1% vs 53.1%), and nucleation rates J(20) &approx; 4.7 &times; 10<sup>26</sup>&nbsp;cm<sup>&minus;3</sup>&nbsp;s<sup>&minus;1</sup>, while N = 4,000 delivered much smoother cluster statistics (R<sup>2</sup> = 0.95–0.97) and resolved droplets up to i<sub>max</sub> = 82.</li>
+        <li><strong>Latent-heat self-heating:</strong> Both large runs cool rapidly to T<sub>min</sub> &approx; 296–304&nbsp;K around 150–170&nbsp;ps before nucleation releases H-bond latent heat (&minus;&Delta;U<sub>tot</sub>/N &approx; 38.1–38.5&nbsp;kJ/mol), lifting T<sub>end</sub> to 404–417&nbsp;K because only vapor molecules striking the box walls can shed heat directly.</li>
+        <li><strong>Droplet structure diagnostic:</strong> Tanh radial fits give dense droplet cores (&rho;<sub>l</sub> &approx; 1.46–1.55&nbsp;g/cm<sup>3</sup>) and first-shell coordination N<sub>c</sub> &approx; 9.9 at r<sub>1</sub> = 2.95&nbsp;&Aring;, reflecting close-packed over-coordination from the pairwise-additive SML P5 10–12 H-bond potential lacking many-body tetrahedral exclusion.</li>
+      </ul>
+    </section>
+
+    <h3 id="condensation-charts">Analysis Figures</h3>
+    <div class="media-grid">
+      <figure class="chart">
+        <a href="media/fig1_thermo_evolution.png"><img src="media/fig1_thermo_evolution.png" alt="Thermodynamic evolution of N=100, N=1000, and N=4000 SML water condensation runs" loading="lazy"></a>
+        <figcaption><strong>Figure 1 — Thermodynamic evolution.</strong> Temperature T(t), H-bond energy U<sub>HB</sub>/N, latent-heat balance (&minus;Q<sub>wall</sub>/N vs &minus;&Delta;U/N), and active H-bonds per molecule across all three system sizes.</figcaption>
+      </figure>
+
+      <figure class="chart">
+        <a href="media/fig2_nucleation_kinetics.png"><img src="media/fig2_nucleation_kinetics.png" alt="Nucleation kinetics and Yasuoka-Matsumoto threshold curves" loading="lazy"></a>
+        <figcaption><strong>Figure 2 — Nucleation kinetics.</strong> Condensed and monomer fractions, largest-cluster growth i<sub>max</sub>(t), Yasuoka–Matsumoto threshold counts for n<sub>th</sub> = 10–50, and cluster-size distributions.</figcaption>
+      </figure>
+
+      <figure class="chart">
+        <a href="media/fig3_droplet_structure.png"><img src="media/fig3_droplet_structure.png" alt="Radial density profiles and intra-droplet oxygen-oxygen RDF" loading="lazy"></a>
+        <figcaption><strong>Figure 3 — Droplet interior structure.</strong> Largest-droplet radial density profiles &rho;(r) with tanh interface fits and intra-droplet oxygen–oxygen radial distribution functions g<sub>OO</sub>(r) with cumulative coordination.</figcaption>
+      </figure>
+
+      <figure class="chart">
+        <a href="media/fig4_snapshots_3d.png"><img src="media/fig4_snapshots_3d.png" alt="Final-frame 3D oxygen snapshots for N=1000 and N=4000" loading="lazy"></a>
+        <figcaption><strong>Figure 4 — Final-frame 3D snapshots (t = 2,000 ps).</strong> Oxygen configurations for <code>condense_1000</code> and <code>condense_4000</code> highlighting the largest nucleated droplets and surrounding vapor.</figcaption>
+      </figure>
+    </div>
+
+    <section id="paper" class="panel">
+      <h3>Research Paper (PDF)</h3>
+      <p>The full 9-page study — <em>Large-Scale Molecular Dynamics of Homogeneous Water Condensation with the SML Potential</em> — documents the literature comparison, system-size scaling protocol, nucleation kinetics, droplet structure analysis, and force-field diagnostics.</p>
+      <div class="paper-actions">
+        <a class="btn" href="media/sml_water_condensation.pdf">Open paper (PDF, 845 KB)</a>
+      </div>
+    </section>
+
+    <h2 id="mixtures">Study 2: Water–Acetic Acid Liquid Mixtures (N = 512, 298.15 K) <span class="badge badge-prog">Preliminary &middot; 6 of 14 Complete</span></h2>
+
+    <section class="note">
+      <p>A 14-box periodic NVT composition sweep (N = 512 molecules, 3,000&nbsp;ps per box, 0.5&nbsp;fs timestep) at the experimental 298.15&nbsp;K liquid densities of González et al. (2004), using the newly added Bussi/CSVR canonical velocity-rescaling bulk thermostat (&tau; = 0.2&nbsp;ps). Independent duplicate seeds at x<sub>AcOH</sub> = 0.05 and x<sub>AcOH</sub> = 0.50 test statistical reproducibility.</p>
+      <p><strong>Current batch status:</strong> 6 of 14 boxes are complete (x<sub>AcOH</sub> = 0.00, 0.05 [&times;2], 0.10, 0.20, 0.30); the remaining 8 boxes (x<sub>AcOH</sub> = 0.40–1.00) are in progress and will be added to this page once finished.</p>
+    </section>
+
+    <div class="media-grid">
+      <figure class="movie">
+        <video controls playsinline preload="metadata">
+          <source src="media/mix_x030.mp4" type="video/mp4">
+        </video>
+        <figcaption>
+          <p><strong>Water–acetic acid liquid mixture at x<sub>AcOH</sub> = 0.30 (N = 512: 358 H<sub>2</sub>O + 154 CH<sub>3</sub>COOH).</strong> Periodic cubic box L = 29.090&nbsp;&Aring; (&rho; = 1,058.84&nbsp;kg/m<sup>3</sup>), 298.15&nbsp;K NVT CSVR, production window 500–3,000&nbsp;ps. Ball-and-stick representation colored by species with intermolecular H-bonds shown; turntable rotation with 4&nbsp;s final-frame hold.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="chart">
+        <a href="media/water_acetic_mix_prelim.png"><img src="media/water_acetic_mix_prelim.png" alt="Preliminary summary chart of 6 completed N=512 water-acetic acid mixture MD runs" loading="lazy"></a>
+        <figcaption>
+          <p><strong>Preliminary 4-panel summary (6 of 14 boxes complete).</strong> (A) CSVR thermostat equipartition across T, T<sub>trans</sub>, and T<sub>rot</sub> at 298.15&nbsp;K; (B) U<sub>HB</sub>/N, U<sub>tot</sub>/N, and U<sub>LJ</sub>/N vs x<sub>AcOH</sub>; (C) active H-bonds per molecule and liquid fraction f<sub>liq</sub>; (D) replicate convergence at x<sub>AcOH</sub> = 0.05 (seeds 12345 and 23456).</p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="table-wrap">
+      <table class="results">
+        <caption>Production-window averages (500–3,000 ps) for the 6 completed N = 512 water–acetic acid boxes at 298.15 K (NVT CSVR). Remaining compositions x<sub>AcOH</sub> = 0.40, 0.50 (&times;2), 0.60, 0.70, 0.80, 0.90, and 1.00 are in progress.</caption>
+        <thead>
+          <tr>
+            <th>Run</th>
+            <th class="num">x<sub>AcOH</sub></th>
+            <th class="num">N<sub>w</sub> / N<sub>a</sub></th>
+            <th class="num">L (&Aring;)</th>
+            <th class="num">&rho; (kg/m<sup>3</sup>)</th>
+            <th class="num">Mean T (K)</th>
+            <th class="num">U<sub>LJ</sub>/N (kJ/mol)</th>
+            <th class="num">U<sub>HB</sub>/N (kJ/mol)</th>
+            <th class="num">U<sub>tot</sub>/N (kJ/mol)</th>
+            <th class="num">N<sub>HB</sub>/N</th>
+            <th class="num">f<sub>liq</sub></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>mix_x000_s12345</code></td><td class="num">0.0000</td><td class="num">512 / 0</td><td class="num">24.859</td><td class="num">997.05</td><td class="num">298.25 &plusmn; 7.61</td><td class="num">+0.33</td><td class="num">&minus;101.78</td><td class="num">&minus;101.45</td><td class="num">6.152</td><td class="num">0.996</td></tr>
+          <tr><td><code>mix_x005_s12345</code></td><td class="num">0.0508</td><td class="num">486 / 26</td><td class="num">25.631</td><td class="num">1017.40</td><td class="num">297.90 &plusmn; 7.82</td><td class="num">&minus;0.21</td><td class="num">&minus;96.77</td><td class="num">&minus;96.98</td><td class="num">5.804</td><td class="num">0.961</td></tr>
+          <tr><td><code>mix_x005_s23456</code></td><td class="num">0.0508</td><td class="num">486 / 26</td><td class="num">25.631</td><td class="num">1017.40</td><td class="num">298.07 &plusmn; 7.53</td><td class="num">&minus;0.11</td><td class="num">&minus;98.73</td><td class="num">&minus;98.83</td><td class="num">5.931</td><td class="num">0.963</td></tr>
+          <tr><td><code>mix_x010_s12345</code></td><td class="num">0.0996</td><td class="num">461 / 51</td><td class="num">26.350</td><td class="num">1031.74</td><td class="num">298.28 &plusmn; 7.69</td><td class="num">&minus;0.56</td><td class="num">&minus;95.93</td><td class="num">&minus;96.48</td><td class="num">5.741</td><td class="num">0.936</td></tr>
+          <tr><td><code>mix_x020_s12345</code></td><td class="num">0.1992</td><td class="num">410 / 102</td><td class="num">27.752</td><td class="num">1049.69</td><td class="num">297.96 &plusmn; 7.62</td><td class="num">&minus;1.62</td><td class="num">&minus;91.50</td><td class="num">&minus;93.12</td><td class="num">5.435</td><td class="num">0.838</td></tr>
+          <tr><td><code>mix_x030_s12345</code></td><td class="num">0.3008</td><td class="num">358 / 154</td><td class="num">29.090</td><td class="num">1058.84</td><td class="num">298.20 &plusmn; 7.59</td><td class="num">&minus;2.52</td><td class="num">&minus;87.17</td><td class="num">&minus;89.69</td><td class="num">5.187</td><td class="num">0.740</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="footnote">All simulations were run with SML's <code>sml_md.py</code>; trajectory movies were rendered with <code>make_mp4.py</code> (H.264 <code>yuv420p</code>, <code>+faststart</code>, 4&nbsp;s final-frame hold).</p>
+  </main>
+</body>
+</html>
