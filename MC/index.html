@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Monte Carlo Water Clusters — Huangxin (Derek) Wang</title>
-  <meta name="description" content="Rigid-body Metropolis Monte Carlo simulated annealing of SML water clusters for N = 100 and N = 150, with cooling movies, a comparison chart, case results, and a review paper. By Huangxin (Derek) Wang.">
+  <meta name="description" content="Rigid-body Metropolis Monte Carlo simulated annealing of SML water clusters for N = 100, N = 150, and N = 1000, with cooling movies, a comparison chart, case results, an N = 1000 crystal-core and S(q) spectrum study, and a review paper. By Huangxin (Derek) Wang.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="../fractal/style.css?v=20261223003844">
   <style>
-    .lede { max-width: 38rem; }
+    .lede { max-width: 46rem; }
     code { word-break: normal; overflow-wrap: anywhere; }
     .toc { margin: 0 0 1.4em; padding: 0; list-style: none; color: var(--muted); font-size: 15px; }
     .toc li { display: inline; }
@@ -60,7 +60,7 @@
         <h1>Monte Carlo Water Clusters</h1>
         <p class="byline">Huangxin (Derek) Wang &middot; <a href="../">Home</a></p>
       </div>
-      <p class="lede">Rigid-body Metropolis Monte Carlo simulated annealing of SML water clusters (<code>water.json</code>) for N&nbsp;=&nbsp;100 and N&nbsp;=&nbsp;150, cooled from 500&nbsp;K to 50&nbsp;K.</p>
+      <p class="lede">Rigid-body Metropolis Monte Carlo simulated annealing of SML water clusters (<code>water.json</code>) for N&nbsp;=&nbsp;100, N&nbsp;=&nbsp;150, and N&nbsp;=&nbsp;1000, cooled from 500&nbsp;K to 50&nbsp;K. The N&nbsp;=&nbsp;1000 study tests whether a crystal core forms, using the core Debye spectrum S(q) and Steinhardt bond-orientational order.</p>
     </div>
   </header>
   <main>
@@ -68,12 +68,13 @@
       <li><a href="#movies">Movies</a></li>
       <li><a href="#chart">Summary chart</a></li>
       <li><a href="#results">Case summary</a></li>
+      <li><a href="#n1000">N = 1000 crystal core &amp; spectrum</a></li>
       <li><a href="#paper">Research review paper</a></li>
     </ul>
 
     <section class="note">
       <p>Each run is a rigid-body Metropolis walk of water molecules: a trial move translates and rotates one molecule, and the SML potential from <code>water.json</code> supplies the Lennard-Jones and hydrogen-bond energies. A spherical wall keeps the cluster together. The question is how the cooling pathway changes the hydrogen-bond network that remains at 50&nbsp;K.</p>
-      <p>Three schedules are compared at N&nbsp;=&nbsp;100 (10,000 sweeps). At N&nbsp;=&nbsp;150 (6,000 sweeps) the fast quench is compared with the stepped cyclic schedule. Oxygen atoms in the movies are coloured by the ring motif they sit in: emerald for 6-rings, cyan for 5-rings, amber for 4-rings, and slate for molecules that are not in a ring.</p>
+      <p>Three schedules are compared at N&nbsp;=&nbsp;100 (10,000 sweeps). At N&nbsp;=&nbsp;150 and N&nbsp;=&nbsp;1000 (6,000 sweeps) the fast quench is compared with the stepped cyclic schedule. Oxygen atoms in the N&nbsp;=&nbsp;100 and N&nbsp;=&nbsp;150 movies are coloured by the ring motif they sit in: emerald for 6-rings, cyan for 5-rings, amber for 4-rings, and slate for molecules that are not in a ring. The N&nbsp;=&nbsp;1000 movie uses hemisphere cutaways coloured by hydrogen-bond coordination, with a live core diffraction spectrum S(q).</p>
     </section>
 
     <h2 id="movies">Movies</h2>
@@ -113,7 +114,7 @@
     <h2 id="results">Case summary and quantitative results</h2>
     <div class="table-wrap">
       <table class="results">
-        <caption>Final-frame values from the five annealing runs. Rings are chordless 4-, 5-, and 6-membered hydrogen-bond rings. q<sub>core</sub> is the tetrahedral order of molecules in the cluster core.</caption>
+        <caption>Final-frame values from the seven annealing runs. Rings are chordless 4-, 5-, and 6-membered hydrogen-bond rings. q<sub>core</sub> is the tetrahedral order of molecules in the cluster core. The N&nbsp;=&nbsp;1000 spectral metrics are in the <a href="#n1000">crystal-core study</a>.</caption>
         <thead>
           <tr>
             <th>N</th>
@@ -189,6 +190,30 @@
             <td class="rings">117 / 68 / 132</td>
             <td class="num">0.1942</td>
           </tr>
+          <tr>
+            <td class="num">1000</td>
+            <td>Fast Quench</td>
+            <td class="num">6000</td>
+            <td class="num">500 &rarr; 50 K</td>
+            <td class="num">&minus;79.622</td>
+            <td class="num">4.459</td>
+            <td class="num">6.484</td>
+            <td class="num">15.525</td>
+            <td class="rings">1016 / 778 / 1344</td>
+            <td class="num">0.2910</td>
+          </tr>
+          <tr>
+            <td class="num">1000</td>
+            <td>Stepped + Cyclic</td>
+            <td class="num">6000</td>
+            <td class="num">500 &rarr; 50 K</td>
+            <td class="num">&minus;85.086</td>
+            <td class="num">4.747</td>
+            <td class="num">6.872</td>
+            <td class="num">15.292</td>
+            <td class="rings">1153 / 962 / 2018</td>
+            <td class="num">0.3220</td>
+          </tr>
         </tbody>
       </table>
     </div>
@@ -205,7 +230,126 @@
 
       <h3>Pattern-formation findings</h3>
       <p>At N&nbsp;=&nbsp;100, Stepped&nbsp;+&nbsp;Cyclic ends 6.7&nbsp;kJ/mol per molecule deeper than Fast Quench (&minus;77.333 versus &minus;70.595) and forms 50% more 6-rings (75 versus 50). Slow Geometric sits between the two. At N&nbsp;=&nbsp;150, Stepped&nbsp;+&nbsp;Cyclic is 4.8&nbsp;kJ/mol per molecule deeper than Fast Quench (&minus;78.053 versus &minus;73.277) and finishes with 132 six-rings against 93. In both sizes the slower, cyclic schedule also raises the hydrogen-bond count and shrinks Rg.</p>
-      <p>The SML potential used here produces a densely coordinated network: final mean coordination runs from 5.28 to 6.067 across the five cases. Tetrahedral TIP4P water and ice I sit nearer 3.5&ndash;4.0 neighbours. The 6-ring counts still rise when cooling is slower, and q<sub>core</sub> stays modest (0.12&ndash;0.19). These clusters compact into a hydrogen-bonded glass with growing ring populations.</p>
+      <p>The SML potential used here produces a densely coordinated network: final mean coordination runs from 5.28 to 6.067 across the N&nbsp;=&nbsp;100 and N&nbsp;=&nbsp;150 cases, and from 6.484 to 6.872 at N&nbsp;=&nbsp;1000. Tetrahedral TIP4P water and ice I sit nearer 3.5&ndash;4.0 neighbours. The 6-ring counts still rise when cooling is slower, and q<sub>core</sub> stays modest (0.12&ndash;0.19 at the smaller sizes, 0.2910&ndash;0.3220 at N&nbsp;=&nbsp;1000). These clusters compact into a hydrogen-bonded glass with growing ring populations. The N&nbsp;=&nbsp;1000 diffraction and Steinhardt spectra below test whether that glass develops a coherent crystal core.</p>
+    </section>
+
+    <h2 id="n1000">N = 1000 Crystal-Core &amp; Spectrum Study</h2>
+    <section class="note">
+      <p>Two N&nbsp;=&nbsp;1000 runs use 6,000 sweeps, a spherical wall at r<sub>wall</sub>&nbsp;=&nbsp;23.78&nbsp;&Aring;, and cooling from 500&nbsp;K to 50&nbsp;K. Fast Quench drops the temperature quickly. Stepped&nbsp;+&nbsp;Cyclic holds dwell plateaus and a mid-run reheat so the hydrogen-bond network can rearrange. The diagnostics ask whether the interior of this larger cluster becomes a coherent ice-I crystal, or a dense locally ordered glass.</p>
+    </section>
+
+    <figure class="movie">
+      <video controls autoplay muted loop playsinline preload="metadata" width="1600" height="900">
+        <source src="media/water_mc_annealing_N1000.mp4" type="video/mp4">
+        Your browser does not support the video tag. <a href="media/water_mc_annealing_N1000.mp4">Download the N&nbsp;=&nbsp;1000 movie</a>.
+      </video>
+      <figcaption>
+        <p><strong>N&nbsp;=&nbsp;1000.</strong> Dual hemisphere cutaways cool together from 500&nbsp;K to 50&nbsp;K: Fast Quench (left) versus Stepped&nbsp;+&nbsp;Cyclic (right). Core molecules inside r&nbsp;&le;&nbsp;14.1&nbsp;&Aring; are highlighted and coloured by hydrogen-bond coordination. The live core Debye diffraction spectrum S(q) is plotted under the clusters, with Ice&nbsp;Ih and FCC markers, alongside temperature, U/N, core S(q) peak height, and coordination.</p>
+        <p>Fast Quench freezes early, so the left-hand core stays more open and the S(q) halo remains broader. Stepped&nbsp;+&nbsp;Cyclic keeps the cluster warmer through the plateaus and the reheat, then finishes denser, with higher coordination. After sweep 6,000 the movie holds the 50&nbsp;K final frame for 4&nbsp;seconds so the cutaways and the sharpened core spectrum can be read.</p>
+      </figcaption>
+    </figure>
+
+    <figure class="chart">
+      <a href="media/n1000_crystal_spectrum.png" target="_blank" rel="noopener">
+        <img src="media/n1000_crystal_spectrum.png" alt="Six-panel N = 1000 crystal-core and spectrum diagnostic: 50 K S(q) for core, shell, and full cluster; core S(q) temperature evolution; g_OO(r); Steinhardt local and global order; core-to-surface radial profile; and an equatorial cutaway coloured by averaged q6." width="3850" height="2244">
+      </a>
+      <figcaption>
+        <p>(a)&nbsp;50&nbsp;K Debye S(q) for the core, shell, and full cluster, with Ice&nbsp;Ih Bragg markers and the FCC (111) position. (b)&nbsp;Core S(q) temperature evolution from 500&nbsp;K to 51&nbsp;K on the Stepped&nbsp;+&nbsp;Cyclic path. (c)&nbsp;Oxygen&ndash;oxygen radial distribution g<sub>OO</sub>(r). (d)&nbsp;Steinhardt local &lt;q<sub>l</sub>&gt; and global coherent Q<sub>l</sub> for l&nbsp;=&nbsp;2&ndash;12, compared with ideal Ice&nbsp;Ih/Ic and FCC references. (e)&nbsp;Core-to-surface radial profile of local q<sub>6</sub>, averaged q&#772;<sub>6</sub>, tetrahedral order, and hydrogen-bond coordination. (f)&nbsp;Equatorial cutaway of the Stepped&nbsp;+&nbsp;Cyclic cluster, coloured by q&#772;<sub>6</sub>. Click the figure to open the full-resolution image.</p>
+      </figcaption>
+    </figure>
+
+    <h3>N = 1000 crystal-core and spectral metrics</h3>
+    <div class="table-wrap">
+      <table class="results">
+        <caption>Final 50&nbsp;K values from the two N&nbsp;=&nbsp;1000 runs (6,000 sweeps, r<sub>wall</sub>&nbsp;=&nbsp;23.78&nbsp;&Aring;). Core molecules lie inside the radial cut used for S(q) and Steinhardt analysis. q<sub>1</sub> and S(q<sub>1</sub>) are the primary core diffraction peak. &lt;q<sub>6</sub>&gt; is the core local Steinhardt average, &lt;q&#772;<sub>6</sub>&gt; is the Lechner&ndash;Dellago neighbour-averaged order, and Q<sub>6</sub> is the global coherent core order.</caption>
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Fast Quench</th>
+            <th>Stepped + Cyclic</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Final U/N (kJ/mol)</td>
+            <td class="num">&minus;79.622</td>
+            <td class="num">&minus;85.086</td>
+          </tr>
+          <tr>
+            <td>H-bonds/mol</td>
+            <td class="num">4.459</td>
+            <td class="num">4.747</td>
+          </tr>
+          <tr>
+            <td>Mean HB coordination</td>
+            <td class="num">6.484</td>
+            <td class="num">6.872</td>
+          </tr>
+          <tr>
+            <td>Core geometric coordination z<sub>geo</sub></td>
+            <td class="num">7.512</td>
+            <td class="num">8.077</td>
+          </tr>
+          <tr>
+            <td>Rg (&Aring;)</td>
+            <td class="num">15.525</td>
+            <td class="num">15.292</td>
+          </tr>
+          <tr>
+            <td>Core density (g/cm&sup3;)</td>
+            <td class="num">0.818</td>
+            <td class="num">0.874</td>
+          </tr>
+          <tr>
+            <td>4/5/6-membered rings</td>
+            <td class="rings">1016 / 778 / 1344</td>
+            <td class="rings">1153 / 962 / 2018</td>
+          </tr>
+          <tr>
+            <td>Core q<sub>tet</sub></td>
+            <td class="num">0.2910</td>
+            <td class="num">0.3220</td>
+          </tr>
+          <tr>
+            <td>Core S(q) primary peak q<sub>1</sub> (&Aring;<sup>&minus;1</sup>)</td>
+            <td class="num">2.625</td>
+            <td class="num">2.625</td>
+          </tr>
+          <tr>
+            <td>Core S(q<sub>1</sub>)</td>
+            <td class="num">1.943</td>
+            <td class="num">1.896</td>
+          </tr>
+          <tr>
+            <td>Core S(q) FWHM (&Aring;<sup>&minus;1</sup>)</td>
+            <td class="num">0.475</td>
+            <td class="num">0.475</td>
+          </tr>
+          <tr>
+            <td>Core local &lt;q<sub>6</sub>&gt;</td>
+            <td class="num">0.4800</td>
+            <td class="num">0.4610</td>
+          </tr>
+          <tr>
+            <td>Core Lechner&ndash;Dellago &lt;q&#772;<sub>6</sub>&gt;</td>
+            <td class="num">0.2469</td>
+            <td class="num">0.2344</td>
+          </tr>
+          <tr>
+            <td>Core global coherent Q<sub>6</sub></td>
+            <td class="num">0.0638</td>
+            <td class="num">0.0514</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="panel">
+      <h3>Crystal-Core Spectral Diagnosis</h3>
+      <p>Stepped&nbsp;+&nbsp;Cyclic annealing lowers the energy by 5.46&nbsp;kJ/mol per molecule relative to Fast Quench (&minus;85.086 versus &minus;79.622&nbsp;kJ/mol), densifies the core (0.874 versus 0.818&nbsp;g/cm&sup3;), and raises the 6-membered ring count by 50% (2,018 versus 1,344). Hydrogen bonds per molecule rise from 4.459 to 4.747, mean hydrogen-bond coordination from 6.484 to 6.872, and core geometric coordination z<sub>geo</sub> from 7.512 to 8.077. The cluster also becomes slightly more compact (Rg&nbsp;=&nbsp;15.292&nbsp;&Aring; versus 15.525&nbsp;&Aring;), and core tetrahedral order q<sub>tet</sub> rises from 0.2910 to 0.3220.</p>
+      <p>The S(q) diffraction spectrum shows no tetrahedral ice&nbsp;Ih/Ic Bragg peaks in the 1.61&ndash;1.82&nbsp;&Aring;<sup>&minus;1</sup> window. Cooling instead sharpens a single broad primary halo at q<sub>1</sub>&nbsp;&asymp;&nbsp;2.60&ndash;2.63&nbsp;&Aring;<sup>&minus;1</sup>, with core q<sub>1</sub>&nbsp;=&nbsp;2.625&nbsp;&Aring;<sup>&minus;1</sup>, S(q<sub>1</sub>)&nbsp;=&nbsp;1.943 / 1.896, and FWHM&nbsp;=&nbsp;0.475&nbsp;&Aring;<sup>&minus;1</sup>. That halo matches the dense nearest-neighbour peak at r<sub>1</sub>&nbsp;=&nbsp;2.925&nbsp;&Aring; in g<sub>OO</sub>(r), close to FCC (111) at 2.63&nbsp;&Aring;<sup>&minus;1</sup>. Panel&nbsp;(b) shows the same halo growing as the Stepped&nbsp;+&nbsp;Cyclic core cools from 500&nbsp;K to 51&nbsp;K, while the ice-I Bragg window stays empty.</p>
+      <p>Steinhardt spectra confirm strong local 6- and 12-fold motifs: core local &lt;q<sub>6</sub>&gt;&nbsp;=&nbsp;0.4800 / 0.4610 and &lt;q<sub>12</sub>&gt;&nbsp;&asymp;&nbsp;0.41&ndash;0.43. Global coherent order remains very low, with Q<sub>6</sub>&nbsp;=&nbsp;0.0638 / 0.0514, against 0.5745 for ideal FCC, 0.6285 for ideal Ice&nbsp;Ih/Ic, and 0.5017 for ideal HCP. Neighbour-averaged Lechner&ndash;Dellago order is likewise modest, with &lt;q&#772;<sub>6</sub>&gt;&nbsp;=&nbsp;0.2469 / 0.2344. The equatorial cutaway in panel&nbsp;(f) shows the same local q&#772;<sub>6</sub> patches without a single crystal orientation spanning the core.</p>
+      <p>Under the SML <code>water.json</code> potential, which omits O&ndash;O electrostatic repulsion and allows about 7&ndash;8 neighbours around each oxygen, N&nbsp;=&nbsp;1000 forms a dense, locally ordered amorphous/glassy core. The slower cyclic schedule packs that glass more tightly and grows more 6-rings; the diffraction and Steinhardt spectra show that the packed core is still a glass.</p>
     </section>
 
     <h2 id="paper">Research review paper</h2>
