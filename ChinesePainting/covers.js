@@ -20,38 +20,169 @@
     return match ? match[1] : "";
   }
 
-  function setCover(img, videoId, preferredName) {
-    if (!videoId) return;
-    var next = thumbUrl(videoId, preferredName || "maxresdefault.jpg");
-    if (img.getAttribute("src") === next) {
-      fillBars(img);
+  var HIRES_NAMES = ["maxresdefault.jpg", "sddefault.jpg", "mqdefault.jpg"];
+
+  function hasCors(img) {
+    return img.crossOrigin === "anonymous" || img.getAttribute("crossorigin") === "anonymous";
+  }
+
+  function setCors(img, enabled) {
+    if (enabled) {
+      img.crossOrigin = "anonymous";
       return;
     }
+    img.removeAttribute("crossorigin");
+  }
+
+  function isPlaceholderSize(width, height) {
+    return width > 0 && height > 0 && width <= 120 && height <= 90;
+  }
+
+  function isBadCover(img) {
+    if (!img || !img.getAttribute("src") || !img.complete) return false;
+    if (!img.naturalWidth) return true;
+    return isPlaceholderSize(img.naturalWidth, img.naturalHeight);
+  }
+
+  function isGoodCover(img) {
+    return !!(img && img.complete && img.naturalWidth > 120 && img.naturalHeight > 90);
+  }
+
+  function stageForName(name) {
+    if (name === "sddefault.jpg") return "sd";
+    if (name === "mqdefault.jpg") return "mq";
+    if (name === "hqdefault.jpg") return "hq";
+    if (name === "maxresdefault.jpg") return "max";
+    return "hq";
+  }
+
+  function assignCoverSrc(img, url, useCors) {
+    bindImage(img);
+    setCors(img, useCors !== false);
+    img.src = url;
+  }
+
+  function showHqCover(img, videoId) {
+    var hq = thumbUrl(videoId, "hqdefault.jpg");
     img.dataset.videoId = videoId;
-    img.dataset.stage = preferredName === "sddefault.jpg" ? "sd" : preferredName === "mqdefault.jpg" ? "mq" : preferredName === "hqdefault.jpg" ? "hq" : "max";
-    img.src = next;
+    img.dataset.stage = "hq";
+    if (img.getAttribute("src") === hq && !isBadCover(img) && hasCors(img)) return;
+    assignCoverSrc(img, hq, true);
+  }
+
+  function retryHqWithoutCors(img, videoId) {
+    var hq = thumbUrl(videoId, "hqdefault.jpg");
+    img.dataset.videoId = videoId;
+    img.dataset.stage = "hq-nocors";
+    bindImage(img);
+    setCors(img, false);
+    img.removeAttribute("src");
+    img.src = hq;
+  }
+
+  function probeThumb(videoId, name, done) {
+    var probe = new Image();
+    var settled = false;
+    function finish(ok) {
+      if (settled) return;
+      settled = true;
+      probe.onload = null;
+      probe.onerror = null;
+      done(ok);
+    }
+    probe.onload = function () {
+      finish(probe.naturalWidth > 120 && probe.naturalHeight > 90);
+    };
+    probe.onerror = function () {
+      finish(false);
+    };
+    probe.crossOrigin = "anonymous";
+    probe.src = thumbUrl(videoId, name);
+  }
+
+  function upgradeCover(img, videoId) {
+    var token = String((parseInt(img.dataset.upgradeToken, 10) || 0) + 1);
+    var index = 0;
+    img.dataset.upgradeToken = token;
+
+    function stillCurrent() {
+      return img.dataset.upgradeToken === token && (img.dataset.videoId || videoIdFromSrc(img.src)) === videoId;
+    }
+
+    function next() {
+      var name;
+      var current;
+      if (!stillCurrent()) return;
+      if (index >= HIRES_NAMES.length) return;
+      name = HIRES_NAMES[index];
+      index += 1;
+      current = currentName(img.src);
+      if (current === name && isGoodCover(img)) {
+        fillBars(img);
+        return;
+      }
+      probeThumb(videoId, name, function (ok) {
+        if (!stillCurrent()) return;
+        if (ok) {
+          img.dataset.videoId = videoId;
+          img.dataset.stage = stageForName(name);
+          assignCoverSrc(img, thumbUrl(videoId, name), true);
+          return;
+        }
+        next();
+      });
+    }
+
+    next();
+  }
+
+  function setCover(img, videoId) {
+    var srcId;
+    var name;
+    if (!videoId || !img) return;
+    bindImage(img);
+    img.dataset.videoId = videoId;
+    srcId = videoIdFromSrc(img.getAttribute("src") || img.src);
+    name = currentName(img.src);
+
+    if (srcId === videoId && isGoodCover(img)) {
+      if (name === "maxresdefault.jpg") {
+        fillBars(img);
+        return;
+      }
+      upgradeCover(img, videoId);
+      return;
+    }
+
+    if (srcId === videoId && name !== "hqdefault.jpg" && !img.complete) {
+      upgradeCover(img, videoId);
+      return;
+    }
+
+    if (srcId !== videoId || name !== "hqdefault.jpg" || isBadCover(img)) {
+      showHqCover(img, videoId);
+    }
+    upgradeCover(img, videoId);
   }
 
   function fallback(img) {
     var videoId = img.dataset.videoId || videoIdFromSrc(img.src);
-    var stage = img.dataset.stage || "max";
-    if (!videoId) return;
-    if (stage === "max") {
-      img.dataset.stage = "sd";
-      img.src = thumbUrl(videoId, "sddefault.jpg");
+    var name = currentName(img.src);
+    if (!videoId || img.dataset.fallingBack === "1") return;
+    img.dataset.fallingBack = "1";
+    if (name !== "hqdefault.jpg") {
+      showHqCover(img, videoId);
+      upgradeCover(img, videoId);
+      img.dataset.fallingBack = "";
       return;
     }
-    if (stage === "sd") {
-      img.dataset.stage = "mq";
-      img.src = thumbUrl(videoId, "mqdefault.jpg");
-      return;
-    }
-    if (stage === "mq") {
-      img.dataset.stage = "hq";
-      img.src = thumbUrl(videoId, "hqdefault.jpg");
+    if (hasCors(img) && img.dataset.stage !== "hq-nocors") {
+      retryHqWithoutCors(img, videoId);
+      img.dataset.fallingBack = "";
       return;
     }
     img.dataset.stage = "done";
+    img.dataset.fallingBack = "";
   }
 
   function isDark(data, width, x, y, threshold) {
@@ -140,13 +271,7 @@
   function preferSixteenNine(img, thumbnailUrl) {
     var videoId = videoIdFromThumb(thumbnailUrl) || img.dataset.videoId || videoIdFromSrc(img.src);
     if (!videoId) return;
-    var name = currentName(img.src);
-    var sameVideo = videoIdFromSrc(img.src) === videoId;
-    if (sameVideo && (name === "maxresdefault.jpg" || name === "sddefault.jpg" || name === "mqdefault.jpg")) {
-      fillBars(img);
-      return;
-    }
-    setCover(img, videoId, "maxresdefault.jpg");
+    setCover(img, videoId);
   }
 
   function playlistIdFromCard(card) {
@@ -243,14 +368,33 @@
     });
   }
 
+  function recoverCover(img) {
+    if (!img || !img.getAttribute("src") || !img.complete) return;
+    if (isBadCover(img)) {
+      fallback(img);
+      return;
+    }
+    fillBars(img);
+  }
+
   function bindImage(img) {
+    if (!img) return;
+    if (img.dataset.imageBound === "1") {
+      recoverCover(img);
+      return;
+    }
+    img.dataset.imageBound = "1";
     img.addEventListener("error", function () {
       fallback(img);
     });
     img.addEventListener("load", function () {
+      if (isBadCover(img)) {
+        fallback(img);
+        return;
+      }
       fillBars(img);
     });
-    if (img.complete && img.naturalWidth) fillBars(img);
+    recoverCover(img);
   }
 
   function bindRandomPlay(card) {
@@ -413,7 +557,6 @@
     cover.className = "cover";
     var img = document.createElement("img");
     img.className = "cover-art";
-    img.src = thumbUrl(video.id, "hqdefault.jpg");
     img.alt = shortTitle;
     img.width = 480;
     img.height = 360;
@@ -421,6 +564,8 @@
     img.decoding = "async";
     img.dataset.videoId = video.id;
     img.dataset.stage = "hq";
+    bindImage(img);
+    img.src = thumbUrl(video.id, "hqdefault.jpg");
     cover.appendChild(img);
 
     var body = document.createElement("span");
@@ -448,7 +593,16 @@
     if (!card || card.dataset.bound === "1") return;
     card.dataset.bound = "1";
     var img = card.querySelector("img.cover-art");
-    if (img) bindImage(img);
+    if (img) {
+      bindImage(img);
+      var videoId = img.dataset.videoId || videoIdFromCard(card) || videoIdFromSrc(img.src);
+      if (videoId) {
+        img.dataset.videoId = videoId;
+        if (currentName(img.getAttribute("src") || img.src) === "hqdefault.jpg") {
+          upgradeCover(img, videoId);
+        }
+      }
+    }
     if (playlistIdFromCard(card)) bindRandomPlay(card);
   }
 
