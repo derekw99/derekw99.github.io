@@ -335,7 +335,7 @@ main {
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 }
 .cat-presentations .playlists {
-  grid-template-columns: minmax(240px, 320px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .playlist {
@@ -407,6 +407,7 @@ main {
   overflow-wrap: break-word;
 }
 .playlist .title [lang="zh"] { white-space: nowrap; }
+.playlist.lecture .title { word-break: break-word; }
 .playlist .meta {
   margin-top: auto;
   display: flex;
@@ -436,6 +437,7 @@ main {
 
 @media (max-width: 980px) {
   .toc { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cat-presentations .playlists { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 860px) {
