@@ -85,7 +85,7 @@
     <section id="overview" class="note">
       <p>These simulations use SML's rigid-body molecular dynamics engine (<code>sml_md.py</code>) with Lennard-Jones dispersion/repulsion and the directional SML P5 10–12 hydrogen-bond potential. All trajectory movies below hold the final configuration and HUD state for 4 seconds at the end for inspection.</p>
       <p><strong>Study 1 (Completed):</strong> Large-scale homogeneous condensation of water vapor (N&nbsp;=&nbsp;1,000 and N&nbsp;=&nbsp;4,000 molecules at n<sub>v</sub>&nbsp;=&nbsp;0.050&nbsp;nm<sup>&minus;3</sup>, cooled from 400&nbsp;K toward 250&nbsp;K thermal walls over 2,000&nbsp;ps) compared against the high-density N&nbsp;=&nbsp;100 baseline.</p>
-      <p><strong>Study 2 (In Progress — 6 of 14 boxes complete):</strong> Liquid water–acetic acid mixtures at N&nbsp;=&nbsp;512 and 298.15&nbsp;K (periodic NVT with the Bussi/CSVR bulk thermostat, 3,000&nbsp;ps per box) across the experimental González (2004) density grid from pure water (x<sub>AcOH</sub>&nbsp;=&nbsp;0) to pure acetic acid (x<sub>AcOH</sub>&nbsp;=&nbsp;1).</p>
+      <p><strong>Study 2 (Completed — all 14 boxes):</strong> Liquid water–acetic acid mixtures at N&nbsp;=&nbsp;512 and 298.15&nbsp;K (periodic NVT with the Bussi/CSVR bulk thermostat, &tau;&nbsp;=&nbsp;0.5&nbsp;ps, 3,000&nbsp;ps per box) across the experimental González (2004) density grid from pure water (x<sub>AcOH</sub>&nbsp;=&nbsp;0) to pure acetic acid (x<sub>AcOH</sub>&nbsp;=&nbsp;1), including independent seed replicates at x<sub>AcOH</sub>&nbsp;=&nbsp;0.05 and 0.50.</p>
     </section>
 
     <h2 id="condensation-movies">Study 1: Large-Scale Water Condensation <span class="badge badge-done">Completed</span></h2>
@@ -184,56 +184,91 @@
       </div>
     </section>
 
-    <h2 id="mixtures">Study 2: Water–Acetic Acid Liquid Mixtures (N = 512, 298.15 K) <span class="badge badge-prog">Preliminary &middot; 6 of 14 Complete</span></h2>
+    <h2 id="mixtures">Study 2: Water–Acetic Acid Liquid Mixtures (N = 512, 298.15 K) <span class="badge badge-done">Completed &middot; 14 of 14 Boxes</span></h2>
 
     <section class="note">
-      <p>A 14-box periodic NVT composition sweep (N = 512 molecules, 3,000&nbsp;ps per box, 0.5&nbsp;fs timestep) at the experimental 298.15&nbsp;K liquid densities of González et al. (2004), using the newly added Bussi/CSVR canonical velocity-rescaling bulk thermostat (&tau; = 0.2&nbsp;ps). Independent duplicate seeds at x<sub>AcOH</sub> = 0.05 and x<sub>AcOH</sub> = 0.50 test statistical reproducibility.</p>
-      <p><strong>Current batch status:</strong> 6 of 14 boxes are complete (x<sub>AcOH</sub> = 0.00, 0.05 [&times;2], 0.10, 0.20, 0.30); the remaining 8 boxes (x<sub>AcOH</sub> = 0.40–1.00) are in progress and will be added to this page once finished.</p>
+      <p>A complete 14-box periodic NVT composition sweep (N&nbsp;=&nbsp;512 molecules, 3,000&nbsp;ps per box, 0.5&nbsp;fs timestep) at the experimental 298.15&nbsp;K liquid densities of González et al. (<em>J. Chem. Eng. Data</em> 2004; V<sup>E</sup><sub>min</sub>&nbsp;=&nbsp;&minus;1.145&nbsp;cm<sup>3</sup>/mol at x&nbsp;=&nbsp;0.50), using the Bussi/CSVR canonical velocity-rescaling thermostat (&tau;&nbsp;=&nbsp;0.5&nbsp;ps). Independent duplicate seeds (<code>12345</code> and <code>23456</code>) at x<sub>AcOH</sub>&nbsp;=&nbsp;0.05 and 0.50 assess reproducibility. All averages below use the <strong>1,000–3,000&nbsp;ps production window</strong> (1&nbsp;ns equilibration + 2&nbsp;ns production) with 4&nbsp;&times;&nbsp;500&nbsp;ps block standard errors.</p>
+      <p><strong>Key findings &amp; literature comparison:</strong> (1) Under the NVT approximation H<sup>E</sup>(x)&nbsp;&approx;&nbsp;U<sup>E</sup>(x) + P<sub>ext</sub>V<sup>E</sup>(x) (at 1&nbsp;bar, P<sub>ext</sub>V<sup>E</sup>&nbsp;&approx;&nbsp;&minus;0.1&nbsp;J/mol is negligible), SML predicts a predominantly endothermic H<sup>E</sup>(x) peaking at <strong>+3.83 to +4.65&nbsp;kJ/mol</strong> near x&nbsp;=&nbsp;0.50—roughly 10–12&times; larger than Haase et al. (1972/1977; S-shaped curve with &minus;0.029&nbsp;kJ/mol dip near x&nbsp;=&nbsp;0.056 and +0.355 to +0.361&nbsp;kJ/mol peak near x&nbsp;=&nbsp;0.58–0.69), driven almost entirely by U<sub>HB</sub><sup>E</sup>&nbsp;&gt;&nbsp;0. (2) Structurally, SML reproduces two key liquid-state motifs from Soffientini et al. (2015) and Sengul et al. (2018): sharp water self-clustering in AcOH-rich mixtures (g<sub>Ow&ndash;Ow</sub> peak at 2.93&nbsp;&Aring; rising from 8.1 at x&nbsp;=&nbsp;0 to 21.7 at x&nbsp;=&nbsp;0.80) and acetic acid self-association into <strong>open catemer chains/oligomers</strong> (49% of molecules at x&nbsp;=&nbsp;1.00) rather than gas-phase cyclic dimers (0–4%). (3) <em>Caveats:</em> SML's deep water H-bond potential (U<sub>HB</sub>&nbsp;&approx;&nbsp;&minus;102&nbsp;kJ/mol per water) produces glassy kinetic arrest for x&nbsp;&le;&nbsp;0.50 (1-ns RMSD 0.68–1.01&nbsp;&Aring;, versus fluid 6.96&nbsp;&Aring; at x&nbsp;=&nbsp;1.00) and large negative NVT virial pressures in water-rich boxes (&minus;7.21&nbsp;kbar at x&nbsp;=&nbsp;0 to +29&nbsp;bar at x&nbsp;=&nbsp;1), causing small residual network aging and seed-to-seed basin offsets (1.91&nbsp;kJ/mol at x&nbsp;=&nbsp;0.05; 0.83&nbsp;kJ/mol at x&nbsp;=&nbsp;0.50) despite near-identical local g(r).</p>
     </section>
 
     <div class="media-grid">
       <figure class="movie">
         <video controls playsinline preload="metadata">
+          <source src="media/mix_x050.mp4" type="video/mp4">
+        </video>
+        <figcaption>
+          <p><strong>Equimolar mixture at x<sub>AcOH</sub> = 0.50 (N = 512: 256 H<sub>2</sub>O + 256 CH<sub>3</sub>COOH, 0–3,000 ps).</strong> Periodic cubic box L = 31.470&nbsp;&Aring; (&rho; = 1,064.77&nbsp;kg/m<sup>3</sup>), right at the V<sup>E</sup> minimum and H<sup>E</sup> maximum. Ball-and-stick colored by species with intermolecular H-bonds; fixed steady box (no rotation/re-centering), 30&nbsp;s total including ~4.9&nbsp;s final-frame hold.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="movie">
+        <video controls playsinline preload="metadata">
           <source src="media/mix_x030.mp4" type="video/mp4">
         </video>
         <figcaption>
-          <p><strong>Water–acetic acid liquid mixture at x<sub>AcOH</sub> = 0.30 (N = 512: 358 H<sub>2</sub>O + 154 CH<sub>3</sub>COOH).</strong> Periodic cubic box L = 29.090&nbsp;&Aring; (&rho; = 1,058.84&nbsp;kg/m<sup>3</sup>), 298.15&nbsp;K NVT CSVR, production window 500–3,000&nbsp;ps. Ball-and-stick representation colored by species with intermolecular H-bonds shown; turntable rotation with 4&nbsp;s final-frame hold.</p>
+          <p><strong>Water-rich mixture at x<sub>AcOH</sub> = 0.30 (N = 512: 358 H<sub>2</sub>O + 154 CH<sub>3</sub>COOH).</strong> Periodic cubic box L = 29.090&nbsp;&Aring; (&rho; = 1,062.14&nbsp;kg/m<sup>3</sup>), 298.15&nbsp;K NVT CSVR. Ball-and-stick representation colored by species with intermolecular H-bonds shown; 4&nbsp;s final-frame hold.</p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="media-grid">
+      <figure class="chart">
+        <a href="media/mix_fig1_thermo_excess.png"><img src="media/mix_fig1_thermo_excess.png" alt="Thermodynamics, excess enthalpy H^E(x), and equilibration drift for all 14 N=512 water-acetic acid boxes" loading="lazy"></a>
+        <figcaption>
+          <p><strong>Figure M1 — Thermodynamics, H<sup>E</sup>(x), &amp; equilibration (14 boxes).</strong> (A) CSVR thermostat equipartition at 298.15&nbsp;K; (B) U<sub>tot</sub>/N, U<sub>HB</sub>/N, and U<sub>LJ</sub>/N vs x<sub>AcOH</sub>; (C) SML excess enthalpy H<sup>E</sup>&nbsp;&approx;&nbsp;U<sup>E</sup> vs Haase et al. (1972/1977) landmarks; (D) 0–3,000&nbsp;ps equilibration and slow network relaxation traces.</p>
         </figcaption>
       </figure>
 
       <figure class="chart">
-        <a href="media/water_acetic_mix_prelim.png"><img src="media/water_acetic_mix_prelim.png" alt="Preliminary summary chart of 6 completed N=512 water-acetic acid mixture MD runs" loading="lazy"></a>
+        <a href="media/mix_fig2_structure_rdf.png"><img src="media/mix_fig2_structure_rdf.png" alt="Radial distribution functions g(r) across the N=512 water-acetic acid composition sweep" loading="lazy"></a>
         <figcaption>
-          <p><strong>Preliminary 4-panel summary (6 of 14 boxes complete).</strong> (A) CSVR thermostat equipartition across T, T<sub>trans</sub>, and T<sub>rot</sub> at 298.15&nbsp;K; (B) U<sub>HB</sub>/N, U<sub>tot</sub>/N, and U<sub>LJ</sub>/N vs x<sub>AcOH</sub>; (C) active H-bonds per molecule and liquid fraction f<sub>liq</sub>; (D) replicate convergence at x<sub>AcOH</sub> = 0.05 (seeds 12345 and 23456).</p>
+          <p><strong>Figure M2 — Radial distribution functions (1,000–3,000 ps).</strong> (A) Water–water g<sub>Ow&ndash;Ow</sub>(r) peak sharpening at 2.93&nbsp;&Aring; (microheterogeneity); (B) intermolecular AcOH g<sub>Oh&ndash;Oc</sub>(r) peak at 2.98&nbsp;&Aring;; (C) carboxyl carbon g<sub>C2&ndash;C2</sub>(r) shift to 3.83&nbsp;&Aring;; (D) water–AcOH cross g(r) and x&nbsp;=&nbsp;0.50 replicate overlap.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="chart">
+        <a href="media/mix_fig3_hbonds_association.png"><img src="media/mix_fig3_hbonds_association.png" alt="Species-resolved H-bonds, acetic acid monomer/dimer/chain fractions, and molecular mobility vs composition" loading="lazy"></a>
+        <figcaption>
+          <p><strong>Figure M3 — H-bond networks, AcOH association, &amp; dynamics.</strong> (A) Species-resolved geometric H-bonds per molecule; (B) SML energetic (V<sub>HB</sub>&nbsp;&lt;&nbsp;&minus;2&nbsp;kJ/mol) vs geometric H-bonds; (C) acetic acid transition from monomers to catemer chains/oligomers (cyclic dimers 0–4%); (D) 1-ns RMS displacement (glassy &rarr; fluid transition) and NVT virial pressure P<sub>vir</sub>(x).</p>
         </figcaption>
       </figure>
     </div>
 
     <div class="table-wrap">
       <table class="results">
-        <caption>Production-window averages (500–3,000 ps) for the 6 completed N = 512 water–acetic acid boxes at 298.15 K (NVT CSVR). Remaining compositions x<sub>AcOH</sub> = 0.40, 0.50 (&times;2), 0.60, 0.70, 0.80, 0.90, and 1.00 are in progress.</caption>
+        <caption>Production-window averages (1,000–3,000&nbsp;ps; uncertainties are 4&nbsp;&times;&nbsp;500&nbsp;ps block standard errors) for all 14 N&nbsp;=&nbsp;512 water–acetic acid boxes at 298.15&nbsp;K (NVT CSVR). <a href="media/water_acetic_mix_production_averages.csv">Download full CSV</a>.</caption>
         <thead>
           <tr>
             <th>Run</th>
             <th class="num">x<sub>AcOH</sub></th>
             <th class="num">N<sub>w</sub> / N<sub>a</sub></th>
-            <th class="num">L (&Aring;)</th>
             <th class="num">&rho; (kg/m<sup>3</sup>)</th>
-            <th class="num">Mean T (K)</th>
-            <th class="num">U<sub>LJ</sub>/N (kJ/mol)</th>
-            <th class="num">U<sub>HB</sub>/N (kJ/mol)</th>
+            <th class="num">T (K)</th>
             <th class="num">U<sub>tot</sub>/N (kJ/mol)</th>
-            <th class="num">N<sub>HB</sub>/N</th>
-            <th class="num">f<sub>liq</sub></th>
+            <th class="num">U<sub>HB</sub>/N (kJ/mol)</th>
+            <th class="num">U<sub>LJ</sub>/N (kJ/mol)</th>
+            <th class="num">H<sup>E</sup> &approx; U<sup>E</sup> (kJ/mol)</th>
+            <th class="num">P<sub>vir</sub> (bar)</th>
+            <th class="num">N<sub>HB,SML</sub>/N</th>
+            <th class="num">N<sub>HB,geom</sub>/N</th>
+            <th class="num">1-ns RMSD (&Aring;)</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td><code>mix_x000_s12345</code></td><td class="num">0.0000</td><td class="num">512 / 0</td><td class="num">24.859</td><td class="num">997.05</td><td class="num">298.25 &plusmn; 7.61</td><td class="num">+0.33</td><td class="num">&minus;101.78</td><td class="num">&minus;101.45</td><td class="num">6.152</td><td class="num">0.996</td></tr>
-          <tr><td><code>mix_x005_s12345</code></td><td class="num">0.0508</td><td class="num">486 / 26</td><td class="num">25.631</td><td class="num">1017.40</td><td class="num">297.90 &plusmn; 7.82</td><td class="num">&minus;0.21</td><td class="num">&minus;96.77</td><td class="num">&minus;96.98</td><td class="num">5.804</td><td class="num">0.961</td></tr>
-          <tr><td><code>mix_x005_s23456</code></td><td class="num">0.0508</td><td class="num">486 / 26</td><td class="num">25.631</td><td class="num">1017.40</td><td class="num">298.07 &plusmn; 7.53</td><td class="num">&minus;0.11</td><td class="num">&minus;98.73</td><td class="num">&minus;98.83</td><td class="num">5.931</td><td class="num">0.963</td></tr>
-          <tr><td><code>mix_x010_s12345</code></td><td class="num">0.0996</td><td class="num">461 / 51</td><td class="num">26.350</td><td class="num">1031.74</td><td class="num">298.28 &plusmn; 7.69</td><td class="num">&minus;0.56</td><td class="num">&minus;95.93</td><td class="num">&minus;96.48</td><td class="num">5.741</td><td class="num">0.936</td></tr>
-          <tr><td><code>mix_x020_s12345</code></td><td class="num">0.1992</td><td class="num">410 / 102</td><td class="num">27.752</td><td class="num">1049.69</td><td class="num">297.96 &plusmn; 7.62</td><td class="num">&minus;1.62</td><td class="num">&minus;91.50</td><td class="num">&minus;93.12</td><td class="num">5.435</td><td class="num">0.838</td></tr>
-          <tr><td><code>mix_x030_s12345</code></td><td class="num">0.3008</td><td class="num">358 / 154</td><td class="num">29.090</td><td class="num">1058.84</td><td class="num">298.20 &plusmn; 7.59</td><td class="num">&minus;2.52</td><td class="num">&minus;87.17</td><td class="num">&minus;89.69</td><td class="num">5.187</td><td class="num">0.740</td></tr>
+          <tr><td><code>mix_x000_s12345</code></td><td class="num">0.0000</td><td class="num">512 / 0</td><td class="num">997.05</td><td class="num">298.32 &plusmn; 0.22</td><td class="num">&minus;101.74 &plusmn; 0.13</td><td class="num">&minus;102.07 &plusmn; 0.12</td><td class="num">+0.33 &plusmn; 0.01</td><td class="num">0.00</td><td class="num">&minus;7210 &plusmn; 199</td><td class="num">6.170</td><td class="num">1.217</td><td class="num">0.68 / &mdash;</td></tr>
+          <tr><td><code>mix_x005_s12345</code></td><td class="num">0.0508</td><td class="num">486 / 26</td><td class="num">1017.40</td><td class="num">297.91 &plusmn; 0.23</td><td class="num">&minus;97.25 &plusmn; 0.35</td><td class="num">&minus;97.04 &plusmn; 0.37</td><td class="num">&minus;0.20 &plusmn; 0.02</td><td class="num">+3.12 &plusmn; 0.38</td><td class="num">&minus;5715 &plusmn; 99</td><td class="num">5.827</td><td class="num">1.111</td><td class="num">0.74 / 0.83</td></tr>
+          <tr><td><code>mix_x005_s23456</code></td><td class="num">0.0508</td><td class="num">486 / 26</td><td class="num">1017.40</td><td class="num">298.06 &plusmn; 0.29</td><td class="num">&minus;99.16 &plusmn; 0.22</td><td class="num">&minus;99.06 &plusmn; 0.22</td><td class="num">&minus;0.10 &plusmn; 0.00</td><td class="num">+1.21 &plusmn; 0.25</td><td class="num">&minus;4980 &plusmn; 94</td><td class="num">5.946</td><td class="num">1.153</td><td class="num">0.71 / 0.65</td></tr>
+          <tr><td><code>mix_x010_s12345</code></td><td class="num">0.0996</td><td class="num">461 / 51</td><td class="num">1032.39</td><td class="num">298.27 &plusmn; 0.22</td><td class="num">&minus;96.78 &plusmn; 0.34</td><td class="num">&minus;96.22 &plusmn; 0.36</td><td class="num">&minus;0.56 &plusmn; 0.03</td><td class="num">+2.26 &plusmn; 0.36</td><td class="num">&minus;4414 &plusmn; 134</td><td class="num">5.756</td><td class="num">1.134</td><td class="num">0.82 / 0.90</td></tr>
+          <tr><td><code>mix_x020_s12345</code></td><td class="num">0.1992</td><td class="num">410 / 102</td><td class="num">1052.10</td><td class="num">298.05 &plusmn; 0.08</td><td class="num">&minus;93.36 &plusmn; 0.28</td><td class="num">&minus;91.76 &plusmn; 0.30</td><td class="num">&minus;1.60 &plusmn; 0.02</td><td class="num">+2.99 &plusmn; 0.30</td><td class="num">&minus;2400 &plusmn; 106</td><td class="num">5.452</td><td class="num">1.094</td><td class="num">0.88 / 0.85</td></tr>
+          <tr><td><code>mix_x030_s12345</code></td><td class="num">0.3008</td><td class="num">358 / 154</td><td class="num">1062.14</td><td class="num">298.26 &plusmn; 0.17</td><td class="num">&minus;89.91 &plusmn; 0.16</td><td class="num">&minus;87.40 &plusmn; 0.14</td><td class="num">&minus;2.52 &plusmn; 0.02</td><td class="num">+3.68 &plusmn; 0.19</td><td class="num">&minus;655 &plusmn; 39</td><td class="num">5.201</td><td class="num">1.019</td><td class="num">0.85 / 0.98</td></tr>
+          <tr><td><code>mix_x040_s12345</code></td><td class="num">0.4004</td><td class="num">307 / 205</td><td class="num">1065.94</td><td class="num">298.37 &plusmn; 0.19</td><td class="num">&minus;87.77 &plusmn; 0.27</td><td class="num">&minus;84.11 &plusmn; 0.27</td><td class="num">&minus;3.66 &plusmn; 0.01</td><td class="num">+3.13 &plusmn; 0.30</td><td class="num">&minus;511 &plusmn; 23</td><td class="num">4.948</td><td class="num">0.904</td><td class="num">0.90 / 1.07</td></tr>
+          <tr><td><code>mix_x050_s12345</code></td><td class="num">0.5000</td><td class="num">256 / 256</td><td class="num">1064.77</td><td class="num">297.96 &plusmn; 0.20</td><td class="num">&minus;83.55 &plusmn; 0.15</td><td class="num">&minus;78.79 &plusmn; 0.17</td><td class="num">&minus;4.75 &plusmn; 0.03</td><td class="num">+4.65 &plusmn; 0.20</td><td class="num">&minus;278 &plusmn; 59</td><td class="num">4.653</td><td class="num">0.918</td><td class="num">1.01 / 1.01</td></tr>
+          <tr><td><code>mix_x050_s23456</code></td><td class="num">0.5000</td><td class="num">256 / 256</td><td class="num">1064.77</td><td class="num">297.76 &plusmn; 0.31</td><td class="num">&minus;84.37 &plusmn; 0.07</td><td class="num">&minus;79.65 &plusmn; 0.08</td><td class="num">&minus;4.73 &plusmn; 0.01</td><td class="num">+3.83 &plusmn; 0.15</td><td class="num">&minus;171 &plusmn; 66</td><td class="num">4.650</td><td class="num">0.866</td><td class="num">0.92 / 0.95</td></tr>
+          <tr><td><code>mix_x060_s12345</code></td><td class="num">0.5996</td><td class="num">205 / 307</td><td class="num">1061.49</td><td class="num">298.06 &plusmn; 0.10</td><td class="num">&minus;82.29 &plusmn; 0.39</td><td class="num">&minus;76.37 &plusmn; 0.40</td><td class="num">&minus;5.93 &plusmn; 0.01</td><td class="num">+3.21 &plusmn; 0.41</td><td class="num">&minus;76 &plusmn; 50</td><td class="num">4.469</td><td class="num">0.894</td><td class="num">1.39 / 1.61</td></tr>
+          <tr><td><code>mix_x070_s12345</code></td><td class="num">0.6992</td><td class="num">154 / 358</td><td class="num">1057.33</td><td class="num">298.20 &plusmn; 0.19</td><td class="num">&minus;80.24 &plusmn; 0.21</td><td class="num">&minus;73.38 &plusmn; 0.20</td><td class="num">&minus;6.87 &plusmn; 0.01</td><td class="num">+2.56 &plusmn; 0.26</td><td class="num">+150 &plusmn; 31</td><td class="num">4.288</td><td class="num">0.755</td><td class="num">1.58 / 1.82</td></tr>
+          <tr><td><code>mix_x080_s12345</code></td><td class="num">0.8008</td><td class="num">102 / 410</td><td class="num">1052.87</td><td class="num">297.80 &plusmn; 0.09</td><td class="num">&minus;78.94 &plusmn; 0.38</td><td class="num">&minus;71.07 &plusmn; 0.39</td><td class="num">&minus;7.88 &plusmn; 0.01</td><td class="num">+1.11 &plusmn; 0.42</td><td class="num">+79 &plusmn; 12</td><td class="num">4.115</td><td class="num">0.624</td><td class="num">1.62 / 2.29</td></tr>
+          <tr><td><code>mix_x090_s12345</code></td><td class="num">0.9004</td><td class="num">51 / 461</td><td class="num">1048.16</td><td class="num">298.21 &plusmn; 0.15</td><td class="num">&minus;77.57 &plusmn; 0.25</td><td class="num">&minus;68.63 &plusmn; 0.26</td><td class="num">&minus;8.95 &plusmn; 0.02</td><td class="num">&minus;0.22 &plusmn; 0.32</td><td class="num">+73 &plusmn; 51</td><td class="num">3.953</td><td class="num">0.523</td><td class="num">2.05 / 3.31</td></tr>
+          <tr><td><code>mix_x100_s12345</code></td><td class="num">1.0000</td><td class="num">0 / 512</td><td class="num">1043.84</td><td class="num">298.15 &plusmn; 0.09</td><td class="num">&minus;74.66 &plusmn; 0.23</td><td class="num">&minus;64.79 &plusmn; 0.21</td><td class="num">&minus;9.87 &plusmn; 0.02</td><td class="num">0.00</td><td class="num">+29 &plusmn; 15</td><td class="num">3.708</td><td class="num">0.479</td><td class="num">&mdash; / 6.96</td></tr>
         </tbody>
       </table>
     </div>
