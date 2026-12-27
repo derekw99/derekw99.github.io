@@ -182,24 +182,40 @@
     card.href = playPlaylistUrl(playlistId, randomIndex(count));
   }
 
-  function refreshCard(card) {
-    var img = card.querySelector("img.cover-art");
-    if (!img) return;
-    var playlistId = playlistIdFromCard(card);
-    if (!playlistId) return;
-    var playlistUrl = cleanPlaylistUrl(playlistId);
-    fetch(OEMBED + encodeURIComponent(playlistUrl) + "&format=json")
-      .then(function (response) {
-        if (!response.ok) throw new Error("oembed");
-        return response.json();
-      })
-      .then(function (payload) {
-        if (!payload || !payload.thumbnail_url) return;
-        preferSixteenNine(img, payload.thumbnail_url);
-      })
-      .catch(function () {
-        /* Keep the pre-filled cover if the network or oEmbed request fails. */
-      });
+  function applyCoverToCards(cards, thumbnailUrl) {
+    Array.prototype.forEach.call(cards, function (card) {
+      var img = card.querySelector("img.cover-art");
+      if (img) preferSixteenNine(img, thumbnailUrl);
+    });
+  }
+
+  function refreshPlaylistCovers(cards) {
+    var cardsById = {};
+    var playlistIds = [];
+    Array.prototype.forEach.call(cards, function (card) {
+      var playlistId = playlistIdFromCard(card);
+      if (!playlistId) return;
+      if (!cardsById[playlistId]) {
+        cardsById[playlistId] = [];
+        playlistIds.push(playlistId);
+      }
+      cardsById[playlistId].push(card);
+    });
+    playlistIds.forEach(function (playlistId) {
+      var playlistUrl = cleanPlaylistUrl(playlistId);
+      fetch(OEMBED + encodeURIComponent(playlistUrl) + "&format=json")
+        .then(function (response) {
+          if (!response.ok) throw new Error("oembed");
+          return response.json();
+        })
+        .then(function (payload) {
+          if (!payload || !payload.thumbnail_url) return;
+          applyCoverToCards(cardsById[playlistId], payload.thumbnail_url);
+        })
+        .catch(function () {
+          /* Keep the pre-filled cover if the network or oEmbed request fails. */
+        });
+    });
   }
 
   function bindImage(img) {
@@ -233,7 +249,7 @@
   Array.prototype.forEach.call(cards, function (card) {
     var img = card.querySelector("img.cover-art");
     if (img) bindImage(img);
-    refreshCard(card);
     bindRandomPlay(card);
   });
+  refreshPlaylistCovers(cards);
 })();
