@@ -156,6 +156,19 @@
     return match ? decodeURIComponent(match[1]) : "";
   }
 
+  function videoIdFromCard(card) {
+    var fromData = card.getAttribute("data-video-id");
+    if (fromData) return fromData;
+    var img = card.querySelector("img.cover-art");
+    if (img && img.dataset.videoId) return img.dataset.videoId;
+    var match = String(card.getAttribute("href") || "").match(/[?&]v=([^&]+)/);
+    return match ? decodeURIComponent(match[1]) : "";
+  }
+
+  function watchUrl(videoId) {
+    return "https://www.youtube.com/watch?v=" + encodeURIComponent(videoId);
+  }
+
   function cleanPlaylistUrl(playlistId) {
     return "https://www.youtube.com/playlist?list=" + encodeURIComponent(playlistId);
   }
@@ -189,6 +202,21 @@
     });
   }
 
+  function refreshOembedCover(url, cards) {
+    fetch(OEMBED + encodeURIComponent(url) + "&format=json")
+      .then(function (response) {
+        if (!response.ok) throw new Error("oembed");
+        return response.json();
+      })
+      .then(function (payload) {
+        if (!payload || !payload.thumbnail_url) return;
+        applyCoverToCards(cards, payload.thumbnail_url);
+      })
+      .catch(function () {
+        /* Keep the pre-filled cover if the network or oEmbed request fails. */
+      });
+  }
+
   function refreshPlaylistCovers(cards) {
     var cardsById = {};
     var playlistIds = [];
@@ -202,19 +230,16 @@
       cardsById[playlistId].push(card);
     });
     playlistIds.forEach(function (playlistId) {
-      var playlistUrl = cleanPlaylistUrl(playlistId);
-      fetch(OEMBED + encodeURIComponent(playlistUrl) + "&format=json")
-        .then(function (response) {
-          if (!response.ok) throw new Error("oembed");
-          return response.json();
-        })
-        .then(function (payload) {
-          if (!payload || !payload.thumbnail_url) return;
-          applyCoverToCards(cardsById[playlistId], payload.thumbnail_url);
-        })
-        .catch(function () {
-          /* Keep the pre-filled cover if the network or oEmbed request fails. */
-        });
+      refreshOembedCover(cleanPlaylistUrl(playlistId), cardsById[playlistId]);
+    });
+  }
+
+  function refreshVideoCovers(cards) {
+    Array.prototype.forEach.call(cards, function (card) {
+      if (playlistIdFromCard(card)) return;
+      var videoId = videoIdFromCard(card);
+      if (!videoId) return;
+      refreshOembedCover(watchUrl(videoId), [card]);
     });
   }
 
@@ -249,7 +274,8 @@
   Array.prototype.forEach.call(cards, function (card) {
     var img = card.querySelector("img.cover-art");
     if (img) bindImage(img);
-    bindRandomPlay(card);
+    if (playlistIdFromCard(card)) bindRandomPlay(card);
   });
   refreshPlaylistCovers(cards);
+  refreshVideoCovers(cards);
 })();
