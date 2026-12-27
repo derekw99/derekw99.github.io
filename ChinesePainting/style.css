@@ -407,6 +407,7 @@ main {
   overflow-wrap: break-word;
 }
 .playlist .title [lang="zh"] { white-space: nowrap; }
+.playlist.lecture .title { word-break: break-word; }
 .playlist .meta {
   margin-top: auto;
   display: flex;
