@@ -149,10 +149,45 @@
     setCover(img, videoId, "maxresdefault.jpg");
   }
 
+  function playlistIdFromCard(card) {
+    var fromData = card.getAttribute("data-playlist-id");
+    if (fromData) return fromData;
+    var match = String(card.getAttribute("href") || "").match(/[?&]list=([^&]+)/);
+    return match ? decodeURIComponent(match[1]) : "";
+  }
+
+  function cleanPlaylistUrl(playlistId) {
+    return "https://www.youtube.com/playlist?list=" + encodeURIComponent(playlistId);
+  }
+
+  function playPlaylistUrl(playlistId, index) {
+    var url = cleanPlaylistUrl(playlistId) + "&playnext=1";
+    if (index) url += "&index=" + index;
+    return url;
+  }
+
+  function videoCountFromCard(card) {
+    var count = parseInt(card.getAttribute("data-video-count"), 10);
+    return count > 0 ? count : 0;
+  }
+
+  function randomIndex(count) {
+    return Math.floor(Math.random() * count) + 1;
+  }
+
+  function assignRandomPlayHref(card) {
+    var playlistId = playlistIdFromCard(card);
+    var count = videoCountFromCard(card);
+    if (!playlistId || !count) return;
+    card.href = playPlaylistUrl(playlistId, randomIndex(count));
+  }
+
   function refreshCard(card) {
     var img = card.querySelector("img.cover-art");
     if (!img) return;
-    var playlistUrl = card.href;
+    var playlistId = playlistIdFromCard(card);
+    if (!playlistId) return;
+    var playlistUrl = cleanPlaylistUrl(playlistId);
     fetch(OEMBED + encodeURIComponent(playlistUrl) + "&format=json")
       .then(function (response) {
         if (!response.ok) throw new Error("oembed");
@@ -177,10 +212,28 @@
     if (img.complete && img.naturalWidth) fillBars(img);
   }
 
+  function bindRandomPlay(card) {
+    function refreshHref() {
+      assignRandomPlayHref(card);
+    }
+    function refreshHrefForNavigation() {
+      refreshHref();
+      window.setTimeout(refreshHref, 0);
+    }
+    card.addEventListener("pointerdown", refreshHref);
+    card.addEventListener("mousedown", refreshHref);
+    card.addEventListener("click", refreshHrefForNavigation);
+    card.addEventListener("auxclick", refreshHrefForNavigation);
+    card.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") refreshHrefForNavigation();
+    });
+  }
+
   var cards = document.querySelectorAll("a.playlist");
   Array.prototype.forEach.call(cards, function (card) {
     var img = card.querySelector("img.cover-art");
     if (img) bindImage(img);
     refreshCard(card);
+    bindRandomPlay(card);
   });
 })();
