@@ -303,6 +303,29 @@ main {
   margin-bottom: 16px;
   position: relative;
 }
+.cat-head-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.shuffle-btn {
+  appearance: none;
+  border: 1px solid rgba(28, 22, 18, 0.16);
+  background: rgba(255, 252, 246, 0.88);
+  color: inherit;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font: 600 13px/1.2 var(--sans);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(28, 22, 18, 0.05);
+}
+.shuffle-btn:hover, .shuffle-btn:focus-visible {
+  border-color: #a67c2d;
+  background: #fffdf8;
+  outline: none;
+}
 .cat-head h2 {
   margin: 0;
   font-family: var(--serif);
@@ -331,9 +354,8 @@ main {
   gap: 14px;
   position: relative;
 }
-.cat-subjects .playlists {
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-}
+.cat-slides .playlists,
+.cat-subjects .playlists,
 .cat-presentations .playlists {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
@@ -407,7 +429,8 @@ main {
   overflow-wrap: break-word;
 }
 .playlist .title [lang="zh"] { white-space: nowrap; }
-.playlist.lecture .title { word-break: break-word; }
+.playlist.lecture .title,
+.playlist.slide-video .title { word-break: break-word; }
 .playlist .meta {
   margin-top: auto;
   display: flex;
@@ -437,6 +460,8 @@ main {
 
 @media (max-width: 980px) {
   .toc { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cat-slides .playlists,
+  .cat-subjects .playlists,
   .cat-presentations .playlists { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -455,7 +480,7 @@ main {
   .category { padding: 20px 16px 16px; border-radius: 16px; }
   .channel { padding: 16px; }
   .channel h2 { font-size: 20px; }
-  .playlists, .cat-subjects .playlists, .cat-presentations .playlists { grid-template-columns: 1fr; }
+  .playlists, .cat-slides .playlists, .cat-subjects .playlists, .cat-presentations .playlists { grid-template-columns: 1fr; }
   .playlist { min-height: 0; }
   .playlist .body { padding: 12px 14px 14px; }
   .seal { width: 62px; height: 62px; font-size: 18px; }
