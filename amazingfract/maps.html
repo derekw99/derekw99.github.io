@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The three map types — Public Fractals</title>
+  <meta name="description" content="How the Newton, Mandelbrot and Julia Fractal Maps in the gallery are defined and coloured.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../fractal/style.css?v=20261229004500">
+  <link rel="stylesheet" href="style.css?v=20261229004500">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]})"></script>
+</head>
+<body class="public-gallery">
+  <header class="top">
+    <div class="top-inner">
+      <div>
+        <p class="eyebrow">Public Fractals</p>
+        <h1>The three map types</h1>
+      </div>
+      <p class="lede">How each picture in the <a href="./">gallery</a> is computed, and how to read its colours.</p>
+    </div>
+  </header>
+  <div class="nav"><a href="./">&larr; Back to the gallery</a> &nbsp;&middot;&nbsp; <a href="../">Home</a></div>
+  <main>
+  <article>
+    <h2 id="overview">Overview</h2>
+    <p>Every picture is a rectangle of the complex plane, sampled at 1920&times;1080 pixels. Each pixel is a complex
+    number $c$. It starts one orbit $z_0, z_1, z_2, \dots$ of at most $N = 200$ steps, and the pixel is coloured by
+    what the orbit does: it <em>lands</em> on a limit value, stays <em>bounded</em> without landing, or <em>diverges</em>.
+    The three map types differ only in the update rule and in the role the pixel plays.</p>
+    <table>
+      <tr><th>Map type</th><th>Update rule</th><th>Role of the pixel $c$</th></tr>
+      <tr><td><a href="#newton">Newton</a></td><td>$z_{n+1} = z_n - F(z_n)/F'(z_n)$</td><td>start value $z_0 = c$</td></tr>
+      <tr><td><a href="#julia">Julia</a></td><td>$z_{n+1} = z_n + F(z_n)$</td><td>start value $z_0 = c$; $F$ is fixed</td></tr>
+      <tr><td><a href="#mandelbrot">Mandelbrot</a></td><td>$z_{n+1} = z_n + F_c(z_n)$</td><td>start value $z_0 = c$ <em>and</em> one coefficient of $F$ is set to $c$</td></tr>
+    </table>
+
+    <h2 id="function">The function family</h2>
+    <p>All maps use one family of functions, built from a polynomial, the logarithm of that polynomial,
+    a sum of polynomial-times-exponential terms, and the logarithm of that sum:</p>
+    $$P_p(z) = \sum_{m=0}^{p} A_m z^m, \qquad N_p(z) = \ln\bigl(P_p(z)\bigr), \qquad E_q(z) = \sum_{m=0}^{q-1} B_m\, z^m e^{C_m z}, \qquad L_q(z) = \ln\bigl(E_q(z)\bigr).$$
+    <p>The coefficients $A_m, B_m, C_m$ are complex numbers. $N$ replaces $P$ and uses the same coefficients and the same $p$.
+    $L$ uses the same coefficients and the same $q$ as $E$. $E$ is not combined with $L$, and $N$ is not combined with $P$.
+    There are eighteen function types. The gallery filter lists each one, and shows the type
+    as a small badge next to the map type. File names use four tags, <em>Poly</em>, <em>LP</em>, <em>Exp</em>, and <em>LE</em>:</p>
+    <table>
+      <tr><th>Badge</th><th>$F(z)$</th><th>Tag</th></tr>
+      <tr><td>P</td><td>$P_p(z)$</td><td>Poly</td></tr>
+      <tr><td>P+E</td><td>$P_p(z) + E_q(z)$</td><td>Exp</td></tr>
+      <tr><td>P*E</td><td>$P_p(z)\, E_q(z)$</td><td>Exp</td></tr>
+      <tr><td>P/E</td><td>$P_p(z) / E_q(z)$</td><td>Exp</td></tr>
+      <tr><td>E/P</td><td>$E_q(z) / P_p(z)$</td><td>Exp</td></tr>
+      <tr><td>P+L</td><td>$P_p(z) + \ln\bigl(E_q(z)\bigr)$</td><td>LE</td></tr>
+      <tr><td>P*L</td><td>$P_p(z)\, \ln\bigl(E_q(z)\bigr)$</td><td>LE</td></tr>
+      <tr><td>P/L</td><td>$P_p(z) / \ln\bigl(E_q(z)\bigr)$</td><td>LE</td></tr>
+      <tr><td>L/P</td><td>$\ln\bigl(E_q(z)\bigr) / P_p(z)$</td><td>LE</td></tr>
+      <tr><td>N</td><td>$\ln\bigl(P_p(z)\bigr)$</td><td>LP</td></tr>
+      <tr><td>N+E</td><td>$\ln\bigl(P_p(z)\bigr) + E_q(z)$</td><td>LP + Exp</td></tr>
+      <tr><td>N*E</td><td>$\ln\bigl(P_p(z)\bigr)\, E_q(z)$</td><td>LP + Exp</td></tr>
+      <tr><td>N/E</td><td>$\ln\bigl(P_p(z)\bigr) / E_q(z)$</td><td>LP + Exp</td></tr>
+      <tr><td>E/N</td><td>$E_q(z) / \ln\bigl(P_p(z)\bigr)$</td><td>LP + Exp</td></tr>
+      <tr><td>N+L</td><td>$\ln\bigl(P_p(z)\bigr) + \ln\bigl(E_q(z)\bigr)$</td><td>LP + LE</td></tr>
+      <tr><td>N*L</td><td>$\ln\bigl(P_p(z)\bigr)\, \ln\bigl(E_q(z)\bigr)$</td><td>LP + LE</td></tr>
+      <tr><td>N/L</td><td>$\ln\bigl(P_p(z)\bigr) / \ln\bigl(E_q(z)\bigr)$</td><td>LP + LE</td></tr>
+      <tr><td>L/N</td><td>$\ln\bigl(E_q(z)\bigr) / \ln\bigl(P_p(z)\bigr)$</td><td>LP + LE</td></tr>
+    </table>
+    <p>The gallery writes $F(z)$ in this form, with $\ln$ included for $L$ and for $N$, and with the degree $p$ and the number of terms $q$. For Exp types, $q$ is the
+    number of exponential terms. For LE types, $q$ is the number of terms inside $E$, and $L = \ln(E)$. For an LP type,
+    $N = \ln(P)$ replaces $P$, and $p$ is still the degree of that polynomial. A pure $N$ map has no $q$. When LP is
+    combined with Exp or LE, $q$ means the same thing as for that tag. The actual
+    coefficients are under <em>Show parameters</em>. Some maps use a <em>symmetry mode</em> when the coefficients were
+    drawn at random: mode 0 draws every coefficient, mode 1 keeps only the highest-index term (for example
+    $P = A_p z^p$), and mode 2 keeps only the lowest and highest-index terms. For an LE type the same modes apply to
+    the coefficients of $E$ inside the logarithm. For an LP type the same modes apply to the coefficients of $P$ inside
+    the logarithm.</p>
+
+    <h2 id="newton">Newton maps</h2>
+    <p>Each orbit is Newton's method applied to $F$:</p>
+    $$z_{n+1} = z_n - \frac{F(z_n)}{F'(z_n)}, \qquad z_0 = c.$$
+    <p>The limit values of this iteration are the zeros of $F$. A Newton map therefore shows the <em>basins of
+    attraction</em> of the zeros: all the starting points that run to the same zero get the same hue. The boundaries
+    between basins are the fractal part, and they are usually infinitely intricate.</p>
+    <p>An orbit <em>lands</em> when a step becomes smaller than the tolerance, $|\mathrm{Re}\,s| + |\mathrm{Im}\,s| < 10^{-6}$ for the step $s = F/F'$.
+    It is <em>bounded</em> if it neither lands nor overflows within 200 steps. For polynomials ($P$ type) all zeros are
+    found directly. For the other function types, the first distinct landing values found (up to 30) are used.</p>
+    <p>Functions with an exponential factor can have no zero in view at all. For $E/P$ and $P/E$ forms the exponential never
+    vanishes, so Newton's method simply runs off toward infinity, where $F \to 0$ and $F'\to 0$ together. Such an orbit is
+    <em>not</em> a landing: when $F$ and $F'$ are both tiny but the step $|F/F'|$ is still $0.1$ or more, it is counted as
+    diverging. A map of this kind can therefore be entirely white and grey and list no attractors.</p>
+    <p>The logarithm types ($P+L$, $P*L$, $P/L$, $L/P$, and the same four with $N$ in place of $P$) use $L = \ln(E)$
+    on the principal branch, with derivative $L' = E'/E$. Where $E$ is zero the logarithm is singular and the orbit
+    counts as diverging. The types that replace $P$ by $N = \ln(P)$ ($N$, $N+E$, $N*E$, $N/E$, $E/N$, $N+L$, $N*L$,
+    $N/L$, $L/N$) use the same principal branch, with derivative $N' = P'/P$. Where $P$ is zero that logarithm is
+    singular and the orbit counts as diverging.</p>
+
+    <h2 id="julia">Julia maps</h2>
+    <p>The Julia map iterates $z \mapsto z + F(z)$ from each pixel, with $F$ fixed:</p>
+    $$z_{n+1} = z_n + F(z_n), \qquad z_0 = c.$$
+    <p>The fixed points of this map, where $z_{n+1} = z_n$, are exactly the zeros of $F$. So a landing orbit
+    ends at a zero of $F$, as in the Newton map, but the basins are now cut off by the Julia set of $z + F(z)$. Most of the
+    plane usually escapes to infinity or overflows. The set of points that neither land nor escape, and the boundary
+    between the behaviours, is the Julia set.</p>
+    <p>An orbit lands when $|\mathrm{Re}\,F| + |\mathrm{Im}\,F| < 10^{-6}$. It diverges when it overflows or when
+    $|\mathrm{Re}\,z| + |\mathrm{Im}\,z| > 10^{8}$.</p>
+
+    <h2 id="mandelbrot">Mandelbrot maps</h2>
+    <p>A Mandelbrot map uses the same iteration as the Julia map, but the picture is a slice of
+    <em>coefficient space</em> instead of the dynamical plane. One coefficient of $F$ is chosen, called the
+    <strong>mapped parameter</strong> and written for example $A_3$, $B_0$ or $C_1$. Each pixel value $c$ replaces that
+    coefficient, and is also the start value:</p>
+    $$X_k := c, \qquad z_0 = c, \qquad z_{n+1} = z_n + F_c(z_n),$$
+    <p>where $X_k$ is the mapped parameter. All the other coefficients keep the values shown under <em>Show
+    parameters</em>. The gallery iteration line names that coefficient, for example mapped on $B_1$.
+    The valid choices are $A_k$ with $0 \le k \le p$ and $B_k, C_k$ with $0 \le k < q$.</p>
+    <p>Because the landing value moves with $c$, there is no fixed list of limit points. Instead the colour of a landed
+    pixel depends on the <em>direction</em> of the landing value $\zeta$, in 30 equal wedges of its argument.</p>
+
+    <h2 id="colours">How to read the colours</h2>
+    <ul>
+      <li><strong>Landed</strong> pixels are shown in a saturated hue. In Newton and Julia maps, each attractor has its
+        own hue (up to 30; any further ones share a lavender colour). In Mandelbrot maps, the hue is the wedge of the landing
+        value's direction. The tint is darker the more steps the orbit needed, relative to the fastest pixel for that attractor:
+        brightness is $1 - 0.045\,(n - n_{\min})$, never below 0.30.</li>
+      <li><strong>Bounded</strong> pixels (no landing, no escape in 200 steps) are black.</li>
+      <li><strong>Diverging</strong> pixels fade from white to grey, and are greyer the longer the orbit took to escape. When almost
+        every orbit escapes after about the same number of steps, the grey scale is stretched over the range actually used, so the
+        structure stays visible.</li>
+    </ul>
+    <p>Newton maps have no escape radius, so an orbit only counts as diverging if it overflows, hits an undefined value, or runs away as described above.</p>
+    <p>Each map is generated with a random function type, degree and coefficients, and many are zoomed to a
+    position on a boundary, so the pictures can look very different from the classic examples.</p>
+
+    <p style="margin-top:2em"><a href="./#newton">Newton gallery</a> &middot; <a href="./#mandelbrot">Mandelbrot gallery</a> &middot;
+    <a href="./#julia">Julia gallery</a></p>
+  </article>
+  </main>
+  <footer class="store-bar" aria-labelledby="store-bar-heading">
+    <p id="store-bar-heading" class="store-bar-label">Fractal art stores</p>
+    <ul class="store-icons">
+      <li>
+        <a href="https://www.artpal.com/huangxin-wang" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+            <rect x="3" y="5" width="26" height="22" rx="4" fill="#1b2c4d"/>
+            <circle cx="12" cy="14" r="3.2" fill="#f2c14e"/>
+            <circle cx="20.5" cy="13" r="2.4" fill="#7eb6ff"/>
+            <path d="M8 23c2.4-4.2 5.2-6.2 8-6.2S21.6 18.8 24 23" fill="none" stroke="#e8eef8" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>ArtPal</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.zazzle.com/store/huangxinwangfractals" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+            <rect x="3" y="5" width="26" height="22" rx="4" fill="#1b2c4d"/>
+            <path d="M10 11h12l-12 10h12" fill="none" stroke="#f4d27a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Zazzle</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.123rf.com/profile_huangxinwang" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+            <rect x="3" y="5" width="26" height="22" rx="4" fill="#1b2c4d"/>
+            <rect x="8" y="11" width="16" height="11" rx="2" fill="none" stroke="#9ad0ff" stroke-width="1.8"/>
+            <circle cx="16" cy="16.5" r="3" fill="none" stroke="#9ad0ff" stroke-width="1.8"/>
+            <path d="M12 11.2 13.4 9h5.2L20 11.2" fill="none" stroke="#9ad0ff" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          <span>123RF</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.dreamstime.com/3x3cw10w29352589_info" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+            <rect x="3" y="5" width="26" height="22" rx="4" fill="#1b2c4d"/>
+            <circle cx="16" cy="16" r="7" fill="none" stroke="#c9b6ff" stroke-width="1.8"/>
+            <path d="M16 11.2v5.1l3.4 2" fill="none" stroke="#c9b6ff" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>Dreamstime</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.pond5.com/artist/huangxinw518" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+            <rect x="3" y="5" width="26" height="22" rx="4" fill="#1b2c4d"/>
+            <circle cx="16" cy="16" r="7.2" fill="none" stroke="#7ddea8" stroke-width="1.8"/>
+            <path d="M14 12.4v7.2l6.2-3.6z" fill="#7ddea8"/>
+          </svg>
+          <span>Pond5</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://stock.adobe.com/contributor/213828496/Huangxin%20Wang" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+            <rect x="3" y="5" width="26" height="22" rx="4" fill="#1b2c4d"/>
+            <path d="M16 9.2 23.4 23h-3.3l-1.3-3.1h-5.6L12 23H8.6z" fill="#ff6b6b"/>
+            <path d="M14.4 17.4h3.2L16 13.6z" fill="#1b2c4d"/>
+          </svg>
+          <span>Adobe</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://fineartamerica.com/profiles/huangxin-wang" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+            <rect x="3" y="5" width="26" height="22" rx="4" fill="#1b2c4d"/>
+            <rect x="8.5" y="9" width="15" height="14" rx="1.2" fill="none" stroke="#f0d7a2" stroke-width="1.8"/>
+            <path d="M11 19.5 14.2 15l2.4 2.6 2.2-3.4L21 19.5" fill="none" stroke="#f0d7a2" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          <span>Fine Art America</span>
+        </a>
+      </li>
+    </ul>
+    <p class="site-footer">Copyright © Huangxin (Derek) Wang</p>
+  </footer>
+</body>
+</html>
