@@ -122,3 +122,33 @@ body.public-gallery main { padding-bottom: 18px; }
   letter-spacing: .01em;
 }
 .store-bar .site-footer { padding: 14px 0 0; }
+
+body.public-gallery .exhibit {
+  grid-template-columns: 36px minmax(0, 1fr) 36px;
+}
+body.public-gallery .arrow,
+body.public-gallery .arrow svg {
+  width: 32px;
+  height: 40px;
+}
+body.public-gallery .gallery-top .goto-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+body.public-gallery .gallery-top .pos-field {
+  margin-left: 0;
+  color: #c5d2e6;
+}
+@media (max-width: 1359px) {
+  body.public-gallery .gallery-top .pos-field { order: 0; margin-left: 0; }
+}
+@media (max-width: 700px) {
+  body.public-gallery .exhibit { grid-template-columns: 1fr 1fr; }
+  body.public-gallery .arrow,
+  body.public-gallery .arrow svg {
+    width: 28px;
+    height: 34px;
+  }
+}
