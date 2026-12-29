@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   // Bump ASSET_VER (and the ?v= query on script/css in index.html) on every asset edit.
-  var ASSET_VER = "20261229004500";
+  var ASSET_VER = "20261229023400";
   // Optional page config. Working Fractals uses the defaults. Public Fractals
   // sets window.FRACTAL_GALLERY before this script runs.
   var CFG = window.FRACTAL_GALLERY || {};
@@ -846,6 +846,13 @@
     if (!playing && slideTotal() < 2) return;
     setPlaying(!playing);
   }
+  var publicSlideArmed = false;
+  function maybeStartPublicSlideshow() {
+    if (SITE !== "public" || publicSlideArmed) return;
+    if (!$("slide") || slideTotal() < 2) return;
+    publicSlideArmed = true;
+    setPlaying(true);
+  }
 
   function setTopFile(name) {
     if (!topFile) return;
@@ -934,7 +941,7 @@
     var parts = a.md.split(/^## Details\s*$/m);
     var summary = parts[0].replace(/^## Summary\s*$/m, "");
     var html = '<div class="analysis"><span class="label">What fractal' +
-      (a.v ? ' <span class="ana-v">what_fractal ' + esc(a.v) + "</span>" : "") + "</span>" + mdHtml(summary);
+      (SITE !== "public" && a.v ? ' <span class="ana-v">what_fractal ' + esc(a.v) + "</span>" : "") + "</span>" + mdHtml(summary);
     if (parts[1]) {
       html += '<details id="ana-det"' + (openAnalysis ? " open" : "") + "><summary>Analysis details</summary>" +
         mdHtml(parts[1]) + "</details>";
@@ -986,6 +993,7 @@
     preload(list);
     bumpTimer();
     syncHeaderVar();
+    maybeStartPublicSlideshow();
   }
 
   function show(i) {

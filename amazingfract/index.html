@@ -7,8 +7,8 @@
   <meta name="description" content="Published gallery of Newton, Mandelbrot and Julia Fractal Maps generated from one family of complex functions.">
   <link rel="icon" href="data:,">
   <!-- Bump ?v= here and ASSET_VER in ../fractal/gallery.js whenever these assets change. -->
-  <link rel="stylesheet" href="../fractal/style.css?v=20261229004500">
-  <link rel="stylesheet" href="style.css?v=20261229004500">
+  <link rel="stylesheet" href="../fractal/style.css?v=20261229023400">
+  <link rel="stylesheet" href="style.css?v=20261229023400">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script>
     window.FRACTAL_GALLERY = {
@@ -21,7 +21,7 @@
     };
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script defer src="../fractal/gallery.js?v=20261229004500"></script>
+  <script defer src="../fractal/gallery.js?v=20261229023400"></script>
 </head>
 <body class="gallery-page public-gallery">
   <header class="top gallery-top">
@@ -54,21 +54,18 @@
             <option value="30">30s</option>
             <option value="60">60s</option>
           </select>
-        </div>
-        <div class="status" aria-live="polite">
           <button type="button" class="btn-fav" id="fav" title="Add to favorites (F)" aria-label="Add to favorites" aria-pressed="false" hidden>
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
               <path d="M12 3.6l2.4 4.86 5.36.78-3.88 3.78.92 5.34L12 16.9l-4.8 2.46.92-5.34-3.88-3.78 5.36-.78z"/>
             </svg>
           </button>
-          <span class="top-filename" id="top-filename"></span>
+          <label class="pos-field">
+            <input id="pos" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"
+              aria-label="Position in this list" title="Position in this list. Enter jumps there." value="">
+            <span id="pos-total">/ 0</span>
+          </label>
         </div>
       </div>
-      <label class="pos-field">
-        <input id="pos" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"
-          aria-label="Position in this list" title="Position in this list. Enter jumps there." value="">
-        <span id="pos-total">/ 0</span>
-      </label>
     </div>
   </header>
   <main>
@@ -88,7 +85,7 @@
       </button>
       <section class="desc" id="desc" aria-live="polite"></section>
     </div>
-    <p class="hint">Left/right arrow keys (or swipe) move between maps. The box at the right is the place in this list. Press R for a random map, F to favorite, or Space for a slideshow. <a id="full" href="#" target="_blank" rel="noopener">Open this image full size</a></p>
+    <p class="hint">Left/right arrow keys (or swipe) move between maps. The position box is the place in this list. Press R for a random map, F to favorite, or Space for a slideshow. <a id="full" href="#" target="_blank" rel="noopener">Open this image full size</a></p>
     <noscript><p class="err">This gallery needs JavaScript.</p></noscript>
   </main>
   <footer class="store-bar" aria-labelledby="store-bar-heading">
