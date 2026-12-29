@@ -1,7 +1,14 @@
 (function () {
   "use strict";
   // Bump ASSET_VER (and the ?v= query on script/css in index.html) on every asset edit.
-  var ASSET_VER = "20261228153508";
+  var ASSET_VER = "20261229004500";
+  // Optional page config. Working Fractals uses the defaults. Public Fractals
+  // sets window.FRACTAL_GALLERY before this script runs.
+  var CFG = window.FRACTAL_GALLERY || {};
+  var SITE = CFG.site === "public" ? "public" : "working";
+  var ASSET_BASE = CFG.assetBase || "";
+  var DEFAULT_TYPE = CFG.defaultType || (SITE === "public" ? "any" : "newton");
+  var MAPS_HREF = CFG.mapsHref || "maps.html";
   var TYPES = {
     newton:     { name: "Newton",     anchor: "newton" },
     mandelbrot: { name: "Mandelbrot", anchor: "mandelbrot" },
@@ -39,13 +46,16 @@
   FUNCS.forEach(function (f) { if (f.slug) SLUG[f.slug.toLowerCase()] = f.id; });
 
   var cache = {};
-  // Published Selected groups: HiRes (when it has maps), then Batch1, Batch2, ...
+  // Published Selected groups. Working Fractals keeps HiRes in the Map type
+  // dropdown and hides every Batch* map. Public Fractals shows only Batch*
+  // maps, merged into one set, and never lists batch names.
   // Membership is by gallery file name. HiRes sale JPEGs are never used.
   var batchGroups = [];
   var batchById = {};
+  var publishedBatchNames = {};
   var selectedReady = false;
   var selectedPromise = null;
-  var cur = { type: "newton", func: "any", i: 0 };
+  var cur = { type: DEFAULT_TYPE, func: "any", i: 0 };
   var $ = function (id) { return document.getElementById(id); };
   var img = $("img"), desc = $("desc"), topFile = $("top-filename");
   var sel = $("type"), funcSel = $("func"), mapId = $("mapid"), pos = $("pos"), favBtn = $("fav");
@@ -169,8 +179,8 @@
   // Favorites are keyed by map file name (stable across gallery reordering).
   // Cookie is the primary store the user asked for; localStorage is a mirror
   // and the fallback if the cookie would exceed ~4KB.
-  var FAV_COOKIE = "fractal_favs";
-  var FAV_PATH = "/fractal";
+  var FAV_COOKIE = CFG.favKey || (SITE === "public" ? "public_fractal_favs" : "fractal_favs");
+  var FAV_PATH = CFG.favPath || (SITE === "public" ? "/amazingfract" : "/fractal");
   var FAV_MAX = 3500;
   var FAV_AGE = 60 * 60 * 24 * 365 * 10;
   var TYPE_ORDER = ["newton", "mandelbrot", "julia"];
@@ -315,7 +325,21 @@
     }
   }
   function looksLikeBatch(t) {
-    return /^Batch[A-Za-z0-9_-]*$/i.test(String(t || ""));
+    return /^batch/i.test(String(t || ""));
+  }
+  function assetUrl(rel) {
+    if (!rel) return rel;
+    var s = String(rel);
+    if (/^(?:[a-z]+:)?\/\//i.test(s) || s.charAt(0) === "/") return s;
+    return ASSET_BASE + s;
+  }
+  function inPublishedBatch(id) {
+    return !!(id && publishedBatchNames[id]);
+  }
+  function keepCatalogEntry(e) {
+    if (!e || !e.id) return false;
+    if (SITE === "public") return inPublishedBatch(e.id);
+    return !inPublishedBatch(e.id);
   }
   function looksLikeHiRes(t) {
     return /^HiRes$/i.test(String(t || ""));
@@ -349,7 +373,9 @@
   function isPublishedBatchGroup(g) {
     var id = (g && (g.id || g.label)) || "";
     if (!id) return false;
-    return looksLikeHiRes(id) || /^Batch/i.test(id);
+    // Working Fractals still lists HiRes. Batch* names stay out of the dropdown.
+    if (SITE === "public") return false;
+    return looksLikeHiRes(id);
   }
   function publishedGroupCmp(a, b) {
     var aHi = looksLikeHiRes(a && a.id);
@@ -367,8 +393,8 @@
     for (var i = 0; i < batchGroups.length; i++) {
       if (String(batchGroups[i].id).toLowerCase() === tl) return batchGroups[i].id;
     }
-    // Keep a HiRes/Batch* token until selected.json arrives so a shared URL can restore it.
-    if (!selectedReady && looksLikePublished(raw)) return raw;
+    // Keep a HiRes token until selected.json arrives so a shared URL can restore it.
+    if (!selectedReady && SITE !== "public" && looksLikeHiRes(raw)) return raw;
     return "";
   }
   function fillBatchOptions() {
@@ -392,16 +418,22 @@
     var groups = data && data.groups;
     if (!groups || !groups.length) groups = [];
     var published = [];
+    publishedBatchNames = {};
     groups.forEach(function (g) {
-      if (!isPublishedBatchGroup(g)) return;
-      var id = g.id || g.label;
+      var id = g && (g.id || g.label);
+      if (!id) return;
       var names = {};
       items.forEach(function (it) {
         if (!it || it.group !== id) return;
         // Match the regular gallery file name. HiRes sale files are never used.
         if (it.name) names[it.name] = 1;
       });
-      // Omit HiRes when the published group is empty. Batches keep prior behavior.
+      if (looksLikeBatch(id)) {
+        Object.keys(names).forEach(function (name) { publishedBatchNames[name] = 1; });
+        return;
+      }
+      if (!isPublishedBatchGroup(g)) return;
+      // Omit HiRes when the published group is empty.
       if (looksLikeHiRes(id) && !Object.keys(names).length) return;
       published.push({ id: id, label: g.label || id, names: names });
     });
@@ -413,7 +445,7 @@
     fillBatchOptions();
   }
   function fetchSelected() {
-    return fetch("selected/selected.json?v=" + ASSET_VER).then(function (r) {
+    return fetch(assetUrl("selected/selected.json?v=" + ASSET_VER)).then(function (r) {
       if (!r.ok) throw new Error(String(r.status));
       return r.json();
     }).then(function (data) {
@@ -422,6 +454,7 @@
       selectedReady = true;
       batchGroups = [];
       batchById = {};
+      publishedBatchNames = {};
     });
   }
   function ensureSelectedOnce() {
@@ -627,7 +660,7 @@
     ensureAllTypesOnce().then(function () {
       var hit = findRequested(want);
       if (!hit) {
-        load("newton", "any", 0);
+        load(DEFAULT_TYPE, "any", 0);
         sayMapNote("not found");
         return;
       }
@@ -936,7 +969,7 @@
 
     var colorLine = colorCaption(e);
     var html = '<p class="row headline"><span class="maptype">' +
-      '<a href="maps.html#' + T.anchor + '" title="Explanation of ' + T.name + ' maps">' + T.name + ' map</a></span>' +
+      '<a href="' + MAPS_HREF + '#' + T.anchor + '" title="Explanation of ' + T.name + ' maps">' + T.name + ' map</a></span>' +
       '<span class="badge">' + esc(e.func_type) + '</span>' +
       '<span class="filename">' + esc(e.id) + '</span></p>' +
       '<p class="row"><span class="label">Function</span><span class="math" id="m-f"></span></p>' +
@@ -968,13 +1001,16 @@
   }
 
   function isType(t) {
-    return t === "favorites" || t === "any" || !!TYPES[t] || isBatchType(t) || looksLikePublished(t);
+    return t === "favorites" || t === "any" || !!TYPES[t] || isBatchType(t) ||
+      (SITE !== "public" && looksLikeHiRes(t));
   }
   function fetchType(t) {
-    return fetch("data/" + t + ".json?v=" + ASSET_VER).then(function (r) {
+    return fetch(assetUrl("data/" + t + ".json?v=" + ASSET_VER)).then(function (r) {
       if (!r.ok) throw new Error(r.status);
       return r.json();
     }).then(function (d) {
+      d = (d || []).filter(keepCatalogEntry);
+      d.forEach(function (e) { if (e && e.img) e.img = assetUrl(e.img); });
       d.sort(natCmp);
       rememberType(t, d);
       cache[t] = d;
@@ -983,11 +1019,11 @@
   function resolveType(type) {
     var canon = canonicalType(type);
     if (canon && (TYPES[canon] || canon === "favorites" || canon === "any" || isBatchType(canon))) return canon;
-    if (looksLikePublished(type) && !selectedReady) return type;
-    return "newton";
+    if (SITE !== "public" && looksLikeHiRes(type) && !selectedReady) return type;
+    return DEFAULT_TYPE;
   }
   function load(type, func, idx, preferId) {
-    if ((looksLikePublished(type) || !selectedReady) && !selectedReady) {
+    if (!selectedReady) {
       if (posTotal) posTotal.textContent = "Loading\u2026";
       ensureSelectedOnce().then(function () { load(type, func, idx, preferId); }).catch(function () {
         load(type, func, idx, preferId);
@@ -998,7 +1034,7 @@
     cur.func = funcMeta(func).id;
     fillBatchOptions();
     sel.value = cur.type;
-    if (sel.selectedIndex < 0) { cur.type = "newton"; sel.value = "newton"; }
+    if (sel.selectedIndex < 0) { cur.type = DEFAULT_TYPE; sel.value = DEFAULT_TYPE; }
     var apply = function () {
       // Drop stale ids only once every map list is in memory, so a
       // not-yet-loaded type cannot look like a deleted map.
@@ -1042,7 +1078,7 @@
     return search ? decodeParam(search[1]).replace(/^\s+|\s+$/g, "") : "";
   }
   function parseViewToken(token, rest, idx) {
-    var type = canonicalType(token) || (looksLikePublished(token) ? token : "");
+    var type = canonicalType(token) || (SITE !== "public" && looksLikeHiRes(token) ? token : "");
     if (!type) return null;
     var func = "any";
     if (rest) {
@@ -1062,7 +1098,7 @@
       var fromQ = parseViewToken(qType, "", "");
       if (fromQ) return fromQ;
     }
-    return { type: "newton", func: "any", i: 0 };
+    return { type: DEFAULT_TYPE, func: "any", i: 0 };
   }
 
   function randomMap() {

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Public Fractals</title>
+  <meta name="description" content="Published gallery of Newton, Mandelbrot and Julia Fractal Maps generated from one family of complex functions.">
+  <link rel="icon" href="data:,">
+  <!-- Bump ?v= here and ASSET_VER in ../fractal/gallery.js whenever these assets change. -->
+  <link rel="stylesheet" href="../fractal/style.css?v=20261229004500">
+  <link rel="stylesheet" href="style.css?v=20261229004500">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script>
+    window.FRACTAL_GALLERY = {
+      site: "public",
+      assetBase: "../fractal/",
+      favKey: "public_fractal_favs",
+      favPath: "/amazingfract",
+      defaultType: "any",
+      mapsHref: "maps.html"
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="../fractal/gallery.js?v=20261229004500"></script>
+</head>
+<body class="gallery-page public-gallery">
+  <header class="top gallery-top">
+    <div class="top-bar">
+      <div class="brand">
+        <h1>Public Fractals</h1>
+        <div class="byline by-nav">
+          <a href="../">Home</a>
+          &middot;
+          <a href="maps.html">What are these maps?</a>
+        </div>
+      </div>
+      <div class="controls">
+        <label class="field"><span>Map type</span>
+          <select id="type">
+            <option value="newton">Newton</option>
+            <option value="mandelbrot">Mandelbrot</option>
+            <option value="julia">Julia</option>
+            <option value="any" selected>Any</option>
+            <option value="favorites">Favorites (0)</option>
+          </select>
+        </label>
+        <label class="field"><span>Function</span>
+          <select id="func"></select>
+        </label>
+        <label class="field field-mapid"><span>#</span>
+          <input id="mapid" type="text" inputmode="text" autocomplete="off" spellcheck="false"
+            autocapitalize="off" placeholder="map id" aria-label="Map id"
+            title="Map id or file name. Enter jumps to that map."
+            role="combobox" aria-autocomplete="list" aria-controls="mapid-suggest" aria-expanded="false">
+          <ul id="mapid-suggest" class="suggest" role="listbox" hidden></ul>
+          <span class="mapid-note" id="mapid-note" role="status"></span>
+        </label>
+        <div class="goto-row">
+          <button type="button" class="btn-random" id="rand" title="Random map (R)">Random</button>
+          <button type="button" class="btn-random btn-slide" id="slide" title="Slideshow (Space)" aria-pressed="false">▶ Slideshow</button>
+          <select id="slide-secs" aria-label="Seconds between maps" title="Seconds between maps">
+            <option value="3">3s</option>
+            <option value="5">5s</option>
+            <option value="10" selected>10s</option>
+            <option value="20">20s</option>
+            <option value="30">30s</option>
+            <option value="60">60s</option>
+          </select>
+        </div>
+        <div class="status" aria-live="polite">
+          <button type="button" class="btn-fav" id="fav" title="Add to favorites (F)" aria-label="Add to favorites" aria-pressed="false" hidden>
+            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+              <path d="M12 3.6l2.4 4.86 5.36.78-3.88 3.78.92 5.34L12 16.9l-4.8 2.46.92-5.34-3.88-3.78 5.36-.78z"/>
+            </svg>
+          </button>
+          <span class="top-filename" id="top-filename"></span>
+        </div>
+      </div>
+      <label class="pos-field">
+        <input id="pos" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"
+          aria-label="Position in this list" title="Position in this list. Enter jumps there." value="">
+        <span id="pos-total">/ 0</span>
+      </label>
+    </div>
+  </header>
+  <main>
+    <div class="exhibit" id="viewer">
+      <button class="arrow prev" id="prev" aria-label="Previous map" title="Previous (left arrow)">
+        <svg viewBox="0 0 24 48" width="56" height="64" aria-hidden="true">
+          <polyline points="17 6 7 24 17 42" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="stage" id="stage">
+        <img id="img" alt="Fractal map" decoding="async">
+      </div>
+      <button class="arrow next" id="next" aria-label="Next map" title="Next (right arrow)">
+        <svg viewBox="0 0 24 48" width="56" height="64" aria-hidden="true">
+          <polyline points="7 6 17 24 7 42" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <section class="desc" id="desc" aria-live="polite"></section>
+    </div>
+    <p class="hint">Left/right arrow keys (or swipe) move between maps. Type a map id (or a full file name) in # and press Enter to jump to it. The box at the right is the place in this list. Press R for a random map, F to favorite, or Space for a slideshow. <a id="full" href="#" target="_blank" rel="noopener">Open this image full size</a></p>
+    <noscript><p class="err">This gallery needs JavaScript.</p></noscript>
+  </main>
+  <footer class="store-bar" aria-labelledby="store-bar-heading">
+    <p id="store-bar-heading" class="store-bar-label">Fractal art stores</p>
+    <ul class="store-icons">
+      <li>
+        <a href="https://www.artpal.com/huangxin-wang" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+            <rect x="3" y="5" width="26" height="22" rx="4" fill="#1b2c4d"/>
+            <circle cx="12" cy="14" r="3.2" fill="#f2c14e"/>
+            <circle cx="20.5" cy="13" r="2.4" fill="#7eb6ff"/>
+            <path d="M8 23c2.4-4.2 5.2-6.2 8-6.2S21.6 18.8 24 23" fill="none" stroke="#e8eef8" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>ArtPal</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.zazzle.com/store/huangxinwangfractals" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+            <rect x="3" y="5" width="26" height="22" rx="4" fill="#1b2c4d"/>
+            <path d="M10 11h12l-12 10h12" fill="none" stroke="#f4d27a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Zazzle</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.123rf.com/profile_huangxinwang" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+            <rect x="3" y="5" width="26" height="22" rx="4" fill="#1b2c4d"/>
+            <rect x="8" y="11" width="16" height="11" rx="2" fill="none" stroke="#9ad0ff" stroke-width="1.8"/>
+            <circle cx="16" cy="16.5" r="3" fill="none" stroke="#9ad0ff" stroke-width="1.8"/>
+            <path d="M12 11.2 13.4 9h5.2L20 11.2" fill="none" stroke="#9ad0ff" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          <span>123RF</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.dreamstime.com/3x3cw10w29352589_info" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+            <rect x="3" y="5" width="26" height="22" rx="4" fill="#1b2c4d"/>
+            <circle cx="16" cy="16" r="7" fill="none" stroke="#c9b6ff" stroke-width="1.8"/>
+            <path d="M16 11.2v5.1l3.4 2" fill="none" stroke="#c9b6ff" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>Dreamstime</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://www.pond5.com/artist/huangxinw518" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+            <rect x="3" y="5" width="26" height="22" rx="4" fill="#1b2c4d"/>
+            <circle cx="16" cy="16" r="7.2" fill="none" stroke="#7ddea8" stroke-width="1.8"/>
+            <path d="M14 12.4v7.2l6.2-3.6z" fill="#7ddea8"/>
+          </svg>
+          <span>Pond5</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://stock.adobe.com/contributor/213828496/Huangxin%20Wang" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+            <rect x="3" y="5" width="26" height="22" rx="4" fill="#1b2c4d"/>
+            <path d="M16 9.2 23.4 23h-3.3l-1.3-3.1h-5.6L12 23H8.6z" fill="#ff6b6b"/>
+            <path d="M14.4 17.4h3.2L16 13.6z" fill="#1b2c4d"/>
+          </svg>
+          <span>Adobe</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://fineartamerica.com/profiles/huangxin-wang" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+            <rect x="3" y="5" width="26" height="22" rx="4" fill="#1b2c4d"/>
+            <rect x="8.5" y="9" width="15" height="14" rx="1.2" fill="none" stroke="#f0d7a2" stroke-width="1.8"/>
+            <path d="M11 19.5 14.2 15l2.4 2.6 2.2-3.4L21 19.5" fill="none" stroke="#f0d7a2" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+          <span>Fine Art America</span>
+        </a>
+      </li>
+    </ul>
+    <p class="site-footer">Copyright © Huangxin (Derek) Wang</p>
+  </footer>
+</body>
+</html>

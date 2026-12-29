@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   // Bump ASSET_VER (and the ?v= query in selected.html) when this file changes.
-  var ASSET_VER = "20261228153508";
+  var ASSET_VER = "20261229004500";
   var TYPE_ORDER = ["Newton", "Mandelbrot", "Julia"];
   var PICK_PREFIX = "fractal-selected-picks:";
   var $ = function (id) { return document.getElementById(id); };
@@ -308,7 +308,7 @@
   function render() {
     var label = (group && (group.label || group.id)) || "Selected";
     var heading = "Selected — " + label;
-    document.title = heading + " — Fractal Maps";
+    document.title = heading + " — Working Fractals";
     if ($("sel-heading")) $("sel-heading").textContent = heading;
     setHint();
     var pool = groupItems();
