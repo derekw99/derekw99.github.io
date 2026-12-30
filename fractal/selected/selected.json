@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29T04:14:13Z",
+  "generated": "2026-12-30T06:46:32Z",
   "count": 624,
   "groups": [
     {
@@ -100,7 +100,7 @@
     {
       "id": "106179",
       "name": "ManPoly4_LE1_B0_106179",
-      "title": "Mandelbrot Fractal Map in White and Dark Green",
+      "title": "Mandelbrot Fractal Map in White and Grey - Abyssal",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "group": "HiRes",
@@ -118,7 +118,7 @@
     {
       "id": "107491",
       "name": "ManLP7xLE4_C1_107491",
-      "title": "Mandelbrot Fractal Map in Grey and White - Radiant",
+      "title": "dragon and shadow",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "group": "HiRes",
@@ -172,7 +172,7 @@
     {
       "id": "111451",
       "name": "ManLP8Sym1_LE4Sym1_A0_111451",
-      "title": "Mandelbrot Fractal Map in Black and Cyan - Sapphire",
+      "title": "Mandelbrot Fractal Map in Black and Cyan - Crimson",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "group": "HiRes",
@@ -352,7 +352,7 @@
     {
       "id": "126801",
       "name": "ManExp2Sym1_LP5Sym1_A1_126801",
-      "title": "Mandelbrot Fractal Map in Black - Astral",
+      "title": "Ethereality",
       "type": "Mandelbrot",
       "orientation": "landscape",
       "group": "HiRes",
@@ -424,9 +424,9 @@
     {
       "id": "134613",
       "name": "ManLP6Sym1xLE1Sym1_A6_134613",
-      "title": "Mandelbrot Fractal Map in Grey and White - Architectural",
+      "title": "celestial footprints",
       "type": "Mandelbrot",
-      "orientation": "landscape",
+      "orientation": "portrait",
       "group": "HiRes",
       "thumb": "selected/thumbs/ManLP6Sym1xLE1Sym1_A6_134613.jpg"
     },
@@ -525,7 +525,7 @@
       "name": "ManPoly6_LE1_A3_142972",
       "title": "Mandelbrot Fractal Map in White and Crimson - Solar",
       "type": "Mandelbrot",
-      "orientation": "landscape",
+      "orientation": "portrait",
       "group": "HiRes",
       "thumb": "selected/thumbs/ManPoly6_LE1_A3_142972.jpg"
     },
@@ -633,16 +633,16 @@
       "name": "ManPoly2_Exp2_B1_150774",
       "title": "Mandelbrot Fractal Map in Black and Dark Green - Nocturne",
       "type": "Mandelbrot",
-      "orientation": "landscape",
+      "orientation": "portrait",
       "group": "HiRes",
       "thumb": "selected/thumbs/ManPoly2_Exp2_B1_150774.jpg"
     },
     {
       "id": "151183",
       "name": "ManLP5xLE3_A5_151183",
-      "title": "Mandelbrot Fractal Map in White and Cyan - Gleaming",
+      "title": "Mandelbrot Fractal Map in Grey and Cyan - Gleaming",
       "type": "Mandelbrot",
-      "orientation": "landscape",
+      "orientation": "portrait",
       "group": "HiRes",
       "thumb": "selected/thumbs/ManLP5xLE3_A5_151183.jpg"
     },
