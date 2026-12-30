@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   // Bump ASSET_VER (and the ?v= query on script/css in index.html) on every asset edit.
-  var ASSET_VER = "20261229230045";
+  var ASSET_VER = "20261229230316";
   // Optional page config. Working Fractals uses the defaults. Public Fractals
   // sets window.FRACTAL_GALLERY before this script runs.
   var CFG = window.FRACTAL_GALLERY || {};
