@@ -81,6 +81,7 @@
       <li><a href="#condensation-charts">Condensation charts</a></li>
       <li><a href="#paper">Research paper (PDF)</a></li>
       <li><a href="#mixtures">Water–acetic acid mixtures</a></li>
+      <li><a href="#cinematic-mixtures">Cinematic mixture movie</a></li>
     </ul>
 
     <section id="overview" class="note">
@@ -210,6 +211,20 @@
     <section class="note">
       <p>A complete 14-box periodic NVT composition sweep (N&nbsp;=&nbsp;512 molecules, 3,000&nbsp;ps per box, 0.5&nbsp;fs timestep) at the experimental 298.15&nbsp;K liquid densities of González et al. (<em>J. Chem. Eng. Data</em> 2004; V<sup>E</sup><sub>min</sub>&nbsp;=&nbsp;&minus;1.145&nbsp;cm<sup>3</sup>/mol at x&nbsp;=&nbsp;0.50), using the Bussi/CSVR canonical velocity-rescaling thermostat (&tau;&nbsp;=&nbsp;0.5&nbsp;ps). Independent duplicate seeds (<code>12345</code> and <code>23456</code>) at x<sub>AcOH</sub>&nbsp;=&nbsp;0.05 and 0.50 assess reproducibility. All averages below use the <strong>1,000–3,000&nbsp;ps production window</strong> (1&nbsp;ns equilibration + 2&nbsp;ns production) with 4&nbsp;&times;&nbsp;500&nbsp;ps block standard errors.</p>
       <p><strong>Key findings &amp; literature comparison:</strong> (1) Under the NVT approximation H<sup>E</sup>(x)&nbsp;&approx;&nbsp;U<sup>E</sup>(x) + P<sub>ext</sub>V<sup>E</sup>(x) (at 1&nbsp;bar, P<sub>ext</sub>V<sup>E</sup>&nbsp;&approx;&nbsp;&minus;0.1&nbsp;J/mol is negligible), SML predicts a predominantly endothermic H<sup>E</sup>(x) peaking at <strong>+3.83 to +4.65&nbsp;kJ/mol</strong> near x&nbsp;=&nbsp;0.50—roughly 10–12&times; larger than Haase et al. (1972/1977; S-shaped curve with &minus;0.029&nbsp;kJ/mol dip near x&nbsp;=&nbsp;0.056 and +0.355 to +0.361&nbsp;kJ/mol peak near x&nbsp;=&nbsp;0.58–0.69), driven almost entirely by U<sub>HB</sub><sup>E</sup>&nbsp;&gt;&nbsp;0. (2) Structurally, SML reproduces two key liquid-state motifs from Soffientini et al. (2015) and Sengul et al. (2018): sharp water self-clustering in AcOH-rich mixtures (g<sub>Ow&ndash;Ow</sub> peak at 2.93&nbsp;&Aring; rising from 8.1 at x&nbsp;=&nbsp;0 to 21.7 at x&nbsp;=&nbsp;0.80) and acetic acid self-association into <strong>open catemer chains/oligomers</strong> (49% of molecules at x&nbsp;=&nbsp;1.00) rather than gas-phase cyclic dimers (0–4%). (3) <em>Caveats:</em> SML's deep water H-bond potential (U<sub>HB</sub>&nbsp;&approx;&nbsp;&minus;102&nbsp;kJ/mol per water) produces glassy kinetic arrest for x&nbsp;&le;&nbsp;0.50 (1-ns RMSD 0.68–1.01&nbsp;&Aring;, versus fluid 6.96&nbsp;&Aring; at x&nbsp;=&nbsp;1.00) and large negative NVT virial pressures in water-rich boxes (&minus;7.21&nbsp;kbar at x&nbsp;=&nbsp;0 to +29&nbsp;bar at x&nbsp;=&nbsp;1), causing small residual network aging and seed-to-seed basin offsets (1.91&nbsp;kJ/mol at x&nbsp;=&nbsp;0.05; 0.83&nbsp;kJ/mol at x&nbsp;=&nbsp;0.50) despite near-identical local g(r).</p>
+    </section>
+
+    <section id="cinematic-mixtures">
+      <h3 id="cinematic-mixtures-title">Cinematic movie</h3>
+      <div class="cinematic-list">
+<!-- cinematic:mixtures:start -->
+        <figure class="movie" id="cinematic-mix_x000">
+          <video controls preload="metadata" poster="media/mix_x000_cinematic_poster.jpg">
+            <source src="media/mix_x000_cinematic.mp4" type="video/mp4">
+          </video>
+          <figcaption><p><strong>Cinematic liquid water movie, x = 0.00.</strong> This SML molecular dynamics movie follows a liquid of 512 water molecules (pure water) for 3,000 ps at 298.15 K, with a slowly orbiting camera. Water is shown in aqua. Music: “No.2 Remembering Her” by Esther Abrami.</p></figcaption>
+        </figure>
+<!-- cinematic:mixtures:end -->
+      </div>
     </section>
 
     <div class="media-grid">
