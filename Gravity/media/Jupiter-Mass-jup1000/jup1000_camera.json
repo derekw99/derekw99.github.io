@@ -3,13 +3,14 @@
   "audio": true,
   "duration": 71.8,
   "height": 720,
-  "poster_time": 38.29,
+  "poster_time": 35.9,
   "width": 1280
  },
  "previous": [
   "1ea21aa8f593590868fa4ab99557a5f5da4f9ec4",
-  "d0c0a68f24e4f1648a9f507e77fd37e23d46aff6"
+  "d0c0a68f24e4f1648a9f507e77fd37e23d46aff6",
+  "f59aaeda17c9d0ae90916301d3750d91b527a874"
  ],
- "published": "f59aaeda17c9d0ae90916301d3750d91b527a874",
- "source": "f59aaeda17c9d0ae90916301d3750d91b527a874"
+ "published": "8a853288e8b6a7a9f14430205fb680f5f66efbeb",
+ "source": "8a853288e8b6a7a9f14430205fb680f5f66efbeb"
 }
