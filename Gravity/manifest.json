@@ -268,5 +268,101 @@
     "years": 2000.0
    }
   ]
+ },
+ {
+  "folder": "Jupiter-Mass",
+  "title": "Jupiter-Mass",
+  "systems": [
+   {
+    "key": "Jupiter-Mass-jup1",
+    "name": "jup1",
+    "n": 6,
+    "years": 20000.0
+   },
+   {
+    "key": "Jupiter-Mass-jup10",
+    "name": "jup10",
+    "n": 6,
+    "years": 20000.0
+   },
+   {
+    "key": "Jupiter-Mass-jup100",
+    "name": "jup100",
+    "n": 6,
+    "years": 20000.0
+   },
+   {
+    "key": "Jupiter-Mass-jup300",
+    "name": "jup300",
+    "n": 6,
+    "years": 20000.0
+   },
+   {
+    "key": "Jupiter-Mass-jup500",
+    "name": "jup500",
+    "n": 6,
+    "years": 20000.0
+   },
+   {
+    "key": "Jupiter-Mass-jup525",
+    "name": "jup525",
+    "n": 6,
+    "years": 20000.0
+   },
+   {
+    "key": "Jupiter-Mass-jup600",
+    "name": "jup600",
+    "n": 6,
+    "years": 20000.050000000003
+   },
+   {
+    "key": "Jupiter-Mass-jup800",
+    "name": "jup800",
+    "n": 6,
+    "years": 20000.050000000003
+   },
+   {
+    "key": "Jupiter-Mass-jup1000",
+    "name": "jup1000",
+    "n": 6,
+    "years": 20000.050000000003
+   },
+   {
+    "key": "Jupiter-Mass-jup1100",
+    "name": "jup1100",
+    "n": 6,
+    "years": 20000.050000000003
+   },
+   {
+    "key": "Jupiter-Mass-jup1200",
+    "name": "jup1200",
+    "n": 6,
+    "years": 20000.050000000003
+   },
+   {
+    "key": "Jupiter-Mass-jup1300",
+    "name": "jup1300",
+    "n": 6,
+    "years": 20000.050000000003
+   },
+   {
+    "key": "Jupiter-Mass-jup1338",
+    "name": "jup1338",
+    "n": 6,
+    "years": 20000.050000000003
+   },
+   {
+    "key": "Jupiter-Mass-jup2000",
+    "name": "jup2000",
+    "n": 6,
+    "years": 20000.0
+   },
+   {
+    "key": "Jupiter-Mass-jup5000",
+    "name": "jup5000",
+    "n": 6,
+    "years": 20000.0
+   }
+  ]
  }
 ]
