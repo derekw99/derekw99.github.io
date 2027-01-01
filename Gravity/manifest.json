@@ -364,5 +364,71 @@
     "years": 20000.0
    }
   ]
+ },
+ {
+  "folder": "Pluto-Mass",
+  "title": "Pluto-Mass",
+  "systems": [
+   {
+    "key": "Pluto-Mass-pluto0p0001",
+    "name": "pluto0p0001",
+    "n": 10,
+    "years": 20000.0
+   },
+   {
+    "key": "Pluto-Mass-pluto0p001",
+    "name": "pluto0p001",
+    "n": 10,
+    "years": 20000.0
+   },
+   {
+    "key": "Pluto-Mass-pluto0p01",
+    "name": "pluto0p01",
+    "n": 10,
+    "years": 20000.0
+   },
+   {
+    "key": "Pluto-Mass-pluto0p1",
+    "name": "pluto0p1",
+    "n": 10,
+    "years": 20000.0
+   },
+   {
+    "key": "Pluto-Mass-pluto0p0003",
+    "name": "pluto0p0003",
+    "n": 10,
+    "years": 20000.0
+   },
+   {
+    "key": "Pluto-Mass-pluto0p003",
+    "name": "pluto0p003",
+    "n": 10,
+    "years": 20000.0
+   },
+   {
+    "key": "Pluto-Mass-pluto0p05",
+    "name": "pluto0p05",
+    "n": 10,
+    "years": 20000.0
+   },
+   {
+    "key": "Pluto-Mass-pluto0p5",
+    "name": "pluto0p5",
+    "n": 10,
+    "years": 5000.0
+   },
+   {
+    "key": "Pluto-Mass-pluto1",
+    "name": "pluto1",
+    "n": 10,
+    "years": 5000.0
+   },
+   {
+    "key": "Pluto-Mass-pluto7",
+    "name": "pluto7",
+    "n": 10,
+    "years": 5000.0
+   }
+  ]
  }
 ]
