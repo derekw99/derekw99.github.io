@@ -1,12 +1,14 @@
 {
  "metadata": {
   "audio": true,
-  "duration": 66.766667,
+  "duration": 71.8,
   "height": 720,
-  "poster_time": 37.83,
+  "poster_time": 43.08,
   "width": 1280
  },
- "previous": [],
- "published": "1ea21aa8f593590868fa4ab99557a5f5da4f9ec4",
- "source": "1ea21aa8f593590868fa4ab99557a5f5da4f9ec4"
+ "previous": [
+  "1ea21aa8f593590868fa4ab99557a5f5da4f9ec4"
+ ],
+ "published": "d0c0a68f24e4f1648a9f507e77fd37e23d46aff6",
+ "source": "d0c0a68f24e4f1648a9f507e77fd37e23d46aff6"
 }
